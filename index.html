@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thailand March 2027 — Bangkok &amp; Phuket (6 Days)</title>
+  <title>Thailand March 2027 — Phuket &amp; Bangkok (₹57k–₹60k Optimized Plan)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,10 +15,7 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
           colors: {
-            tealdeep: '#0f3d3e',
-            coral: '#e86a48',
-            sand: '#fbf7f0',
-            gold: '#e0a458'
+            tealdeep: '#0f3d3e', coral: '#e86a48', sand: '#fbf7f0', gold: '#e0a458'
           }
         }
       }
@@ -26,886 +23,123 @@
   </script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; background-color: #fbf7f0; color: #162425; }
-
-    
-    /* Mesmerizing Ken Burns Moving Backdrop */
-    @keyframes kenBurns {
-      0% { transform: scale(1.0) translate3d(0, 0, 0); }
-      50% { transform: scale(1.12) translate3d(-2%, -1.5%, 0); }
-      100% { transform: scale(1.0) translate3d(0, 0, 0); }
-    }
-    .ken-burns-bg {
-      animation: kenBurns 26s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    /* Living Itinerary Poster Float & Sheen */
-    @keyframes posterFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-    .poster-float {
-      animation: posterFloat 5s ease-in-out infinite;
-    }
-
-    @keyframes sheenSweep {
-      0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
-      35% { opacity: 0.35; }
-      65% { opacity: 0.35; }
-      100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
-    }
-    .poster-sheen::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-      animation: sheenSweep 6.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    body.motion-paused .ken-burns-bg,
-    body.motion-paused .poster-float,
-    body.motion-paused .poster-sheen::after,
-    body.motion-paused .flight-arc,
-    body.motion-paused .city-pulse,
-    body.motion-paused .anim-plane,
-    body.motion-paused .anim-jab,
-    body.motion-paused .anim-neon,
-    body.motion-paused .anim-boat,
-    body.motion-paused .anim-wave,
-    body.motion-paused .anim-zip,
-    body.motion-paused .anim-sun,
-    body.motion-paused .anim-bag {
-      animation-play-state: paused !important;
-    }
-
-    /* Hero flight path animation */
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
-    }
-    .flight-arc {
-      stroke-dasharray: 6 6;
-      animation: dashFlow 2.4s linear infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.85); opacity: 0.85; }
-      70% { transform: scale(1.9); opacity: 0; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
-    .city-pulse {
-      transform-origin: center;
-      transform-box: fill-box;
-      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-    }
-
-    /* Per-day custom animations */
-    @keyframes floatPlane {
-      0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
-      50% { transform: translate(6px, -6px) rotate(2deg); }
-    }
-    .anim-plane { animation: floatPlane 3.2s ease-in-out infinite; }
-
-    @keyframes jabGlove {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      25% { transform: translateX(7px) rotate(8deg); }
-      50% { transform: translateX(0) rotate(0deg); }
-      75% { transform: translateX(4px) rotate(4deg); }
-    }
-    .anim-jab { animation: jabGlove 2.2s ease-in-out infinite; }
-
-    @keyframes neonFlicker {
-      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(232,106,72,0.85)); }
-      20%, 24%, 55% { opacity: 0.45; filter: none; }
-    }
-    .anim-neon { animation: neonFlicker 3.6s infinite; }
-
-    @keyframes boatBob {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-5px) rotate(2.5deg); }
-    }
-    .anim-boat { animation: boatBob 2.6s ease-in-out infinite; }
-
-    @keyframes waveSlide {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(-8px); }
-    }
-    .anim-wave { animation: waveSlide 2.8s ease-in-out infinite; }
-
-    @keyframes zipGlide {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(16px, 8px); }
-    }
-    .anim-zip { animation: zipGlide 2.8s ease-in-out infinite; }
-
-    @keyframes sunGlow {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.1); opacity: 1; }
-    }
-    .anim-sun { transform-origin: center; animation: sunGlow 3s ease-in-out infinite; }
-
-    @keyframes bagBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-    .anim-bag { animation: bagBounce 2.4s ease-in-out infinite; }
-
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .card-enter { animation: cardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-    .budget-bar-fill { transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes kenBurns { 0%{transform:scale(1) translate3d(0,0,0)} 50%{transform:scale(1.12) translate3d(-2%,-1.5%,0)} 100%{transform:scale(1) translate3d(0,0,0)} }
+    .ken-burns-bg { animation: kenBurns 26s ease-in-out infinite; will-change: transform; }
+    @keyframes posterFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .poster-float { animation: posterFloat 5s ease-in-out infinite; }
+    @keyframes sheenSweep { 0%{transform:translateX(-140%) skewX(-20deg);opacity:0} 35%,65%{opacity:.35} 100%{transform:translateX(220%) skewX(-20deg);opacity:0} }
+    .poster-sheen::after { content:''; position:absolute; inset:0; width:45%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); animation:sheenSweep 6.5s ease-in-out infinite; pointer-events:none; }
+    body.motion-paused * { animation-play-state: paused !important; }
+    @keyframes dashFlow { to { stroke-dashoffset:-48 } }
+    .flight-arc { stroke-dasharray:6 6; animation:dashFlow 2.4s linear infinite; }
+    @keyframes pulseRing { 0%{transform:scale(.85);opacity:.85} 70%,100%{transform:scale(1.9);opacity:0} }
+    .city-pulse { transform-origin:center; transform-box:fill-box; animation:pulseRing 2.4s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes floatPlane { 0%,100%{transform:translate(0,0) rotate(-4deg)} 50%{transform:translate(6px,-6px) rotate(2deg)} }
+    .anim-plane { animation:floatPlane 3.2s ease-in-out infinite; }
+    @keyframes boatBob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(2.5deg)} }
+    .anim-boat { animation:boatBob 2.6s ease-in-out infinite; }
+    @keyframes waveSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-8px)} }
+    .anim-wave { animation:waveSlide 2.8s ease-in-out infinite; }
+    @keyframes zipGlide { 0%,100%{transform:translate(0,0)} 50%{transform:translate(16px,8px)} }
+    .anim-zip { animation:zipGlide 2.8s ease-in-out infinite; }
+    @keyframes sunGlow { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.1);opacity:1} }
+    .anim-sun { transform-origin:center; animation:sunGlow 3s ease-in-out infinite; }
+    @keyframes bagBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    .anim-bag { animation:bagBounce 2.4s ease-in-out infinite; }
+    @keyframes cardEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .card-enter { animation:cardEnter .4s cubic-bezier(.16,1,.3,1) both; }
+    .budget-bar-fill { transition:width .55s cubic-bezier(.22,1,.36,1); }
   </style>
 </head>
 <body class="antialiased selection:bg-coral/20 selection:text-tealdeep">
-
-  <!-- Sticky Top Nav -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-sand/90 border-b border-tealdeep/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 font-extrabold text-tealdeep tracking-tight text-base sm:text-lg">
-        <span class="w-8 h-8 rounded-lg bg-tealdeep text-white flex items-center justify-center text-sm">TH</span>
-        <span>Thailand ’27</span>
+        <span class="w-8 h-8 rounded-lg bg-tealdeep text-white flex items-center justify-center text-sm">TH</span><span>Thailand ’27</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-tealdeep/80">
-        <a href="#itinerary" class="hover:text-coral transition-colors">Itinerary</a>
-        <a href="#poster" class="hover:text-coral transition-colors">Poster</a>
-        <a href="#flights-stays" class="hover:text-coral transition-colors">Flights &amp; Stays</a>
-        <a href="#budget" class="hover:text-coral transition-colors">Budget</a>
-        <a href="#checklist" class="hover:text-coral transition-colors">Checklist</a>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-tealdeep/80">
+        <a href="#itinerary" class="hover:text-coral">Itinerary</a><a href="#poster" class="hover:text-coral">Poster</a><a href="#flights-stays" class="hover:text-coral">Flights &amp; Payment</a><a href="#budget" class="hover:text-coral">Budget</a><a href="#checklist" class="hover:text-coral">Checklist</a>
       </nav>
       <div class="flex items-center gap-2">
-        <button id="motionToggleBtn" class="px-3 py-2 rounded-lg bg-white/80 border border-tealdeep/15 text-tealdeep text-xs font-semibold hover:border-coral transition flex items-center gap-1.5" title="Pause or resume ambient animations">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-coral"></i>
-          <span id="motionToggleLabel">Motion: On</span>
-        </button>
-        <button id="openPosterBtnNav" class="px-3.5 py-2 rounded-lg bg-tealdeep text-white text-xs sm:text-sm font-semibold hover:bg-tealdeep/90 transition flex items-center gap-1.5">
-          <i data-lucide="image" class="w-4 h-4"></i>
-          <span>Itinerary Image</span>
-        </button>
+        <button id="motionToggleBtn" class="px-3 py-2 rounded-lg bg-white/80 border border-tealdeep/15 text-tealdeep text-xs font-semibold hover:border-coral flex items-center gap-1.5" title="Pause or resume ambient animations"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-coral"></i><span id="motionToggleLabel">Motion: On</span></button>
+        <button id="openPosterBtnNav" class="px-3.5 py-2 rounded-lg bg-tealdeep text-white text-xs sm:text-sm font-semibold hover:bg-tealdeep/90 flex items-center gap-1.5"><i data-lucide="image" class="w-4 h-4"></i><span>Itinerary Image</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section id="top" class="relative overflow-hidden bg-[#0b2b2c] text-white">
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <img src="backdrop.png" alt="" class="w-full h-full object-cover ken-burns-bg opacity-65" />
-      <div class="absolute inset-0 bg-gradient-to-br from-tealdeep/85 via-[#124a4c]/70 to-[#0b2b2c]/85"></div>
-      <canvas id="ambientParticles" class="absolute inset-0 w-full h-full"></canvas>
+      <img src="backdrop.png" alt="" class="w-full h-full object-cover ken-burns-bg opacity-65" /><div class="absolute inset-0 bg-gradient-to-br from-tealdeep/85 via-[#124a4c]/70 to-[#0b2b2c]/85"></div><canvas id="ambientParticles" class="absolute inset-0 w-full h-full"></canvas>
     </div>
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-gold uppercase">
-          <span>Sat 20 – Thu 25 March 2027</span>
-          <span>•</span>
-          <span>6 Days • 3 Friends</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          Bangkok &amp; Phuket <span class="text-coral">2027</span>
-        </h1>
-        <p class="text-white/80 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Three friends converging from <strong class="text-white">Hyderabad, Delhi &amp; Lucknow</strong> for 2 nights in Bangkok and 3 nights in Phuket. All-in estimate: <strong class="text-gold">~₹1.05 lakh/person</strong> (THB 1 = ₹2.4).
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#itinerary" class="px-5 py-2.5 rounded-xl bg-coral text-white font-semibold text-sm hover:bg-coral/90 transition shadow-lg shadow-coral/25 inline-flex items-center gap-2">
-            <span>Explore 6-Day Plan</span>
-            <i data-lucide="arrow-down" class="w-4 h-4"></i>
-          </a>
-          <a href="#budget" class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition inline-flex items-center gap-2">
-            <i data-lucide="calculator" class="w-4 h-4"></i>
-            <span>City Budget Calculator</span>
-          </a>
-        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-gold uppercase"><span>Sat 20 – Thu 25 March 2027</span><span>•</span><span>1 HYD + 2 DEL</span></div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Phuket &amp; Bangkok <span class="text-coral">2027</span></h1>
+        <p class="text-white/85 text-base sm:text-lg max-w-2xl leading-relaxed">Cost-optimized open-jaw route: fly into <strong class="text-white">Phuket (3N)</strong> while you’re fresh for Phi Phi &amp; Hanuman World, then fly to <strong class="text-white">Bangkok (2N)</strong> and fly home from BKK. Best plan: <strong class="text-gold">₹57,200 (HYD) · ₹59,900 (DEL)</strong> before 5% buffer.</p>
+        <div class="flex flex-wrap gap-3 pt-1"><a href="#itinerary" class="px-5 py-2.5 rounded-xl bg-coral text-white font-semibold text-sm hover:bg-coral/90 shadow-lg shadow-coral/25 flex items-center gap-2"><span>Explore 6-Day Plan</span><i data-lucide="arrow-down" class="w-4 h-4"></i></a><a href="#budget" class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4"></i><span>Budget &amp; Optionals</span></a></div>
       </div>
-
-      <!-- Animated Flight Route Card -->
       <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl">
-        <div class="flex items-center justify-between text-xs font-semibold text-white/75 mb-3">
-          <span class="uppercase tracking-wider">Live Route Animation</span>
-          <span class="text-gold">HYD / DEL / LKO → BKK → HKT</span>
-        </div>
-        <svg viewBox="0 0 380 200" class="w-full h-auto" aria-label="Animated flight route from India to Bangkok and Phuket">
-          <defs>
-            <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e0a458" />
-              <stop offset="50%" stop-color="#e86a48" />
-              <stop offset="100%" stop-color="#38bdf8" />
-            </linearGradient>
-          </defs>
-          <!-- Background grid -->
-          <rect x="0" y="0" width="380" height="200" rx="12" fill="rgba(11,43,44,0.55)" />
-          <!-- Arcs -->
-          <path d="M 48 45 Q 130 20 205 90" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
-          <path d="M 48 100 Q 125 75 205 90" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
-          <path d="M 48 155 Q 125 135 205 90" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
-
-          <path d="M 48 45 Q 130 20 205 90" fill="none" stroke="#e0a458" stroke-width="2.2" class="flight-arc" />
-          <path d="M 48 100 Q 125 75 205 90" fill="none" stroke="#e0a458" stroke-width="2.2" class="flight-arc" />
-          <path d="M 48 155 Q 125 135 205 90" fill="none" stroke="#e0a458" stroke-width="2.2" class="flight-arc" />
-
-          <!-- BKK to HKT -->
-          <path id="bkkToHkt" d="M 205 90 Q 268 125 322 148" fill="none" stroke="url(#routeGrad)" stroke-width="3" class="flight-arc" />
-
-          <!-- Animated Plane -->
-          <g>
-            <path d="M-7,-3 L7,0 L-7,3 L-4,0 Z" fill="#ffffff">
-              <animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#bkkToHkt" />
-              </animateMotion>
-            </path>
-          </g>
-
-          <!-- Origin Cities -->
-          <circle cx="48" cy="45" r="5" fill="#e0a458" />
-          <text x="16" y="34" fill="#ffffff" font-size="11" font-weight="700">DEL</text>
-
-          <circle cx="48" cy="100" r="5" fill="#e0a458" />
-          <text x="16" y="90" fill="#ffffff" font-size="11" font-weight="700">LKO</text>
-
-          <circle cx="48" cy="155" r="5" fill="#e0a458" />
-          <text x="16" y="172" fill="#ffffff" font-size="11" font-weight="700">HYD</text>
-
-          <!-- Bangkok -->
-          <circle cx="205" cy="90" r="10" fill="#e86a48" class="city-pulse" />
-          <circle cx="205" cy="90" r="6" fill="#e86a48" stroke="#ffffff" stroke-width="2" />
-          <text x="205" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">BKK (2N)</text>
-          <text x="205" y="112" text-anchor="middle" fill="#cbd5e1" font-size="10">Sat 20 – Mon 22</text>
-
-          <!-- Phuket -->
-          <circle cx="322" cy="148" r="10" fill="#38bdf8" class="city-pulse" />
-          <circle cx="322" cy="148" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
-          <text x="322" y="132" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">HKT (3N)</text>
-          <text x="322" y="172" text-anchor="middle" fill="#cbd5e1" font-size="10">Mon 22 – Thu 25</text>
+        <div class="flex items-center justify-between text-xs font-semibold text-white/75 mb-3"><span class="uppercase tracking-wider">Open-Jaw Route</span><span class="text-gold">HYD / DEL → HKT → BKK → Home</span></div>
+        <svg viewBox="0 0 380 200" class="w-full h-auto" aria-label="Animated flight route from India to Phuket and Bangkok">
+          <defs><linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0a458"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#e86a48"/></linearGradient></defs>
+          <rect width="380" height="200" rx="12" fill="rgba(11,43,44,.55)"/><path d="M48 60 Q125 65 200 132M48 138 Q120 155 200 132" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/><path d="M48 60 Q125 65 200 132M48 138 Q120 155 200 132" fill="none" stroke="#e0a458" stroke-width="2.2" class="flight-arc"/><path id="hktToBkk" d="M200 132 Q262 92 322 72" fill="none" stroke="url(#routeGrad)" stroke-width="3" class="flight-arc"/><g><path d="M-7-3L7 0-7 3-4 0Z" fill="#fff"><animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto"><mpath href="#hktToBkk"/></animateMotion></path></g>
+          <circle cx="48" cy="60" r="5" fill="#e0a458"/><text x="16" y="48" fill="#fff" font-size="11" font-weight="700">DEL (×2)</text><circle cx="48" cy="138" r="5" fill="#e0a458"/><text x="16" y="158" fill="#fff" font-size="11" font-weight="700">HYD (×1)</text><circle cx="200" cy="132" r="10" fill="#38bdf8" class="city-pulse"/><circle cx="200" cy="132" r="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="200" y="114" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">HKT (3N)</text><text x="200" y="156" text-anchor="middle" fill="#cbd5e1" font-size="10">Sat 20 – Tue 23</text><circle cx="322" cy="72" r="10" fill="#e86a48" class="city-pulse"/><circle cx="322" cy="72" r="6" fill="#e86a48" stroke="#fff" stroke-width="2"/><text x="322" y="54" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">BKK (2N)</text><text x="322" y="95" text-anchor="middle" fill="#cbd5e1" font-size="10">Tue 23 – Thu 25</text>
         </svg>
-        <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-          <div class="bg-white/10 rounded-lg py-2 px-1">
-            <div class="text-white/60">Group Total</div>
-            <div class="font-bold text-white">~₹3.14L</div>
-          </div>
-          <div class="bg-white/10 rounded-lg py-2 px-1">
-            <div class="text-white/60">Stay (5N)</div>
-            <div class="font-bold text-white">THB 13,200</div>
-          </div>
-          <div class="bg-white/10 rounded-lg py-2 px-1">
-            <div class="text-white/60">Visa (India)</div>
-            <div class="font-bold text-gold">30d Free*</div>
-          </div>
-        </div>
+        <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs"><div class="bg-white/10 rounded-lg py-2 px-1"><div class="text-white/60">Before Buffer</div><div class="font-bold">₹57.2k–₹59.9k</div></div><div class="bg-white/10 rounded-lg py-2 px-1"><div class="text-white/60">Buffer (5%)</div><div class="font-bold">₹2.9k–₹3.0k</div></div><div class="bg-white/10 rounded-lg py-2 px-1"><div class="text-white/60">Payment</div><div class="font-bold text-gold">Scapia + Cash</div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14">
-
-    <!-- Interactive 6-Day Itinerary with Per-Day Animations -->
     <section id="itinerary" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-coral">Day-by-Day Schedule</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">6-Day Animated Itinerary</h2>
-        </div>
-        <div class="flex flex-wrap gap-1.5" id="dayFilterBtns" role="tablist" aria-label="Filter itinerary by day">
-          <button data-day="all" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-tealdeep text-white transition">All 6 Days</button>
-          <button data-day="0" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 1</button>
-          <button data-day="1" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 2</button>
-          <button data-day="2" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 3</button>
-          <button data-day="3" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 4</button>
-          <button data-day="4" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 5</button>
-          <button data-day="5" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Day 6</button>
-        </div>
-      </div>
-
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-coral">Phuket First · Bangkok Second</span><h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">6-Day Adventure Schedule</h2></div><div class="flex flex-wrap gap-1.5" id="dayFilterBtns" role="tablist" aria-label="Filter itinerary by day"><button data-day="all" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-tealdeep text-white">All 6 Days</button><button data-day="0" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 1</button><button data-day="1" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 2</button><button data-day="2" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 3</button><button data-day="3" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 4</button><button data-day="4" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 5</button><button data-day="5" class="day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15">Day 6</button></div></div>
       <div id="itineraryGrid" class="grid md:grid-cols-2 gap-6"></div>
     </section>
 
-    <!-- Full-Detail Itinerary Poster Section -->
-    <section id="poster" class="relative overflow-hidden bg-white rounded-3xl border border-tealdeep/10 p-6 sm:p-8 shadow-sm">
-      <div class="absolute inset-0 pointer-events-none opacity-15">
-        <img src="backdrop.png" alt="" class="w-full h-full object-cover ken-burns-bg" />
-      </div>
-      <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 space-y-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-coral">Shareable Infographic</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep">Full Itinerary Poster</h2>
-          <p class="text-sm sm:text-base text-tealdeep/75 leading-relaxed">
-            One-glance visual summary covering all 6 days, flight route (HYD/DEL/LKO → Bangkok → Phuket), recommended stays, and per-person budget. Click to inspect full-size or download for your group chat.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button id="openPosterBtn" class="px-4 py-2.5 rounded-xl bg-tealdeep text-white text-sm font-semibold hover:bg-tealdeep/90 transition inline-flex items-center gap-2">
-              <i data-lucide="maximize-2" class="w-4 h-4"></i>
-              <span>View Full Size</span>
-            </button>
-            <a id="downloadPosterBtn" href="itinerary.png" download="Thailand-March-2027-Itinerary.png" class="px-4 py-2.5 rounded-xl bg-coral text-white text-sm font-semibold hover:bg-coral/90 transition inline-flex items-center gap-2">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download PNG</span>
-            </a>
-          </div>
-        </div>
-        <div class="lg:col-span-7 flex justify-center">
-          <button id="posterThumbBtn" class="group relative rounded-2xl overflow-hidden border border-tealdeep/15 shadow-2xl max-w-md w-full focus:outline-none focus:ring-2 focus:ring-coral poster-float poster-sheen transition-transform duration-200 will-change-transform">
-            <img id="posterImage" src="itinerary.png" alt="Thailand March 2027 Bangkok and Phuket 6-Day Itinerary Poster" class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]" />
-            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-tealdeep/90 text-white text-xs font-semibold shadow">Click to Zoom</span>
-          </button>
-        </div>
-      </div>
-    </section>
+    <section id="poster" class="relative overflow-hidden bg-white rounded-3xl border border-tealdeep/10 p-6 sm:p-8 shadow-sm"><div class="absolute inset-0 pointer-events-none opacity-15"><img src="backdrop.png" alt="" class="w-full h-full object-cover ken-burns-bg"/></div><div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center"><div class="lg:col-span-5 space-y-4"><span class="text-xs font-bold uppercase tracking-wider text-coral">Shareable Infographic</span><h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep">Updated Itinerary Poster</h2><p class="text-sm sm:text-base text-tealdeep/75 leading-relaxed">Updated for the <strong>Phuket-first → Bangkok-second</strong> route and the <strong>₹57.2k / ₹59.9k</strong> (+5% buffer) budget.</p><div class="flex flex-wrap gap-3 pt-2"><button id="openPosterBtn" class="px-4 py-2.5 rounded-xl bg-tealdeep text-white text-sm font-semibold flex items-center gap-2"><i data-lucide="maximize-2" class="w-4 h-4"></i><span>View Full Size</span></button><a href="itinerary.png" download="Thailand-March-2027-Itinerary.png" class="px-4 py-2.5 rounded-xl bg-coral text-white text-sm font-semibold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i><span>Download PNG</span></a></div></div><div class="lg:col-span-7 flex justify-center"><button id="posterThumbBtn" class="group relative rounded-2xl overflow-hidden border border-tealdeep/15 shadow-2xl max-w-md w-full poster-float poster-sheen"><img src="itinerary.png" alt="Thailand March 2027 Phuket and Bangkok itinerary poster" class="w-full h-auto block"/><span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-tealdeep/90 text-white text-xs font-semibold">Click to Zoom</span></button></div></div></section>
 
-    <!-- Flights, Stays, Entry Rules & Nightlife Tabs -->
-    <section id="flights-stays" class="space-y-5">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-coral">Logistics &amp; Tips</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">Flights, Stays, Entry &amp; Nightlife</h2>
-      </div>
+    <section id="flights-stays" class="space-y-5"><div><span class="text-xs font-bold uppercase tracking-wider text-coral">Logistics &amp; Smart Cards</span><h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">Flights, Payment, Stays &amp; Entry</h2></div><div class="flex flex-wrap gap-2 border-b border-tealdeep/15 pb-3" id="infoTabs"><button data-tab="payment" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white">Payment Mode</button><button data-tab="flights" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15">Flights</button><button data-tab="stays" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15">Where to Stay</button><button data-tab="entry" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15">Entry Rules</button></div><div id="infoTabContent" class="bg-white rounded-3xl border border-tealdeep/10 p-6 shadow-sm"></div></section>
 
-      <div class="flex flex-wrap gap-2 border-b border-tealdeep/15 pb-3" id="infoTabs">
-        <button data-tab="flights" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white transition">Flights</button>
-        <button data-tab="stays" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Where to Stay</button>
-        <button data-tab="entry" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Entry Rules</button>
-        <button data-tab="nightlife" class="info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition">Nightlife &amp; Safety</button>
-      </div>
+    <section id="budget" class="bg-white rounded-3xl border border-tealdeep/10 p-6 sm:p-8 shadow-sm space-y-6"><div class="flex flex-col md:flex-row md:items-center justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-coral">Cost-Optimized Breakdown</span><h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">Per-Person Budget</h2></div><div class="flex gap-2" id="citySelectBtns"><button data-city="HYD" class="city-btn px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white">Hyderabad (1)</button><button data-city="DEL" class="city-btn px-4 py-2 rounded-xl text-sm font-bold bg-sand text-tealdeep border border-tealdeep/15">Delhi (2)</button></div></div><div class="grid lg:grid-cols-12 gap-8"><div class="lg:col-span-7 space-y-4"><div id="budgetBars" class="space-y-3"></div><div class="pt-4 border-t border-tealdeep/10 space-y-3"><span class="text-xs font-bold uppercase tracking-wider text-tealdeep/70">Optional Extras (Per Person)</span><div class="grid sm:grid-cols-2 gap-2.5"><label class="flex justify-between p-3 rounded-xl bg-sand border border-tealdeep/10 text-sm"><span class="flex gap-2"><input type="checkbox" id="optMuayThai" class="accent-coral"/>Muay Thai</span><strong>+₹3,200</strong></label><label class="flex justify-between p-3 rounded-xl bg-sand border border-tealdeep/10 text-sm"><span class="flex gap-2"><input type="checkbox" id="optSkywalk" class="accent-coral"/>Mahanakhon SkyWalk</span><strong>+₹3,000</strong></label><label class="flex justify-between p-3 rounded-xl bg-sand border border-tealdeep/10 text-sm"><span class="flex gap-2"><input type="checkbox" id="optJetski" class="accent-coral"/>Jet ski / parasail</span><strong>+₹2,400</strong></label><label class="flex justify-between p-3 rounded-xl bg-sand border border-tealdeep/10 text-sm"><span class="flex gap-2"><input type="checkbox" id="optClub" class="accent-coral"/>Night out</span><strong>+₹1,700</strong></label></div></div></div><div class="lg:col-span-5 bg-sand rounded-2xl p-5 border border-tealdeep/10 space-y-4"><div class="text-xs font-bold uppercase tracking-wider text-tealdeep/60">Total Before Buffer (<span id="selectedCityLabel">Hyderabad</span>)</div><div class="text-3xl sm:text-4xl font-extrabold text-tealdeep" id="budgetTotalDisplay">₹57,200</div><div class="p-3.5 rounded-xl bg-white border border-tealdeep/10 flex justify-between"><div><div class="text-xs font-bold">5% buffer kept separate</div><div class="text-[11px] text-tealdeep/60">Contingency reserve</div></div><div class="text-lg font-extrabold text-coral" id="bufferDisplay">₹2,900</div></div><div class="text-xs flex justify-between pt-1 border-t border-tealdeep/10"><span>With 5% buffer:</span><strong id="withBufferDisplay">₹60,100</strong></div></div></div></section>
 
-      <div id="infoTabContent" class="bg-white rounded-3xl border border-tealdeep/10 p-6 shadow-sm"></div>
-    </section>
-
-    <!-- Interactive Budget Calculator -->
-    <section id="budget" class="bg-white rounded-3xl border border-tealdeep/10 p-6 sm:p-8 shadow-sm space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-coral">Interactive Cost Planner</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-tealdeep mt-1">Per-Person Budget (THB 1 = ₹2.4)</h2>
-        </div>
-        <div class="flex flex-wrap gap-2" id="citySelectBtns">
-          <button data-city="HYD" class="city-btn px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white transition">Hyderabad</button>
-          <button data-city="DEL" class="city-btn px-4 py-2 rounded-xl text-sm font-bold bg-sand text-tealdeep border border-tealdeep/15 transition">Delhi</button>
-          <button data-city="LKO" class="city-btn px-4 py-2 rounded-xl text-sm font-bold bg-sand text-tealdeep border border-tealdeep/15 transition">Lucknow</button>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-8 space-y-3" id="budgetBars"></div>
-        <div class="lg:col-span-4 bg-sand rounded-2xl p-5 border border-tealdeep/10 space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-tealdeep/60">Estimated Total (<span id="selectedCityLabel">Hyderabad</span>)</div>
-          <div class="text-3xl sm:text-4xl font-extrabold text-tealdeep" id="budgetTotalDisplay">₹96,600</div>
-          <p class="text-xs text-tealdeep/70">Includes 10% buffer on subtotal. Group total across 3 friends is ~₹3.14 lakh.</p>
-          <div class="border-t border-tealdeep/10 pt-3 space-y-2.5">
-            <div class="text-xs font-bold text-tealdeep">Optional Budget Cuts:</div>
-            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
-              <input type="checkbox" id="cutHanuman" class="w-4 h-4 accent-coral rounded" />
-              <span>Drop Hanuman World <strong class="text-coral">(-₹5,500)</strong></span>
-            </label>
-            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
-              <input type="checkbox" id="cutSkywalk" class="w-4 h-4 accent-coral rounded" />
-              <span>Drop Mahanakhon SkyWalk <strong class="text-coral">(-₹3,000)</strong></span>
-            </label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Booking Checklist -->
-    <section id="checklist" class="bg-tealdeep text-white rounded-3xl p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-gold">Action Plan</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Book Now Checklist</h2>
-        </div>
-        <div class="text-sm font-semibold bg-white/10 px-3.5 py-1.5 rounded-xl">
-          <span id="checklistCount">0</span> / 9 Completed
-        </div>
-      </div>
-      <div class="w-full bg-white/15 h-2 rounded-full overflow-hidden">
-        <div id="checklistProgress" class="bg-coral h-full rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <div id="checklistItems" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
-
+    <section id="checklist" class="bg-tealdeep text-white rounded-3xl p-6 sm:p-8 space-y-5"><div class="flex justify-between"><div><span class="text-xs font-bold uppercase tracking-wider text-gold">Action Plan</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Book Now Checklist</h2></div><div class="text-sm font-semibold bg-white/10 px-3.5 py-1.5 rounded-xl"><span id="checklistCount">0</span> / 9 Completed</div></div><div class="w-full bg-white/15 h-2 rounded-full"><div id="checklistProgress" class="bg-coral h-full rounded-full transition-all" style="width:0%"></div></div><div id="checklistItems" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div></section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-tealdeep/60 border-t border-tealdeep/10">
-    Thailand March 2027 • Bangkok &amp; Phuket (Sat 20 – Thu 25 Mar 2027) • Built from Mirza's 6-day itinerary plan
-  </footer>
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-tealdeep/60 border-t border-tealdeep/10">Thailand March 2027 • Phuket &amp; Bangkok • Sat 20 – Thu 25 Mar 2027</footer>
 
-  <!-- Lightbox Modal for Full Itinerary Poster -->
-  <div id="posterModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Full-size Itinerary Poster">
-    <div class="relative max-w-3xl w-full max-h-[92vh] bg-sand rounded-2xl p-3 sm:p-4 flex flex-col gap-3 shadow-2xl">
-      <div class="flex items-center justify-between px-1">
-        <span class="font-bold text-tealdeep text-sm">Thailand March 2027 — Full Itinerary Poster</span>
-        <div class="flex items-center gap-2">
-          <a href="itinerary.png" download="Thailand-March-2027-Itinerary.png" class="px-3 py-1.5 rounded-lg bg-coral text-white text-xs font-semibold hover:bg-coral/90 transition">Download PNG</a>
-          <button id="closePosterBtn" class="px-3 py-1.5 rounded-lg bg-tealdeep text-white text-xs font-semibold hover:bg-tealdeep/90 transition">Close</button>
-        </div>
-      </div>
-      <div class="overflow-y-auto rounded-xl flex justify-center bg-white">
-        <img src="itinerary.png" alt="Full Itinerary Poster" class="max-w-full h-auto" />
-      </div>
-    </div>
-  </div>
+  <div id="posterModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true"><div class="relative max-w-3xl w-full max-h-[92vh] bg-sand rounded-2xl p-3 flex flex-col gap-3"><div class="flex justify-between px-1"><span class="font-bold text-tealdeep text-sm">Thailand March 2027 — Itinerary Poster</span><button id="closePosterBtn" class="px-3 py-1.5 rounded-lg bg-tealdeep text-white text-xs">Close</button></div><div class="overflow-y-auto rounded-xl flex justify-center bg-white"><img src="itinerary.png" alt="Full itinerary poster" class="max-w-full h-auto"/></div></div></div>
 
   <script>
-    const DAYS = [
-      {
-        day: 'Day 1', date: 'Sat 20 Mar', city: 'Bangkok', title: 'Land & Soi 11 Nightlife',
-        spend: 'Clubs/drinks ~THB 1,200 · Dinner THB 400',
-        animType: 'day1',
-        highlights: [
-          { time: 'By 16:00', text: 'Land at Suvarnabhumi (BKK). Grab/Bolt to Soi 11 (~45 min) or Airport Rail Link to Phaya Thai + BTS to Nana.' },
-          { time: '18:00', text: 'Check in & shower (all tonight is within 200 m of the hotel).' },
-          { time: '19:30', text: 'Dinner on the Soi 11 / Asok side — zero commute after your flight.' },
-          { time: '21:00', text: 'Drinks at Above Eleven (33rd fl Fraser Suites, open 5 p.m.–2 a.m., cocktails THB 400–600).' },
-          { time: '22:30', text: 'Levels (6th fl Aloft Sukhumvit 11, 3 party zones; often free before 22–23:00, then THB 300–500 w/ drink).' },
-          { time: '00:30', text: 'Sugar Club (37 Soi 11, hip-hop, THB 200W / THB 300M w/ 1 free drink). Last orders 01:00–01:30; bed by 02:00.' }
-        ]
-      },
-      {
-        day: 'Day 2', date: 'Sun 21 Mar', city: 'Bangkok', title: 'SkyWalk, MBK, Muay Thai & Khao San',
-        spend: 'SkyWalk THB 1,250 · Muay Thai THB 1,350',
-        animType: 'day2',
-        highlights: [
-          { time: '10:00', text: 'King Power Mahanakhon SkyWalk (Silom). Day entry 10:00–16:00 (last redemption 15:30). ~THB 1,250 on Expedia Thailand; skip photo upsell.' },
-          { time: '12:30', text: 'Lunch around Silom.' },
-          { time: '14:00', text: 'MBK Center for electronics & sneakers (or swap in Chatuchak Weekend Market — Sat & Sun only).' },
-          { time: '17:00', text: 'Grab to Rajadamnern Stadium, 8 Rajadamnern Nok Road.' },
-          { time: '18:00', text: 'Muay Thai fights (Sunday cards 17:00 or 18:00; THB 1,340 2nd class to THB 4,450 VIP, book 7–14 days ahead).' },
-          { time: '21:30', text: 'Khao San Road (10–15 min away): open-air, loud, no dress code. 1–2 hours, back by 00:30.' }
-        ]
-      },
-      {
-        day: 'Day 3', date: 'Mon 22 Mar', city: 'Phuket', title: 'Fly to Phuket & Bangla Road',
-        spend: 'Flight THB 816+ · Water sports THB 1,000 · Night THB 1,200',
-        animType: 'day3',
-        highlights: [
-          { time: '10:00–12:00', text: 'Nonstop Bangkok → Phuket (1h25–1h40) on AirAsia/Lion (mostly DMK) or Vietjet (BKK), from THB 816.' },
-          { time: '14:00', text: 'Phuket airport to Patong (~1 hr). Use airport taxi counter or Grab and agree fare first.' },
-          { time: '15:30', text: 'Check in, beach time or water sports (jet skis THB 1,000–2,000/hr — film before & after, or pick parasailing).' },
-          { time: '21:30', text: 'Bangla Road (pedestrian-only after 18:00). Illuzion (#9 DJ Mag Top 100 2026) & Sugar Club Phuket + Skylight 5th fl rooftop.' },
-          { time: '02:00', text: 'Call it a night — Phi Phi speedboat pickup is early tomorrow.' }
-        ]
-      },
-      {
-        day: 'Day 4', date: 'Tue 23 Mar', city: 'Phuket', title: 'Phi Phi & Maya Bay Speedboat',
-        spend: 'Speedboat tour THB 2,200 (book w/ free cancellation)',
-        animType: 'day4',
-        highlights: [
-          { time: '07:00–08:00', text: 'Pickup (hotel or Royal Phuket Marina/pier depending on operator).' },
-          { time: 'Full Day', text: 'Shared speedboat to Maya Bay, Pileh Lagoon, Monkey Beach & Khai/Bamboo Island w/ snorkel gear & buffet lunch ($44–$72).' },
-          { time: 'Note', text: 'Maya Bay: no swimming (open in March; closes Aug–Sep). Pileh Lagoon: swim & snorkel (no cliff-jumping).' },
-          { time: '17:00–18:00', text: 'Return to Patong, Thai massage, dinner at Malin Plaza night market, and an early night.' }
-        ]
-      },
-      {
-        day: 'Day 5', date: 'Wed 24 Mar', city: 'Phuket', title: 'Hanuman World, Kata & Karon Sunset',
-        spend: 'Hanuman World C+ THB 2,300',
-        animType: 'day5',
-        highlights: [
-          { time: '08:00', text: 'Hanuman World Phuket (4 Chaofa East Rd). Book 08:00 World C+ (10 zipline platforms, roller coaster, skywalk, buffet — $67.88 / THB 2,300).' },
-          { time: '13:00', text: 'Lunch, then Kata Beach (29–30°C calm sea in March, great snorkelling & paddleboarding; no surf in dry season).' },
-          { time: '17:30', text: 'Sunset at Karon Viewpoint.' },
-          { time: 'Night', text: 'Last Bangla Road night if you have an afternoon Thu flight; if on the 09:10 DEL flight, eat dinner & sleep by 22:00.' }
-        ]
-      },
-      {
-        day: 'Day 6', date: 'Thu 25 Mar', city: 'Home', title: 'Souvenirs & Fly Home from HKT',
-        spend: 'Share 1 cab to Phuket Airport (HKT)',
-        animType: 'day6',
-        highlights: [
-          { time: 'Morning Flight', text: 'If on 09:10 AI 379 (DEL), leave Patong around 05:15 (~1h drive + 3h international check-in buffer).' },
-          { time: 'Afternoon Flight', text: 'Sleep in, breakfast, souvenirs at Jungceylon Mall, and pre-booked cab with a 3-hour airport buffer.' },
-          { time: 'Departure', text: 'Hyderabad, Delhi & Lucknow flights leave from HKT — share one cab together.' }
-        ]
-      }
+    const DAYS=[
+      {day:'Day 1',date:'Sat 20 Mar',city:'Phuket',title:'Land in Phuket, Patong & Malin Plaza',spend:'Hostel triple ~฿1,800/night · Malin Plaza street food',anim:'plane',highlights:[['Arrival','Fly into Phuket (HKT) so you tackle island adventures first while fresh.'],['Check-in','Settle into a private hostel triple in Patong (~฿1,800/night split 3 ways).'],['Evening','Walk Patong Beach, get a Thai massage, and eat at Malin Plaza night market.']]},
+      {day:'Day 2',date:'Sun 21 Mar',city:'Phuket',title:'Phi Phi & Maya Bay Speedboat',spend:'Included adventure: ₹3,840 (~฿1,600)',anim:'boat',highlights:[['07:00–08:00','Take an early shared speedboat pickup with free cancellation.'],['Islands','Maya Bay, Pileh Lagoon, Monkey Beach and Khai/Bamboo Island.'],['Evening','Return around 17:30–18:00 and relax in Patong.']]},
+      {day:'Day 3',date:'Mon 22 Mar',city:'Phuket',title:'Hanuman World, Kata & Karon Sunset',spend:'Included adventure: ₹5,520',anim:'zip',highlights:[['08:00','Book the 08:00 Hanuman World zipline slot.'],['13:00','Lunch, then Kata Beach for calm 29–30°C snorkelling.'],['17:30','Golden-hour sunset at Karon Viewpoint.']]},
+      {day:'Day 4',date:'Tue 23 Mar',city:'Bangkok',title:'Fly Phuket → Bangkok & Soi 11',spend:'HKT→BKK from ฿816 · Hostel triple ~฿2,200/night',anim:'plane',highlights:[['Morning','Take a nonstop HKT→Bangkok flight (about 1h25).'],['Check-in','Use Airport Rail Link + BTS to Nana/Asok and stay near Soi 11.'],['Evening','Explore Soi 11 and Asok on foot.']]},
+      {day:'Day 5',date:'Wed 24 Mar',city:'Bangkok',title:'MBK Center, Street Food & Khao San',spend:'Food ~฿600/day · Khao San walk is free',anim:'bag',highlights:[['Daytime','Browse MBK Center for electronics and sneakers.'],['Food','Eat street food around Siam, Silom or Yaowarat.'],['Evening','Walk Khao San Road or add an optional night out.']]},
+      {day:'Day 6',date:'Thu 25 Mar',city:'Home',title:'Souvenirs & Late Flight Home from BKK',spend:'Airport Rail Link + BTS for cheap airport transfer',anim:'bag',highlights:[['Morning/Afternoon','Buy souvenirs and snacks.'],['Departure','Take a late flight home from Bangkok (BKK).']]}
     ];
 
-    function getDayAnimSVG(type) {
-      if (type === 'day1') {
-        return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><g class="anim-plane"><path d="M8 22 L28 16 L36 6 L40 8 L35 16 L48 14 L52 10 L55 11 L52 17 L56 20 L52 21 L47 19 L34 23 L38 33 L33 34 L26 24 L10 26 Z" fill="#e86a48"/></g></svg>`;
-      }
-      if (type === 'day2') {
-        return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><g class="anim-jab"><rect x="16" y="14" width="24" height="18" rx="8" fill="#e86a48"/><rect x="12" y="19" width="8" height="9" rx="3" fill="#0f3d3e"/><circle cx="32" cy="20" r="3" fill="#ffffff" opacity="0.5"/></g></svg>`;
-      }
-      if (type === 'day3') {
-        return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><g class="anim-neon"><rect x="8" y="10" width="48" height="24" rx="6" fill="#0f3d3e" stroke="#e86a48" stroke-width="2.5"/><text x="32" y="26" text-anchor="middle" fill="#e86a48" font-size="10" font-weight="800">BANGLA</text></g></svg>`;
-      }
-      if (type === 'day4') {
-        return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><g class="anim-boat"><path d="M12 24 L46 24 L54 18 L22 18 Z" fill="#0f3d3e"/><path d="M24 18 L34 11 L42 18 Z" fill="#e86a48"/></g><path d="M4 32 Q 14 28 24 32 T 44 32 T 60 32" fill="none" stroke="#38bdf8" stroke-width="2.5" class="anim-wave"/></svg>`;
-      }
-      if (type === 'day5') {
-        return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><line x1="6" y1="8" x2="58" y2="26" stroke="#0f3d3e" stroke-width="2"/><g class="anim-zip"><circle cx="20" cy="13" r="3.5" fill="#e86a48"/><rect x="16" y="18" width="8" height="7" rx="2" fill="#0f3d3e"/></g><circle cx="48" cy="34" r="7" fill="#e0a458" class="anim-sun"/></svg>`;
-      }
-      return `<svg viewBox="0 0 64 44" class="w-16 h-11 shrink-0"><g class="anim-bag"><rect x="18" y="14" width="28" height="22" rx="4" fill="#e86a48"/><path d="M25 14 C25 8 39 8 39 14" fill="none" stroke="#0f3d3e" stroke-width="2.5"/></g></svg>`;
-    }
+    function animSVG(type){ if(type==='boat')return '<svg viewBox="0 0 64 44" class="w-16 h-11"><g class="anim-boat"><path d="M12 24L46 24L54 18L22 18Z" fill="#0f3d3e"/><path d="M24 18L34 11L42 18Z" fill="#e86a48"/></g><path d="M4 32Q14 28 24 32T44 32T60 32" fill="none" stroke="#38bdf8" stroke-width="2.5" class="anim-wave"/></svg>'; if(type==='zip')return '<svg viewBox="0 0 64 44" class="w-16 h-11"><line x1="6" y1="8" x2="58" y2="26" stroke="#0f3d3e" stroke-width="2"/><g class="anim-zip"><circle cx="20" cy="13" r="3.5" fill="#e86a48"/></g><circle cx="48" cy="34" r="7" fill="#e0a458" class="anim-sun"/></svg>'; if(type==='plane')return '<svg viewBox="0 0 64 44" class="w-16 h-11"><g class="anim-plane"><path d="M8 22L28 16L36 6L40 8L35 16L48 14L52 10L55 11L52 17L56 20L52 21L47 19L34 23L38 33L33 34L26 24L10 26Z" fill="#e86a48"/></g></svg>'; return '<svg viewBox="0 0 64 44" class="w-16 h-11"><g class="anim-bag"><rect x="18" y="14" width="28" height="22" rx="4" fill="#e86a48"/><path d="M25 14C25 8 39 8 39 14" fill="none" stroke="#0f3d3e" stroke-width="2.5"/></g></svg>'; }
 
-    let selectedDayFilter = 'all';
-    function renderDays() {
-      const grid = document.getElementById('itineraryGrid');
-      const items = selectedDayFilter === 'all' ? DAYS.map((d, i) => ({ ...d, idx: i })) : [{ ...DAYS[Number(selectedDayFilter)], idx: Number(selectedDayFilter) }];
-      grid.className = selectedDayFilter === 'all' ? 'grid md:grid-cols-2 gap-6' : 'grid grid-cols-1 max-w-3xl mx-auto gap-6';
-      grid.innerHTML = items.map((d, k) => `
-        <article class="card-enter bg-white rounded-3xl border border-tealdeep/10 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4" style="animation-delay:${k * 60}ms">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div>
-                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-coral">
-                  <span>${d.day}</span><span>•</span><span>${d.date}</span><span>•</span><span class="text-tealdeep/70">${d.city}</span>
-                </div>
-                <h3 class="text-xl font-extrabold text-tealdeep mt-1">${d.title}</h3>
-              </div>
-              ${getDayAnimSVG(d.animType)}
-            </div>
-            <ul class="space-y-2.5 text-sm text-tealdeep/85">
-              ${d.highlights.map(h => `
-                <li class="flex gap-2.5">
-                  <span class="font-bold text-tealdeep shrink-0 min-w-[78px]">${h.time}</span>
-                  <span>${h.text}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-          <div class="pt-3 border-t border-tealdeep/10 text-xs font-semibold text-tealdeep/70 flex items-center gap-1.5">
-            <i data-lucide="wallet" class="w-3.5 h-3.5 text-coral"></i>
-            <span>${d.spend}</span>
-          </div>
-        </article>
-      `).join('');
-      if (window.lucide) lucide.createIcons();
-    }
+    let selectedDay='all';
+    function renderDays(){const grid=document.getElementById('itineraryGrid');const items=selectedDay==='all'?DAYS.map((d,i)=>({...d,i})): [{...DAYS[+selectedDay],i:+selectedDay}];grid.innerHTML=items.map((d,k)=>`<article class="card-enter bg-white rounded-3xl border border-tealdeep/10 p-6 shadow-sm hover:shadow-md flex flex-col justify-between gap-4"><div><div class="flex justify-between gap-3 mb-4"><div><div class="text-xs font-bold uppercase tracking-wider text-coral">${d.day} • ${d.date} • <span class="text-tealdeep/70">${d.city}</span></div><h3 class="text-xl font-extrabold text-tealdeep mt-1">${d.title}</h3></div>${animSVG(d.anim)}</div><ul class="space-y-2.5 text-sm text-tealdeep/85">${d.highlights.map(h=>`<li class="flex gap-2.5"><span class="font-bold min-w-[82px]">${h[0]}</span><span>${h[1]}</span></li>`).join('')}</ul></div><div class="pt-3 border-t border-tealdeep/10 text-xs font-semibold text-tealdeep/70 flex gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-coral"></i>${d.spend}</div></article>`).join('');if(window.lucide)lucide.createIcons();}
+    document.getElementById('dayFilterBtns').addEventListener('click',e=>{const b=e.target.closest('.day-tab');if(!b)return;selectedDay=b.dataset.day;document.querySelectorAll('.day-tab').forEach(x=>x.className=x.dataset.day===selectedDay?'day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-tealdeep text-white':'day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15');renderDays();});
 
-    document.getElementById('dayFilterBtns').addEventListener('click', (e) => {
-      const btn = e.target.closest('.day-tab');
-      if (!btn) return;
-      selectedDayFilter = btn.dataset.day;
-      document.querySelectorAll('.day-tab').forEach(b => {
-        const active = b.dataset.day === selectedDayFilter;
-        b.className = active
-          ? 'day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-tealdeep text-white transition'
-          : 'day-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition';
-      });
-      renderDays();
-    });
+    const INFO={payment:`<div class="overflow-x-auto text-sm"><table class="w-full text-left"><thead><tr class="border-b text-xs uppercase text-tealdeep/60"><th class="py-2.5">Category</th><th>Pay With</th><th>Why</th></tr></thead><tbody><tr class="border-b"><td class="py-3 font-bold">All flights</td><td class="py-3 pr-3 font-semibold text-coral">Scapia app</td><td>20% coins; compare final fare and booking fee.</td></tr><tr class="border-b"><td class="py-3 font-bold">Hostels, tours, restaurants</td><td class="py-3 pr-3 font-semibold text-coral">Scapia card</td><td>0% forex markup.</td></tr><tr class="border-b"><td class="py-3 font-bold">Street food and markets</td><td class="py-3 pr-3 font-semibold">Cash (THB)</td><td>Carry ~฿4,000–5,000 per person.</td></tr><tr><td class="py-3 font-bold">Backup only</td><td class="py-3 pr-3">ICICI Coral</td><td>3.5% forex markup—use only in an emergency.</td></tr></tbody></table></div><div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs"><div class="p-3 rounded-xl bg-sand"><strong>ATM:</strong> Avoid credit-card cash withdrawals and Thai ATM fee surprises.</div><div class="p-3 rounded-xl bg-sand"><strong>UPI:</strong> Do not rely on UPI abroad.</div><div class="p-3 rounded-xl bg-sand"><strong>Setup:</strong> Enable international transactions before departure.</div></div>`,flights:`<div class="text-sm space-y-3"><p><strong>Why Phuket first, Bangkok second?</strong> Bangkok has more flights home to India and generally cheaper late-evening departures.</p><div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="border-b text-xs uppercase text-tealdeep/60"><th class="py-2.5">Traveller</th><th>Planning flights</th></tr></thead><tbody><tr class="border-b"><td class="py-3 font-bold">Hyderabad (1 person)</td><td class="py-3 font-bold text-coral">₹26,500</td></tr><tr><td class="py-3 font-bold">Delhi (2 people)</td><td class="py-3 font-bold text-coral">₹29,200</td></tr></tbody></table></div><p class="text-xs text-tealdeep/70">Prices are planning estimates and must be confirmed before booking.</p></div>`,stays:`<div class="grid sm:grid-cols-2 gap-4 text-sm"><div class="p-4 rounded-2xl bg-sand"><div class="text-xs font-bold text-coral uppercase">Patong • 3 nights</div><div class="font-bold mt-1">Private hostel triple</div><div class="text-xs mt-1">Budget ~฿1,800/night, e.g. BearPacker, Lub d or myPatong Social Hostel.</div></div><div class="p-4 rounded-2xl bg-sand"><div class="text-xs font-bold text-coral uppercase">Bangkok • 2 nights</div><div class="font-bold mt-1">Soi 11 / Nana triple</div><div class="text-xs mt-1">Budget ~฿2,200/night, e.g. lyf Sukhumvit 8 or Citin Sukhumvit 11.</div></div></div>`,entry:`<div class="text-sm space-y-3"><p>Indian passport holders should verify the current Thai entry rules before travel. Use official Thai immigration and embassy sources.</p><ul class="list-disc pl-5 space-y-2"><li><strong>Passport:</strong> at least 6 months validity.</li><li><strong>TDAC:</strong> complete the Thailand Digital Arrival Card online in the permitted pre-arrival window.</li><li><strong>Funds and onward ticket:</strong> keep proof of funds and your BKK→India ticket available.</li></ul></div>`};let activeInfo='payment';function renderInfo(){document.getElementById('infoTabContent').innerHTML=INFO[activeInfo]}document.getElementById('infoTabs').addEventListener('click',e=>{const b=e.target.closest('.info-tab');if(!b)return;activeInfo=b.dataset.tab;document.querySelectorAll('.info-tab').forEach(x=>x.className=x.dataset.tab===activeInfo?'info-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white':'info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15');renderInfo();});
 
-    // Info Tabs
-    const INFO_CONTENT = {
-      flights: `
-        <div class="space-y-4">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr class="border-b border-tealdeep/15 text-xs uppercase text-tealdeep/60">
-                  <th class="py-2.5 pr-4">Traveller</th>
-                  <th class="py-2.5 pr-4">Sat 20 Mar (Home → BKK)</th>
-                  <th class="py-2.5 pr-4">Mon 22 Mar (BKK → HKT)</th>
-                  <th class="py-2.5 pr-4">Thu 25 Mar (HKT → Home)</th>
-                  <th class="py-2.5">Planning Fare</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-tealdeep/10">
-                <tr>
-                  <td class="py-3 pr-4 font-bold text-tealdeep">Hyderabad</td>
-                  <td class="py-3 pr-4">IndiGo or Thai Airways nonstop (~3h35, ~₹11,500 one way; IndiGo lands ~16:10)</td>
-                  <td class="py-3 pr-4">Thai AirAsia, Thai Lion or Thai Vietjet nonstop (1h25, from THB 816 / ₹2,000)</td>
-                  <td class="py-3 pr-4">Air India nonstop to HYD (~4h05, from THB 4,925 / ₹11,800 — verify on booking page)</td>
-                  <td class="py-3 font-bold text-coral">₹30,000</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-bold text-tealdeep">Delhi</td>
-                  <td class="py-3 pr-4">Air India or IndiGo nonstop (~4h15, from ₹13,583)</td>
-                  <td class="py-3 pr-4">Same</td>
-                  <td class="py-3 pr-4">Air India nonstop to DEL (~4h55, THB 7,740–8,820 / ₹18,600–21,200; AI 379 at 09:10)</td>
-                  <td class="py-3 font-bold text-coral">₹38,000</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-bold text-tealdeep">Lucknow</td>
-                  <td class="py-3 pr-4">Thai AirAsia nonstop (4/wk, return ~₹23,500) or Air India via DEL (3h+ layover)</td>
-                  <td class="py-3 pr-4">Same</td>
-                  <td class="py-3 pr-4">Air India HKT → DEL → LKO</td>
-                  <td class="py-3 font-bold text-coral">₹44,000</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-xs text-tealdeep/70"><strong>Tips:</strong> Book 1 ticket LKO→DEL→BKK with 3h+ layover so Delhi &amp; Lucknow land together. Pick an afternoon HKT→DEL return if available; otherwise make Wed 24 Mar a quiet night.</p>
-        </div>
-      `,
-      stays: `
-        <div class="space-y-4">
-          <p class="text-sm text-tealdeep/80">Book <strong>1 triple room per city</strong>: budget THB 3,000/night in Bangkok and THB 2,400/night in Patong (5 nights = THB 13,200 / ~₹31,700 group total, ₹10,560 pp). Price triple rooms for 20–25 Mar before paying.</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Bangkok • Soi 11</div>
-              <div class="font-bold text-tealdeep mt-0.5">Eleven Hotel Bangkok Sukhumvit 11</div>
-              <div class="text-xs text-tealdeep/75 mt-1">4-star, 8.4/10 (2,600 reviews) · From $45 (avg $60 wknt / $79 wkend)</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Bangkok • Soi 11</div>
-              <div class="font-bold text-tealdeep mt-0.5">Citin Sukhumvit 11 Nana</div>
-              <div class="text-xs text-tealdeep/75 mt-1">3-star beside Soi 11, 7.0/10 (1,236 reviews) · From ~C$47</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Bangkok • 100m Soi 11</div>
-              <div class="font-bold text-tealdeep mt-0.5">lyf Sukhumvit 8</div>
-              <div class="text-xs text-tealdeep/75 mt-1">8.9/10 (2,520 reviews) · Check triple room price</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Patong • Pool</div>
-              <div class="font-bold text-tealdeep mt-0.5">BearPacker Patong Hostel</div>
-              <div class="text-xs text-tealdeep/75 mt-1">5 min walk to Bangla Rd &amp; beach, 8.3/10 (1,634 ratings) · $25–$51</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Patong • Rooftop</div>
-              <div class="font-bold text-tealdeep mt-0.5">myPatong Social Hostel</div>
-              <div class="text-xs text-tealdeep/75 mt-1">2 min to Bangla Rd, rooftop terrace, 7.3/10 · From $31.50</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand border border-tealdeep/10">
-              <div class="text-xs font-bold text-coral uppercase">Patong • Top Rated</div>
-              <div class="font-bold text-tealdeep mt-0.5">Lub d Phuket Patong</div>
-              <div class="text-xs text-tealdeep/75 mt-1">9.0/10 (539 reviews) · ~$38–$41/night</div>
-            </div>
-          </div>
-        </div>
-      `,
-      entry: `
-        <div class="space-y-3 text-sm text-tealdeep/85">
-          <p>Indian passport holders have a <strong>30-day visa exemption</strong> (since 15 Sep 2026). Because rules flipped twice in 2026, re-check the Thai embassy page the week before you fly (week of 13 Mar).</p>
-          <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Passport validity:</strong> Valid at least 6 months past return (past 25 September 2027).</li>
-            <li><strong>Thailand Digital Arrival Card (TDAC):</strong> Free, filed online on the official immigration portal in the days before landing (from 17 Mar; check exact portal lead-time wording).</li>
-            <li><strong>Onward ticket &amp; proof of funds:</strong> Keep your Phuket→India return ticket and THB 20,000 per person (cash or bank screenshot) ready.</li>
-          </ul>
-        </div>
-      `,
-      nightlife: `
-        <div class="space-y-4 text-sm">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-tealdeep/15 text-xs uppercase text-tealdeep/60">
-                  <th class="py-2 pr-4">Venue</th>
-                  <th class="py-2 pr-4">Area</th>
-                  <th class="py-2 pr-4">Hours</th>
-                  <th class="py-2">Entry</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-tealdeep/10">
-                <tr><td class="py-2.5 pr-4 font-bold">Levels</td><td class="py-2.5 pr-4">Soi 11, Bangkok</td><td class="py-2.5 pr-4">22:00 to late</td><td class="py-2.5">Often free before 22:00–23:00, then THB 300–500 w/ drink</td></tr>
-                <tr><td class="py-2.5 pr-4 font-bold">Sugar Club</td><td class="py-2.5 pr-4">Soi 11, Bangkok</td><td class="py-2.5 pr-4">22:00 to late</td><td class="py-2.5">THB 200 women, THB 300 men, 1 free drink</td></tr>
-                <tr><td class="py-2.5 pr-4 font-bold">Illuzion</td><td class="py-2.5 pr-4">Bangla Road, Patong</td><td class="py-2.5 pr-4">21:00 to 04:00</td><td class="py-2.5">Free on quiet nights; THB 500–1,200+ for events</td></tr>
-                <tr><td class="py-2.5 pr-4 font-bold">Sugar Club</td><td class="py-2.5 pr-4">Bangla Road, Patong</td><td class="py-2.5 pr-4">Evening to late</td><td class="py-2.5">THB 300–500 w/ drink (+ Skylight rooftop on 5th fl)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-xs text-tealdeep/75"><strong>Safety &amp; Savvy Tips:</strong> Patong drinks run THB 200–400 (bottles from THB 2,400); Illuzion's THB 800 open bar (21:00–01:00) is reported to pour weak drinks. Always photograph/film Patong jet skis before &amp; after or choose parasailing. Buy Muay Thai tickets from stadium-listed vendors/Ticketmelon (+3% fee) to avoid hotel desk markups.</p>
-        </div>
-      `
-    };
+    const CITY={HYD:{name:'Hyderabad',core:47800,base:57200,buffer:2900},DEL:{name:'Delhi',core:50500,base:59900,buffer:3000}};let city='HYD';
+    function renderBudget(){const c=CITY[city],extras=(opt('optMuayThai',3200)+opt('optSkywalk',3000)+opt('optJetski',2400)+opt('optClub',1700));const total=c.base+extras;const buffer=extras?Math.round(total*.05/100)*100:c.buffer;document.getElementById('selectedCityLabel').textContent=c.name;document.getElementById('budgetTotalDisplay').textContent='₹'+total.toLocaleString('en-IN');document.getElementById('bufferDisplay').textContent='₹'+buffer.toLocaleString('en-IN');document.getElementById('withBufferDisplay').textContent='₹'+(total+buffer).toLocaleString('en-IN');const rows=[['Core Trip','Flights, hostel, food, transport and markets',c.core,'bg-tealdeep'],['Phi Phi + Hanuman World','Best-value adventures',9400,'bg-coral']];if(extras)rows.push(['Selected Optionals','Optional extras',extras,'bg-gold']);const max=Math.max(...rows.map(r=>r[2]),1);document.getElementById('budgetBars').innerHTML=rows.map(r=>`<div class="space-y-1"><div class="flex justify-between text-sm"><div><span class="font-bold">${r[0]}</span> <span class="text-xs text-tealdeep/60 hidden sm:inline">• ${r[1]}</span></div><strong>₹${r[2].toLocaleString('en-IN')}</strong></div><div class="w-full h-3 bg-sand rounded-full"><div class="budget-bar-fill h-full rounded-full ${r[3]}" style="width:${Math.round(r[2]/max*100)}%"></div></div></div>`).join('')}
+    function opt(id,val){return document.getElementById(id).checked?val:0}document.getElementById('citySelectBtns').addEventListener('click',e=>{const b=e.target.closest('.city-btn');if(!b)return;city=b.dataset.city;document.querySelectorAll('.city-btn').forEach(x=>x.className=x.dataset.city===city?'city-btn px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white':'city-btn px-4 py-2 rounded-xl text-sm font-bold bg-sand text-tealdeep border border-tealdeep/15');renderBudget()});['optMuayThai','optSkywalk','optJetski','optClub'].forEach(id=>document.getElementById(id).addEventListener('change',renderBudget));
 
-    let activeInfoTab = 'flights';
-    function renderInfoTab() {
-      document.getElementById('infoTabContent').innerHTML = INFO_CONTENT[activeInfoTab];
-    }
-    document.getElementById('infoTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.info-tab');
-      if (!btn) return;
-      activeInfoTab = btn.dataset.tab;
-      document.querySelectorAll('.info-tab').forEach(b => {
-        const active = b.dataset.tab === activeInfoTab;
-        b.className = active
-          ? 'info-tab px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white transition'
-          : 'info-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-tealdeep border border-tealdeep/15 hover:border-coral transition';
-      });
-      renderInfoTab();
-    });
+    const CHECK=['Check passport validity','Book the open-jaw flights on Scapia','Enable international card transactions','Book Patong and Soi 11 hostels','Book Phi Phi speedboat','Book 08:00 Hanuman World slot','Carry ~฿4,000–5,000 cash','Re-check Thai entry rules','File TDAC online'];let state=JSON.parse(localStorage.getItem('thailand2027_checks_v3')||'null')||Array(CHECK.length).fill(false);function renderCheck(){const done=state.filter(Boolean).length;document.getElementById('checklistCount').textContent=done;document.getElementById('checklistProgress').style.width=(done/CHECK.length*100)+'%';document.getElementById('checklistItems').innerHTML=CHECK.map((x,i)=>`<label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/10 text-sm"><input type="checkbox" data-i="${i}" ${state[i]?'checked':''} class="mt-0.5 accent-coral"><span class="${state[i]?'line-through text-white/50':'text-white/95'}">${x}</span></label>`).join('')}document.getElementById('checklistItems').addEventListener('change',e=>{if(e.target.type==='checkbox'){state[+e.target.dataset.i]=e.target.checked;localStorage.setItem('thailand2027_checks_v3',JSON.stringify(state));renderCheck()}});
 
-    // Budget Calculator
-    const CITY_DATA = {
-      HYD: { name: 'Hyderabad', flights: 30000, buffer: 8800, total: 96600 },
-      DEL: { name: 'Delhi', flights: 38000, buffer: 9600, total: 105400 },
-      LKO: { name: 'Lucknow', flights: 44000, buffer: 10200, total: 112000 }
-    };
-    let selectedCity = 'HYD';
+    const modal=document.getElementById('posterModal');function openModal(){modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden')}document.getElementById('openPosterBtn').addEventListener('click',openModal);document.getElementById('openPosterBtnNav').addEventListener('click',openModal);document.getElementById('posterThumbBtn').addEventListener('click',openModal);document.getElementById('closePosterBtn').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
-    function renderBudget() {
-      const c = CITY_DATA[selectedCity];
-      const cutH = document.getElementById('cutHanuman').checked ? 5500 : 0;
-      const cutS = document.getElementById('cutSkywalk').checked ? 3000 : 0;
-      const activities = 19440 - cutH - cutS;
-      const subtotal = c.flights + 10560 + activities + 11520 + 11520 + 4800;
-      const buffer = (cutH === 0 && cutS === 0) ? c.buffer : Math.round((subtotal * 0.1) / 100) * 100;
-      const total = (cutH === 0 && cutS === 0) ? c.total : subtotal + buffer;
+    (function(){const c=document.getElementById('ambientParticles'),ctx=c.getContext('2d');let w,h,run=true,raf;function size(){const r=c.parentElement.getBoundingClientRect();w=c.width=r.width;h=c.height=r.height}addEventListener('resize',size);size();const motes=Array.from({length:38},()=>({x:Math.random(),y:Math.random(),r:1.2+Math.random()*2.6,vx:(Math.random()-0.5)*.00035,vy:-.0002-Math.random()*.00045,a:.25+Math.random()*.55,hue:Math.random()>.4?'224,164,88':'232,106,72'}));function draw(){ctx.clearRect(0,0,w,h);motes.forEach(m=>{if(run){m.x+=m.vx;m.y+=m.vy;if(m.y<-.05){m.y=1.05;m.x=Math.random()}if(m.x<-.05)m.x=1.05;if(m.x>1.05)m.x=-.05}ctx.beginPath();ctx.arc(m.x*w,m.y*h,m.r,0,Math.PI*2);ctx.fillStyle=`rgba(${m.hue},${m.a})`;ctx.fill()});if(run)raf=requestAnimationFrame(draw)}draw();document.getElementById('motionToggleBtn').addEventListener('click',()=>{run=!run;document.body.classList.toggle('motion-paused',!run);document.getElementById('motionToggleLabel').textContent=run?'Motion: On':'Motion: Off';if(raf)cancelAnimationFrame(raf);if(run)draw()})})();
 
-      document.getElementById('selectedCityLabel').textContent = c.name;
-      document.getElementById('budgetTotalDisplay').textContent = '₹' + total.toLocaleString('en-IN');
+    (function(){const card=document.getElementById('posterThumbBtn');card.addEventListener('mousemove',e=>{if(document.body.classList.contains('motion-paused'))return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`});card.addEventListener('mouseleave',()=>card.style.transform='')})();
 
-      const rows = [
-        { label: 'Flights', note: `${c.name} planning fare`, val: c.flights, color: 'bg-tealdeep' },
-        { label: 'Activities', note: 'SkyWalk, Muay Thai, Phi Phi, Hanuman World, water sports', val: activities, color: 'bg-coral' },
-        { label: 'Food (6 days)', note: 'THB 800/day', val: 11520, color: 'bg-gold' },
-        { label: 'Nightlife (4 nights)', note: 'THB 1,200/night', val: 11520, color: 'bg-emerald-600' },
-        { label: 'Hotels (5 nights)', note: 'THB 13,200 split 3 ways', val: 10560, color: 'bg-sky-600' },
-        { label: 'Local Transport', note: 'Airport transfers, Grab, cabs (THB 2,000)', val: 4800, color: 'bg-slate-600' },
-        { label: 'Buffer (10%)', note: 'Contingency', val: buffer, color: 'bg-tealdeep/50' }
-      ];
-      const maxVal = Math.max(...rows.map(r => r.val), 1);
-      document.getElementById('budgetBars').innerHTML = rows.map(r => `
-        <div class="space-y-1">
-          <div class="flex justify-between text-sm">
-            <div><span class="font-bold text-tealdeep">${r.label}</span> <span class="text-xs text-tealdeep/60 hidden sm:inline">• ${r.note}</span></div>
-            <span class="font-bold text-tealdeep">₹${r.val.toLocaleString('en-IN')}</span>
-          </div>
-          <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
-            <div class="budget-bar-fill h-full rounded-full ${r.color}" style="width: ${Math.round((r.val / maxVal) * 100)}%"></div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('citySelectBtns').addEventListener('click', (e) => {
-      const btn = e.target.closest('.city-btn');
-      if (!btn) return;
-      selectedCity = btn.dataset.city;
-      document.querySelectorAll('.city-btn').forEach(b => {
-        const active = b.dataset.city === selectedCity;
-        b.className = active
-          ? 'city-btn px-4 py-2 rounded-xl text-sm font-bold bg-tealdeep text-white transition'
-          : 'city-btn px-4 py-2 rounded-xl text-sm font-bold bg-sand text-tealdeep border border-tealdeep/15 transition';
-      });
-      renderBudget();
-    });
-    document.getElementById('cutHanuman').addEventListener('change', renderBudget);
-    document.getElementById('cutSkywalk').addEventListener('change', renderBudget);
-
-    // Booking Checklist
-    const CHECKLIST = [
-      'Check passports: valid past 25 September 2027',
-      'Book flights for all three by ~2 Jan (20 Mar BKK, 22 Mar HKT, 25 Mar home)',
-      'Confirm Phuket → Hyderabad nonstop & departure time before booking returns',
-      'Book 1 triple room per city with free cancellation',
-      'Book Muay Thai tickets for Sun 21 Mar (7–14 days ahead, by 7 Mar)',
-      'Book Phi Phi speedboat & Hanuman World w/ free cancellation (~2 wks ahead)',
-      'Re-check Thai entry rules on Thai embassy page (week of 13 Mar)',
-      'File Thailand Digital Arrival Card (TDAC) from 17 Mar',
-      'Pack proof of funds: THB 20,000/person in cash or bank screenshot'
-    ];
-    let checkState = Array(CHECKLIST.length).fill(false);
-    try {
-      const saved = localStorage.getItem('thailand2027_checks');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === CHECKLIST.length) checkState = parsed;
-      }
-    } catch (_) {}
-
-    function renderChecklist() {
-      const done = checkState.filter(Boolean).length;
-      document.getElementById('checklistCount').textContent = done;
-      document.getElementById('checklistProgress').style.width = `${Math.round((done / CHECKLIST.length) * 100)}%`;
-      document.getElementById('checklistItems').innerHTML = CHECKLIST.map((item, idx) => `
-        <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer transition text-sm">
-          <input type="checkbox" data-idx="${idx}" ${checkState[idx] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-coral rounded shrink-0" />
-          <span class="${checkState[idx] ? 'line-through text-white/50' : 'text-white/95'}">${item}</span>
-        </label>
-      `).join('');
-    }
-    document.getElementById('checklistItems').addEventListener('change', (e) => {
-      const cb = e.target;
-      if (cb.type !== 'checkbox') return;
-      checkState[Number(cb.dataset.idx)] = cb.checked;
-      try { localStorage.setItem('thailand2027_checks', JSON.stringify(checkState)); } catch (_) {}
-      renderChecklist();
-    });
-
-    // Poster Modal
-    const modal = document.getElementById('posterModal');
-    function openModal() { modal.classList.remove('hidden'); }
-    function closeModal() { modal.classList.add('hidden'); }
-    document.getElementById('openPosterBtn').addEventListener('click', openModal);
-    document.getElementById('openPosterBtnNav').addEventListener('click', openModal);
-    document.getElementById('posterThumbBtn').addEventListener('click', openModal);
-    document.getElementById('closePosterBtn').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-    
-    // Ambient Golden Particle Canvas
-    (function initParticles() {
-      const canvas = document.getElementById('ambientParticles');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, animId = null, motionOn = true;
-      const motes = Array.from({ length: 38 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 1.2 + Math.random() * 2.6,
-        vx: (Math.random() - 0.5) * 0.00035,
-        vy: -0.0002 - Math.random() * 0.00045,
-        a: 0.25 + Math.random() * 0.55,
-        hue: Math.random() > 0.4 ? '224,164,88' : '232,106,72'
-      }));
-
-      function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        w = canvas.width = Math.max(1, Math.floor(rect.width));
-        h = canvas.height = Math.max(1, Math.floor(rect.height));
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (const m of motes) {
-          if (motionOn) {
-            m.x += m.vx;
-            m.y += m.vy;
-            if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
-            if (m.x < -0.05) m.x = 1.05;
-            if (m.x > 1.05) m.x = -0.05;
-          }
-          ctx.beginPath();
-          ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${m.hue},${m.a})`;
-          ctx.fill();
-        }
-        if (motionOn) animId = requestAnimationFrame(draw);
-      }
-      draw();
-
-      const toggleBtn = document.getElementById('motionToggleBtn');
-      const toggleLabel = document.getElementById('motionToggleLabel');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          motionOn = !motionOn;
-          document.body.classList.toggle('motion-paused', !motionOn);
-          if (toggleLabel) toggleLabel.textContent = motionOn ? 'Motion: On' : 'Motion: Off';
-          if (animId) cancelAnimationFrame(animId);
-          if (motionOn) draw();
-        });
-      }
-    })();
-
-    // 3D Mouse-Tilt on Itinerary Poster
-    (function initPosterTilt() {
-      const card = document.getElementById('posterThumbBtn');
-      if (!card) return;
-      card.addEventListener('mousemove', (e) => {
-        if (document.body.classList.contains('motion-paused')) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) scale(1.02)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    })();
-
-    // Initial render
-    renderDays();
-    renderInfoTab();
-    renderBudget();
-    renderChecklist();
-    if (window.lucide) lucide.createIcons();
+    renderDays();renderInfo();renderBudget();renderCheck();if(window.lucide)lucide.createIcons();
   </script>
 </body>
 </html>
