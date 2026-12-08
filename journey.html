@@ -29,9 +29,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 #ambient-backdrop[data-phase="origin"] .sky-origin,#ambient-backdrop[data-phase="flight"] .sky-flight,#ambient-backdrop[data-phase="return"] .sky-return{opacity:1}
 #ambient-backdrop[data-phase="destination"][data-mood="coastal"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="mountain"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="land"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="morning"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="afternoon"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sky-sunset,#ambient-backdrop[data-phase="destination"][data-mood="night"] .sky-night{opacity:1}
 .ambient-art{position:absolute;inset:0;width:100%;height:100%;opacity:.58;pointer-events:none}
-.ambient-clouds{transform:translateX(var(--cloud-drift,0px));transition:transform .2s linear}
-.ambient-terrain{transform:translateY(var(--terrain-drift,0px));transition:transform .2s linear}
-.ambient-waves{transform:translateX(calc(var(--cloud-drift,0px) * -0.5));transition:transform .2s linear}
+.ambient-clouds,.ambient-terrain,.ambient-waves{will-change:transform}
+.ambient-clouds{transform:translate3d(var(--cloud-drift,0px),0,0)}
+.ambient-terrain{transform:translate3d(0,var(--terrain-drift,0px),0)}
+.ambient-waves{transform:translate3d(calc(var(--cloud-drift,0px) * -0.5),0,0)}
 .glass-header{position:fixed;z-index:20;inset:0 0 auto;min-height:72px;display:grid;grid-template-columns:1fr minmax(200px,1.3fr) 1fr;align-items:center;gap:12px;padding:10px clamp(14px,4vw,48px);border-bottom:1px solid #ffffff3d;background:#0f172a68;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .back-link{justify-self:start;padding:10px 14px;border:1px solid #ffffff54;border-radius:999px;color:#fff;text-decoration:none;font-size:.83rem;font-weight:800;white-space:nowrap;transition:background .2s}
 .back-link:hover{background:#ffffff20}
@@ -55,13 +56,16 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .route-base,.route-active{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .route-base{stroke:#ffffff59;stroke-width:5;stroke-dasharray:12 10}
-.route-active{stroke:url(#routeGradient);stroke-width:6;filter:drop-shadow(0 0 8px #fbbf24b0)}
+.route-active{stroke:url(#routeGradient);stroke-width:6}
 .checkpoint-tether{stroke:#fff9;stroke-width:1.5;stroke-dasharray:4 6}
-.checkpoint-ring{fill:#fff6;stroke:#fbbf24;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:node-pulse 2.2s ease-out infinite}
+.checkpoint-ring,.checkpoint-ring-outer{fill:none;stroke:#fbbf24;transform-box:fill-box;transform-origin:center}
+.checkpoint-ring{fill:#fff4;stroke-width:3;animation:node-pulse 2.2s ease-out infinite}
+.checkpoint-ring-outer{stroke:#fef08a;stroke-width:2;animation:node-radiate 2.2s ease-out infinite}
 .checkpoint-core{fill:#fffdf6;stroke:#10b981;stroke-width:4}
-@keyframes node-pulse{0%,100%{opacity:.9;transform:scale(.88)}50%{opacity:.35;transform:scale(1.4)}}
-.origin-node{fill:#fbbf24;stroke:#fff7d6;stroke-width:5;filter:drop-shadow(0 0 14px #f59e0b)}
-.vehicle{position:absolute;z-index:5;display:grid;width:48px;height:48px;place-items:center;border:3px solid #fbbf24;border-radius:50%;background:#ffffffed;box-shadow:0 4px 22px #0f172a66,0 0 25px #fbbf2480;transform:translate(-50%,-50%);transition:left .08s linear,top .08s linear,border-color .25s ease}
+@keyframes node-pulse{0%{opacity:.95;transform:scale(.85)}70%{opacity:.35;transform:scale(1.45)}100%{opacity:0;transform:scale(1.65)}}
+@keyframes node-radiate{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(2.2)}}
+.origin-node{fill:#fbbf24;stroke:#fff7d6;stroke-width:5}
+.vehicle{position:absolute;top:0;left:0;z-index:5;display:grid;width:48px;height:48px;place-items:center;border:3px solid #fbbf24;border-radius:50%;background:#ffffffed;box-shadow:0 4px 18px #0f172a55;will-change:transform;transition:border-color .25s ease}
 .vehicle svg{width:32px;height:32px;overflow:visible}
 .vehicle[data-mode="plane"]{border-color:#f59e0b}
 .vehicle[data-mode="boat"]{border-color:#06b6d4;box-shadow:0 4px 22px #0f172a66,0 0 24px #06b6d470}
@@ -79,19 +83,18 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .card-clip{position:absolute;z-index:2;top:-9px;left:50%;width:35px;height:18px;border:2px solid #c18b3b;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#d9b469,#f1d899,#bd8433);box-shadow:0 2px 3px #0003;transform:translateX(-50%)}
 .checkpoint-card[data-pin="true"] .card-clip{top:-6px;width:14px;height:14px;border:0;border-radius:50%;background:#e85d57;box-shadow:0 2px 4px #0005}
 .day-badge{display:inline-flex;margin:3px 0 8px;padding:5px 9px;border-radius:999px;background:#0f3d3e;color:#fff;font-family:var(--jakarta);font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.checkpoint-photo{position:relative;width:100%;height:110px;overflow:hidden;border-radius:4px;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
-.checkpoint-photo:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#08121c56);content:""}
-.checkpoint-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.checkpoint-photo{display:block;position:relative;width:100%;height:115px;overflow:hidden;border-radius:4px;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
+.checkpoint-photo:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#08121c66);content:"";pointer-events:none}
+.checkpoint-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.checkpoint-title{display:block}
 .checkpoint-card:hover .checkpoint-photo img{transform:scale(1.04)}
 .photo-credit{position:absolute;z-index:1;right:5px;bottom:5px;left:5px;overflow:hidden;color:#fff;font-size:.55rem;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
 .photo-credit a{color:inherit}
 .checkpoint-card h2{margin:9px 2px 3px;color:#163d3c;font-family:var(--jakarta);font-size:1.02rem;font-weight:800;line-height:1.22}
-.checkpoint-card .hook{display:-webkit-box;overflow:hidden;margin:5px 2px 0;color:#6b5260;font-family:var(--caveat);font-size:1.12rem;font-weight:600;line-height:1.05;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.tap-cue{position:absolute;top:48%;display:flex;align-items:center;gap:5px;color:#fff;font-size:.58rem;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 1px 5px #0f172a}
-.checkpoint-card[data-side="right"] .tap-cue{left:-96px;flex-direction:row-reverse}
-.checkpoint-card[data-side="left"] .tap-cue{right:-96px}
-.tap-icon{position:relative;display:grid;width:35px;height:35px;place-items:center;border-radius:50%;background:#ffffffec;box-shadow:0 2px 12px #06142655;color:#0f3d3e;font-size:1.2rem;text-shadow:none}
-.tap-icon:after{position:absolute;inset:-5px;border:2px solid #fff9;border-radius:50%;content:"";animation:tapPulse 1.5s ease-out infinite}
+.checkpoint-card .hook{display:-webkit-box;overflow:hidden;margin:5px 2px 0;color:#6b5260;font-family:var(--caveat);font-size:1.12rem;font-weight:600;line-height:1.12;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.tap-cue{position:absolute;z-index:2;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:999px;background:#0f172aa8;color:#fff;font-size:.6rem;font-weight:800;white-space:nowrap;pointer-events:none;backdrop-filter:blur(4px)}
+.tap-icon{position:relative;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#fff;box-shadow:0 2px 10px #06142666;color:#0f3d3e;font-size:.95rem;text-shadow:none}
+.tap-icon:after{position:absolute;inset:-4px;border:2px solid #fffc;border-radius:50%;content:"";animation:tapPulse 1.6s ease-out infinite}
 @keyframes tapPulse{0%{opacity:.9;transform:scale(.75)}100%{opacity:0;transform:scale(1.7)}}
 .finale{position:absolute;z-index:4;top:var(--finale-y);left:50%;width:min(730px,92%);padding:26px;border:1px solid #fff9;border-radius:26px;background:linear-gradient(145deg,#fffdf4f2,#fff9e8ed);box-shadow:0 25px 65px #10142a55;text-align:center;transform:translate(-50%,-50%)}
 .finale-kicker{display:inline-flex;padding:6px 11px;border-radius:999px;background:#e8fff3;color:#08734f;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -105,10 +108,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .home-button:hover{background:#155858;transform:translateY(-2px)}
 .journey-footer{padding:0 16px 35px;color:#fff9;text-align:center;font-size:.7rem}
 .load-error{position:fixed;z-index:30;inset:90px 20px auto;padding:16px;border:1px solid #fca5a5;border-radius:14px;background:#fff;color:#991b1b;text-align:center}
-.dossier-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:18px;background:#0f172aa6;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;transition:opacity .35s ease,backdrop-filter .35s ease}
-.dossier-backdrop.open{display:grid;opacity:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.dossier{position:relative;width:min(540px,92vw);max-height:min(88vh,860px);overflow-y:auto;border-radius:20px;background:#fffdf6;box-shadow:0 30px 90px #0007;opacity:.94;transform:translate(var(--flip-x,0px),var(--flip-y,0px)) scale(var(--flip-scale,.72));transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform-origin:center}
-.dossier.is-open{opacity:1;transform:translate(0,0) scale(1)}
+.dossier-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:18px;background:#0f172aa6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .32s ease}
+.dossier-backdrop.open{display:grid;opacity:1}
+.dossier{position:relative;width:min(540px,92vw);max-height:min(88vh,860px);overflow-y:auto;border-radius:20px;background:#fffdf6;box-shadow:0 30px 90px #0007;opacity:.6;transform:translate3d(var(--flip-x,0px),var(--flip-y,0px),0) scale(var(--flip-scale,.55)) rotate(var(--flip-rot,-3deg));transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .32s ease;transform-origin:center;will-change:transform,opacity}
+.dossier.is-open{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
 .dossier-hero{position:relative;height:220px;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
 .dossier-hero img{width:100%;height:100%;object-fit:cover}
 .dossier-hero:after{position:absolute;inset:0;background:linear-gradient(180deg,#07111c17 25%,#07111ccc 100%);content:""}
@@ -147,17 +150,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
   .origin-subtitle{max-width:95%;font-size:.8rem}
   .handwritten{max-width:94%;font-size:1.35rem}
   .scroll-cue{font-size:.62rem}
-  .checkpoint-card{width:74%;padding:9px 9px 12px}
-  .checkpoint-card[data-side="right"]{left:24%}
+  .checkpoint-card{width:72%;padding:9px 9px 12px}
+  .checkpoint-card[data-side="right"]{left:26%}
   .checkpoint-card[data-side="left"]{left:2%}
   .checkpoint-photo{height:102px}
   .checkpoint-card h2{font-size:.88rem}
   .checkpoint-card .hook{font-size:1rem}
-  .tap-cue{gap:3px;font-size:.52rem}
-  .checkpoint-card[data-side="right"] .tap-cue{left:-56px}
-  .checkpoint-card[data-side="left"] .tap-cue{right:-56px}
-  .tap-cue span:last-child{display:none}
-  .tap-icon{width:30px;height:30px;font-size:1rem}
+  .tap-cue{right:6px;bottom:6px;font-size:.55rem;padding:2px 7px 2px 2px}
+  .tap-icon{width:24px;height:24px;font-size:.82rem}
   .vehicle{width:46px;height:46px}
   .vehicle svg{width:29px;height:29px}
   .finale{width:94%;padding:19px 13px;border-radius:20px}
@@ -455,11 +455,9 @@ function renderCheckpointCard(checkpoint, index, y, x) {
   return `<button class="checkpoint-card" data-checkpoint-index="${index}" data-side="${side}" data-pin="${index % 2 === 1}" style="top:${y}px" type="button" aria-label="Unwrap ${escapeHtml(label)}">
     <span class="card-clip" aria-hidden="true"></span>
     <span class="day-badge">${escapeHtml(formatDayBadge(checkpoint))}</span>
-    <span class="checkpoint-photo">${imageMarkup(checkpoint)}</span>
-    <span class="photo-credit-spacer"></span>
+    <span class="checkpoint-photo">${imageMarkup(checkpoint)}<span class="tap-cue" aria-hidden="true"><span class="tap-icon">👆</span><span>Tap to unwrap</span></span></span>
     <span class="checkpoint-title"><h2>${escapeHtml(checkpoint.title)}</h2></span>
     <span class="hook">${escapeHtml(checkpoint.hookLine)}</span>
-    <span class="tap-cue" aria-hidden="true"><span class="tap-icon">☝️</span><span>Tap to unwrap</span></span>
   </button>`;
 }
 
@@ -553,13 +551,16 @@ function openDossier(checkpoint, opener) {
   markUnwrapped(checkpoint.id);
   renderDossier(checkpoint, opener);
   const rect = opener.getBoundingClientRect();
-  const scale = clamp(rect.width / Math.min(540, innerWidth * .92), .35, .9);
+  const scale = clamp(rect.width / Math.min(540, innerWidth * .92), .35, .85);
   dossier.style.setProperty('--flip-x', `${rect.left + rect.width / 2 - innerWidth / 2}px`);
   dossier.style.setProperty('--flip-y', `${rect.top + rect.height / 2 - innerHeight / 2}px`);
   dossier.style.setProperty('--flip-scale', scale);
+  dossier.style.setProperty('--flip-rot', opener.dataset.side === 'left' ? '-3deg' : '3deg');
+  dossier.classList.remove('is-open');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  void dossier.offsetWidth;
   requestAnimationFrame(() => {
     dossier.classList.add('is-open');
     dossier.focus({ preventScroll: true });
@@ -693,10 +694,13 @@ function renderJourney() {
 
 function resizeJourney() {
   if (!trip) return;
-  const spacing = innerWidth <= 700 ? 360 : 420;
+  const baseSpacing = innerWidth <= 700 ? 370 : 430;
+  const cards = [...$('#checkpoint-list').querySelectorAll('[data-checkpoint-index]')];
+  const maxCardHeight = cards.reduce((max, card) => Math.max(max, card.offsetHeight), 0);
+  const spacing = Math.max(baseSpacing, maxCardHeight + 85);
   const launchpad = $('.origin-launchpad');
   pathStartY = Math.max(250, (launchpad ? launchpad.offsetTop + launchpad.offsetHeight + 36 : 250));
-  const firstY = pathStartY + 320;
+  const firstY = pathStartY + Math.max(240, maxCardHeight * 0.55 + 70);
   checkpointYs = checkpoints.map((_, index) => firstY + index * spacing);
   homeY = firstY + checkpoints.length * spacing;
   const stageHeight = homeY + 285;
@@ -716,11 +720,11 @@ function resizeJourney() {
   checkpoints.forEach((checkpoint, index) => {
     const x = index % 2 === 0 ? 780 : 220, y = checkpointYs[index];
     const tetherX = x < 500 ? (innerWidth <= 700 ? 260 : 560) : (innerWidth <= 700 ? 740 : 440);
-    nodeMarkup.push(`<line class="checkpoint-tether" x1="${x}" y1="${y}" x2="${tetherX}" y2="${y}"/><circle class="checkpoint-ring" cx="${x}" cy="${y}" r="14"/><circle class="checkpoint-core" cx="${x}" cy="${y}" r="6"/>`);
+    nodeMarkup.push(`<line class="checkpoint-tether" x1="${x}" y1="${y}" x2="${tetherX}" y2="${y}"/><circle class="checkpoint-ring-outer" cx="${x}" cy="${y}" r="14"/><circle class="checkpoint-ring" cx="${x}" cy="${y}" r="14"/><circle class="checkpoint-core" cx="${x}" cy="${y}" r="6"/>`);
   });
-  nodeMarkup.push(`<circle class="checkpoint-ring" cx="500" cy="${homeY}" r="18"/><circle class="checkpoint-core" cx="500" cy="${homeY}" r="8"/>`);
+  nodeMarkup.push(`<circle class="checkpoint-ring-outer" cx="500" cy="${homeY}" r="18"/><circle class="checkpoint-ring" cx="500" cy="${homeY}" r="18"/><circle class="checkpoint-core" cx="500" cy="${homeY}" r="8"/>`);
   routeNodes.innerHTML = nodeMarkup.join('');
-  $('#checkpoint-list').querySelectorAll('[data-checkpoint-index]').forEach((card, index) => { card.style.top = `${checkpointYs[index]}px`; });
+  cards.forEach((card, index) => { card.style.top = `${checkpointYs[index]}px`; });
   pathLength = routeActive.getTotalLength();
   routeActive.style.strokeDasharray = `${pathLength} ${pathLength}`;
   updateScrollState();
@@ -771,15 +775,16 @@ function updateScrollState() {
   backdrop.style.setProperty('--cloud-drift', `${Math.sin(progress * Math.PI * 4) * 35}px`);
   backdrop.style.setProperty('--terrain-drift', `${progress * 24}px`);
 
-  const bounds = routeSvg.getBoundingClientRect();
-  vehicle.style.left = `${point.x / 1000 * bounds.width}px`;
-  vehicle.style.top = `${point.y / Number(routeSvg.viewBox.baseVal.height) * bounds.height}px`;
+  const stageW = stage.clientWidth || routeSvg.getBoundingClientRect().width;
+  const stageH = stage.clientHeight || routeSvg.getBoundingClientRect().height;
+  const vx = point.x / 1000 * stageW;
+  const vy = point.y / Number(routeSvg.viewBox.baseVal.height) * stageH;
   const mode = modeForProgress(progress, point.y);
   setVehicleMode(mode);
   const angle = mode === 'walk'
     ? clamp((ahead.x - point.x) * 8, -12, 12)
     : Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
-  vehicle.style.transform = `translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`;
+  vehicle.style.transform = `translate3d(${vx.toFixed(1)}px,${vy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`;
 
   const totalDays = trip.days.length;
   const leg = activeLegIndex(point.y);
