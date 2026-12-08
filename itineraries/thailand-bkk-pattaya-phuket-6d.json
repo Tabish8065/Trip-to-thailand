@@ -13,53 +13,276 @@
   "backdropImage": "assets/backdrop-bangkok.jpg",
   "heroRouteLabel": "India → Bangkok → Pattaya → Phuket → Home",
   "places": [
-    { "name": "Bangkok", "nights": 1, "tag": "Malls, rooftop bars & Soi 11" },
-    { "name": "Pattaya", "nights": 1, "tag": "Coral Island & Walking Street" },
-    { "name": "Phuket", "nights": 3, "tag": "Phi Phi, James Bond & Bangla" }
+    {
+      "name": "Bangkok",
+      "nights": 1,
+      "tag": "Malls, rooftop bars & Soi 11"
+    },
+    {
+      "name": "Pattaya",
+      "nights": 1,
+      "tag": "Coral Island & Walking Street"
+    },
+    {
+      "name": "Phuket",
+      "nights": 3,
+      "tag": "Phi Phi, James Bond & Bangla"
+    }
   ],
   "map": {
-    "center": [15.5, 92.0],
+    "center": [
+      15.5,
+      92.0
+    ],
     "zoom": 5,
     "views": [
-      { "id": "all", "label": "Full globe route", "type": "bounds" },
-      { "id": "destination", "label": "Thailand route", "type": "destinationBounds" },
-      { "id": "bkk_pty", "label": "Bangkok & Pattaya", "center": [13.35, 100.68], "zoom": 8 },
-      { "id": "phuket", "label": "Phuket & Islands", "center": [7.95, 98.5], "zoom": 9 }
+      {
+        "id": "all",
+        "label": "Full globe route",
+        "type": "bounds"
+      },
+      {
+        "id": "destination",
+        "label": "Thailand route",
+        "type": "destinationBounds"
+      },
+      {
+        "id": "bkk_pty",
+        "label": "Bangkok & Pattaya",
+        "center": [
+          13.35,
+          100.68
+        ],
+        "zoom": 8
+      },
+      {
+        "id": "phuket",
+        "label": "Phuket & Islands",
+        "center": [
+          7.95,
+          98.5
+        ],
+        "zoom": 9
+      }
     ],
     "locations": [
-      { "key": "DEL", "name": "Delhi (DEL)", "latlng": [28.5562, 77.1], "kind": "airport", "note": "Delhi → Bangkok (BKK)" },
-      { "key": "LKO", "name": "Lucknow (LKO)", "latlng": [26.7606, 80.8893], "kind": "airport", "note": "Lucknow → Bangkok (BKK)" },
-      { "key": "HYD", "name": "Hyderabad (HYD)", "latlng": [17.2403, 78.4294], "kind": "airport", "note": "Hyderabad → Bangkok (BKK)" },
-      { "key": "BKK", "name": "Bangkok Airport (BKK)", "latlng": [13.69, 100.7501], "kind": "airport", "note": "Day 1 arrival & Day 3 flight to Phuket" },
-      { "key": "SUKHUMVIT", "name": "Sukhumvit · Bangkok", "latlng": [13.7383, 100.5608], "kind": "stay", "note": "Day 1 Stay · ₹3,000–4,000/night total" },
-      { "key": "SIAM", "name": "Terminal 21, Siam & Asiatique", "latlng": [13.7466, 100.5347], "kind": "market", "note": "Day 1 · Malls, riverfront & Octave/Above Eleven" },
-      { "key": "BEACHRD", "name": "Beach Road · Pattaya", "latlng": [12.9357, 100.8832], "kind": "stay", "note": "Day 2 Stay · ₹2,500–3,500/night total" },
-      { "key": "CORAL", "name": "Coral Island (Koh Larn)", "latlng": [12.9175, 100.7797], "kind": "beach", "note": "Day 2 · Parasailing, banana boat, jet ski & snorkeling" },
-      { "key": "FLOATING", "name": "Pattaya Floating Market", "latlng": [12.8686, 100.9039], "kind": "market", "note": "Day 3 Morning · Shopping & beach before Bangkok" },
-      { "key": "PATONG", "name": "Patong & Bangla · Phuket", "latlng": [7.8965, 98.2965], "kind": "stay", "note": "Days 3–5 Stay · ₹3,000–4,000/night total" },
-      { "key": "HKT", "name": "Phuket Airport (HKT)", "latlng": [8.1132, 98.3169], "kind": "airport", "note": "Day 3 evening arrival & Day 6 flight home" },
-      { "key": "PHIPHI", "name": "Phi Phi Islands & Viking Cave", "latlng": [7.6781, 98.7654], "kind": "boat", "note": "Day 4 · Maya Bay, Pileh Lagoon & snorkeling" },
-      { "key": "JAMESBOND", "name": "James Bond Island", "latlng": [8.2746, 98.5013], "kind": "adventure", "note": "Day 5 · Kayaking, caves & floating village" }
+      {
+        "key": "DEL",
+        "name": "Delhi (DEL)",
+        "latlng": [
+          28.5562,
+          77.1
+        ],
+        "kind": "airport",
+        "note": "Delhi → Bangkok (BKK)"
+      },
+      {
+        "key": "LKO",
+        "name": "Lucknow (LKO)",
+        "latlng": [
+          26.7606,
+          80.8893
+        ],
+        "kind": "airport",
+        "note": "Lucknow → Bangkok (BKK)"
+      },
+      {
+        "key": "HYD",
+        "name": "Hyderabad (HYD)",
+        "latlng": [
+          17.2403,
+          78.4294
+        ],
+        "kind": "airport",
+        "note": "Hyderabad → Bangkok (BKK)"
+      },
+      {
+        "key": "BKK",
+        "name": "Bangkok Airport (BKK)",
+        "latlng": [
+          13.69,
+          100.7501
+        ],
+        "kind": "airport",
+        "note": "Day 1 arrival & Day 3 flight to Phuket"
+      },
+      {
+        "key": "SUKHUMVIT",
+        "name": "Sukhumvit · Bangkok",
+        "latlng": [
+          13.7383,
+          100.5608
+        ],
+        "kind": "stay",
+        "note": "Day 1 Stay · ₹3,000–4,000/night total"
+      },
+      {
+        "key": "SIAM",
+        "name": "Terminal 21, Siam & Asiatique",
+        "latlng": [
+          13.7466,
+          100.5347
+        ],
+        "kind": "market",
+        "note": "Day 1 · Malls, riverfront & Octave/Above Eleven"
+      },
+      {
+        "key": "BEACHRD",
+        "name": "Beach Road · Pattaya",
+        "latlng": [
+          12.9357,
+          100.8832
+        ],
+        "kind": "stay",
+        "note": "Day 2 Stay · ₹2,500–3,500/night total"
+      },
+      {
+        "key": "CORAL",
+        "name": "Coral Island (Koh Larn)",
+        "latlng": [
+          12.9175,
+          100.7797
+        ],
+        "kind": "beach",
+        "note": "Day 2 · Parasailing, banana boat, jet ski & snorkeling"
+      },
+      {
+        "key": "FLOATING",
+        "name": "Pattaya Floating Market",
+        "latlng": [
+          12.8686,
+          100.9039
+        ],
+        "kind": "market",
+        "note": "Day 3 Morning · Shopping & beach before Bangkok"
+      },
+      {
+        "key": "PATONG",
+        "name": "Patong & Bangla · Phuket",
+        "latlng": [
+          7.8965,
+          98.2965
+        ],
+        "kind": "stay",
+        "note": "Days 3–5 Stay · ₹3,000–4,000/night total"
+      },
+      {
+        "key": "HKT",
+        "name": "Phuket Airport (HKT)",
+        "latlng": [
+          8.1132,
+          98.3169
+        ],
+        "kind": "airport",
+        "note": "Day 3 evening arrival & Day 6 flight home"
+      },
+      {
+        "key": "PHIPHI",
+        "name": "Phi Phi Islands & Viking Cave",
+        "latlng": [
+          7.6781,
+          98.7654
+        ],
+        "kind": "boat",
+        "note": "Day 4 · Maya Bay, Pileh Lagoon & snorkeling"
+      },
+      {
+        "key": "JAMESBOND",
+        "name": "James Bond Island",
+        "latlng": [
+          8.2746,
+          98.5013
+        ],
+        "kind": "adventure",
+        "note": "Day 5 · Kayaking, caves & floating village"
+      }
     ],
     "segments": [
-      { "from": "DEL", "to": "BKK", "type": "flight", "label": "Delhi → Bangkok" },
-      { "from": "LKO", "to": "BKK", "type": "flight", "label": "Lucknow → Bangkok" },
-      { "from": "HYD", "to": "BKK", "type": "flight", "label": "Hyderabad → Bangkok" },
-      { "from": "BKK", "to": "SUKHUMVIT", "type": "road", "label": "Airport → Sukhumvit" },
-      { "from": "SUKHUMVIT", "to": "BEACHRD", "type": "road", "label": "Day 2 · Bangkok → Pattaya (2 hrs)" },
-      { "from": "BEACHRD", "to": "CORAL", "type": "road", "label": "Pattaya → Coral Island" },
-      { "from": "BEACHRD", "to": "BKK", "type": "road", "label": "Day 3 · Pattaya → Bangkok" },
-      { "from": "BKK", "to": "HKT", "type": "flight", "label": "Day 3 Evening Flight · Bangkok → Phuket" },
-      { "from": "HKT", "to": "PATONG", "type": "road", "label": "Phuket Airport → Patong" },
-      { "from": "PATONG", "to": "PHIPHI", "type": "road", "label": "Patong → Phi Phi Islands" },
-      { "from": "PATONG", "to": "JAMESBOND", "type": "road", "label": "Patong → James Bond Island" }
+      {
+        "from": "DEL",
+        "to": "BKK",
+        "type": "flight",
+        "label": "Delhi → Bangkok"
+      },
+      {
+        "from": "LKO",
+        "to": "BKK",
+        "type": "flight",
+        "label": "Lucknow → Bangkok"
+      },
+      {
+        "from": "HYD",
+        "to": "BKK",
+        "type": "flight",
+        "label": "Hyderabad → Bangkok"
+      },
+      {
+        "from": "BKK",
+        "to": "SUKHUMVIT",
+        "type": "road",
+        "label": "Airport → Sukhumvit"
+      },
+      {
+        "from": "SUKHUMVIT",
+        "to": "BEACHRD",
+        "type": "road",
+        "label": "Day 2 · Bangkok → Pattaya (2 hrs)"
+      },
+      {
+        "from": "BEACHRD",
+        "to": "CORAL",
+        "type": "road",
+        "label": "Pattaya → Coral Island"
+      },
+      {
+        "from": "BEACHRD",
+        "to": "BKK",
+        "type": "road",
+        "label": "Day 3 · Pattaya → Bangkok"
+      },
+      {
+        "from": "BKK",
+        "to": "HKT",
+        "type": "flight",
+        "label": "Day 3 Evening Flight · Bangkok → Phuket"
+      },
+      {
+        "from": "HKT",
+        "to": "PATONG",
+        "type": "road",
+        "label": "Phuket Airport → Patong"
+      },
+      {
+        "from": "PATONG",
+        "to": "PHIPHI",
+        "type": "road",
+        "label": "Patong → Phi Phi Islands"
+      },
+      {
+        "from": "PATONG",
+        "to": "JAMESBOND",
+        "type": "road",
+        "label": "Patong → James Bond Island"
+      }
     ]
   },
   "facts": [
-    { "label": "Duration", "value": "6 Days · 20–25 March" },
-    { "label": "Style", "value": "No Temples · Modern & Adventure" },
-    { "label": "Domestic Flight", "value": "Day 3 · BKK → Phuket (₹2.5k–3.5k)" },
-    { "label": "Land Budget", "value": "₹27,000 – ₹38,000 pp" }
+    {
+      "label": "Duration",
+      "value": "6 Days · 20–25 March"
+    },
+    {
+      "label": "Style",
+      "value": "No Temples · Modern & Adventure"
+    },
+    {
+      "label": "Domestic Flight",
+      "value": "Day 3 · BKK → Phuket (₹2.5k–3.5k)"
+    },
+    {
+      "label": "Land Budget",
+      "value": "₹27,000 – ₹38,000 pp"
+    }
   ],
   "days": [
     {
@@ -78,13 +301,29 @@
         "cost": "₹300–500 pp"
       },
       "activities": [
-        { "name": "Terminal 21 & Siam Paragon / MBK", "icon": "market" },
-        { "name": "Asiatique Riverfront", "icon": "walk" },
-        { "name": "Rooftop bar (Octave / Above Eleven)", "icon": "ticket" },
-        { "name": "Sukhumvit Soi 11 & Korean BBQ / street food", "icon": "food" }
+        {
+          "name": "Terminal 21 & Siam Paragon / MBK",
+          "icon": "market"
+        },
+        {
+          "name": "Asiatique Riverfront",
+          "icon": "walk"
+        },
+        {
+          "name": "Rooftop bar (Octave / Above Eleven)",
+          "icon": "ticket"
+        },
+        {
+          "name": "Sukhumvit Soi 11 & Korean BBQ / street food",
+          "icon": "food"
+        }
       ],
       "optionalAdventure": null,
-      "dayCostRange": "₹1,300–1,800 pp (stay + transfer)"
+      "dayCostRange": "₹1,300–1,800 pp (stay + transfer)",
+      "image": {
+        "src": "assets/backdrop-bangkok.jpg",
+        "alt": "Bangkok modern skyline and riverfront at dusk"
+      }
     },
     {
       "day": 2,
@@ -102,16 +341,32 @@
         "cost": "₹300–500 pp"
       },
       "activities": [
-        { "name": "Coral Island: Parasailing & Banana boat", "icon": "adventure" },
-        { "name": "Coral Island: Jet ski & Snorkeling", "icon": "boat" },
-        { "name": "Pattaya Beach", "icon": "beach" },
-        { "name": "Walking Street nightlife", "icon": "ticket" }
+        {
+          "name": "Coral Island: Parasailing & Banana boat",
+          "icon": "adventure"
+        },
+        {
+          "name": "Coral Island: Jet ski & Snorkeling",
+          "icon": "boat"
+        },
+        {
+          "name": "Pattaya Beach",
+          "icon": "beach"
+        },
+        {
+          "name": "Walking Street nightlife",
+          "icon": "ticket"
+        }
       ],
       "optionalAdventure": {
         "name": "Pattaya Viewpoint or Central Mall Pattaya",
         "cost": "Optional non-heritage stop"
       },
-      "dayCostRange": "₹3,500–5,000 pp"
+      "dayCostRange": "₹3,500–5,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Pattaya coast and Coral Island watersports"
+      }
     },
     {
       "day": 3,
@@ -129,13 +384,29 @@
         "cost": "₹2,500–3,500 pp (flight)"
       },
       "activities": [
-        { "name": "Pattaya Floating Market", "icon": "boat" },
-        { "name": "Morning shopping / beach time", "icon": "market" },
-        { "name": "Patong Beach", "icon": "beach" },
-        { "name": "Bangla Street nightlife", "icon": "ticket" }
+        {
+          "name": "Pattaya Floating Market",
+          "icon": "boat"
+        },
+        {
+          "name": "Morning shopping / beach time",
+          "icon": "market"
+        },
+        {
+          "name": "Patong Beach",
+          "icon": "beach"
+        },
+        {
+          "name": "Bangla Street nightlife",
+          "icon": "ticket"
+        }
       ],
       "optionalAdventure": null,
-      "dayCostRange": "₹3,800–5,200 pp (flight + stay)"
+      "dayCostRange": "₹3,800–5,200 pp (flight + stay)",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+        "alt": "Pattaya to Phuket beach evening"
+      }
     },
     {
       "day": 4,
@@ -153,16 +424,32 @@
         "cost": "Included in tour"
       },
       "activities": [
-        { "name": "Maya Bay & Pileh Lagoon", "icon": "beach" },
-        { "name": "Viking Cave", "icon": "boat" },
-        { "name": "Snorkeling & beach time", "icon": "adventure" },
-        { "name": "Buffet lunch", "icon": "food" }
+        {
+          "name": "Maya Bay & Pileh Lagoon",
+          "icon": "beach"
+        },
+        {
+          "name": "Viking Cave",
+          "icon": "boat"
+        },
+        {
+          "name": "Snorkeling & beach time",
+          "icon": "adventure"
+        },
+        {
+          "name": "Buffet lunch",
+          "icon": "food"
+        }
       ],
       "optionalAdventure": {
         "name": "Scuba diving",
         "cost": "₹3,500–6,000 pp"
       },
-      "dayCostRange": "₹3,500–4,500 pp"
+      "dayCostRange": "₹3,500–4,500 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phi Phi Islands speedboat excursion"
+      }
     },
     {
       "day": 5,
@@ -180,16 +467,32 @@
         "cost": "Included in tour"
       },
       "activities": [
-        { "name": "Sea cave kayaking & limestone cliffs", "icon": "adventure" },
-        { "name": "Floating village", "icon": "boat" },
-        { "name": "James Bond Island viewpoints", "icon": "camera" },
-        { "name": "Phuket nightlife", "icon": "ticket" }
+        {
+          "name": "Sea cave kayaking & limestone cliffs",
+          "icon": "adventure"
+        },
+        {
+          "name": "Floating village",
+          "icon": "boat"
+        },
+        {
+          "name": "James Bond Island viewpoints",
+          "icon": "camera"
+        },
+        {
+          "name": "Phuket nightlife",
+          "icon": "ticket"
+        }
       ],
       "optionalAdventure": {
         "name": "ATV ride / Zipline / Tiger Park",
         "cost": "Optional evening add-on"
       },
-      "dayCostRange": "₹3,000–4,000 pp"
+      "dayCostRange": "₹3,000–4,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phang Nga Bay and James Bond Island kayaking"
+      }
     },
     {
       "day": 6,
@@ -207,15 +510,28 @@
         "cost": "₹400–600 pp"
       },
       "activities": [
-        { "name": "Modern Old Town streets / Beach hopping", "icon": "beach" },
-        { "name": "Shopping at Central Phuket", "icon": "market" },
-        { "name": "Evening flight back home", "icon": "plane" }
+        {
+          "name": "Modern Old Town streets / Beach hopping",
+          "icon": "beach"
+        },
+        {
+          "name": "Shopping at Central Phuket",
+          "icon": "market"
+        },
+        {
+          "name": "Evening flight back home",
+          "icon": "plane"
+        }
       ],
       "optionalAdventure": {
         "name": "Similan Islands / Elephant Sanctuary / Dolphin Show / ATV+Zipline / Jet ski",
         "cost": "Choose your Day 6 add-on"
       },
-      "dayCostRange": "Flexible / Add-on"
+      "dayCostRange": "Flexible / Add-on",
+      "image": {
+        "src": "backdrop.png",
+        "alt": "Phuket beaches and adventure finale"
+      }
     }
   ],
   "journeyCheckpoints": [
@@ -335,22 +651,76 @@
     }
   ],
   "budget": {
-    "perPersonLand": { "min": 27000, "max": 38000, "label": "₹27,000 – ₹38,000" },
+    "perPersonLand": {
+      "min": 27000,
+      "max": 38000,
+      "label": "₹27,000 – ₹38,000"
+    },
     "breakdown": [
-      { "category": "Stay (Airbnb · 3 sharing 1 room)", "min": 5000, "max": 7000, "note": "Sukhumvit (1N) + Pattaya Beach Road (1N) + Patong (3N)" },
-      { "category": "Transport & Domestic Flight", "min": 6000, "max": 9000, "note": "BKK↔Pattaya + Day 3 BKK→HKT flight + Grab/cabs" },
-      { "category": "Activities & Island Tours", "min": 12000, "max": 16000, "note": "Coral Island adventure package, Phi Phi, James Bond, nightlife" },
-      { "category": "Food & Nightlife Dining", "min": 4000, "max": 6000, "note": "Soi 11 Korean BBQ, street food & cafes" }
+      {
+        "category": "Stay (Airbnb · 3 sharing 1 room)",
+        "min": 5000,
+        "max": 7000,
+        "note": "Sukhumvit (1N) + Pattaya Beach Road (1N) + Patong (3N)"
+      },
+      {
+        "category": "Transport & Domestic Flight",
+        "min": 6000,
+        "max": 9000,
+        "note": "BKK↔Pattaya + Day 3 BKK→HKT flight + Grab/cabs"
+      },
+      {
+        "category": "Activities & Island Tours",
+        "min": 12000,
+        "max": 16000,
+        "note": "Coral Island adventure package, Phi Phi, James Bond, nightlife"
+      },
+      {
+        "category": "Food & Nightlife Dining",
+        "min": 4000,
+        "max": 6000,
+        "note": "Soi 11 Korean BBQ, street food & cafes"
+      }
     ],
     "flightEstimates": {
-      "DEL": { "label": "Delhi (DEL)", "travelers": 2, "min": 23000, "max": 32000, "route": "DEL → BKK (Day 1), HKT → DEL (Day 6)" },
-      "LKO": { "label": "Lucknow (LKO)", "travelers": 2, "min": 24000, "max": 33000, "route": "LKO → BKK (Day 1), HKT → LKO (Day 6)" },
-      "HYD": { "label": "Hyderabad (HYD)", "travelers": 1, "min": 21000, "max": 29000, "route": "HYD → BKK (Day 1), HKT → HYD (Day 6)" }
+      "DEL": {
+        "label": "Delhi (DEL)",
+        "travelers": 2,
+        "min": 23000,
+        "max": 32000,
+        "route": "DEL → BKK (Day 1), HKT → DEL (Day 6)"
+      },
+      "LKO": {
+        "label": "Lucknow (LKO)",
+        "travelers": 2,
+        "min": 24000,
+        "max": 33000,
+        "route": "LKO → BKK (Day 1), HKT → LKO (Day 6)"
+      },
+      "HYD": {
+        "label": "Hyderabad (HYD)",
+        "travelers": 1,
+        "min": 21000,
+        "max": 29000,
+        "route": "HYD → BKK (Day 1), HKT → HYD (Day 6)"
+      }
     },
     "optionalAddons": [
-      { "id": "bpk6-scuba", "name": "Phi Phi Scuba Diving", "cost": 4500 },
-      { "id": "bpk6-atvzip", "name": "ATV + Zipline Combo (Phuket)", "cost": 2500 },
-      { "id": "bpk6-similan", "name": "Day 6 Similan Islands / Elephant Sanctuary", "cost": 4000 }
+      {
+        "id": "bpk6-scuba",
+        "name": "Phi Phi Scuba Diving",
+        "cost": 4500
+      },
+      {
+        "id": "bpk6-atvzip",
+        "name": "ATV + Zipline Combo (Phuket)",
+        "cost": 2500
+      },
+      {
+        "id": "bpk6-similan",
+        "name": "Day 6 Similan Islands / Elephant Sanctuary",
+        "cost": 4000
+      }
     ]
   },
   "comparison": {
@@ -362,13 +732,33 @@
   },
   "logistics": {
     "flights": [
-      { "origin": "Delhi & Lucknow (2 travelers)", "route": "DEL → BKK & LKO → BKK (Day 1) · BKK → HKT (Day 3) · HKT → Home (Day 6)", "note": "Open-jaw international ticket into Bangkok and out of Phuket saves backtracking." },
-      { "origin": "Hyderabad (1 traveler)", "route": "HYD → BKK (Day 1) · BKK → HKT (Day 3) · HKT → HYD (Day 6)", "note": "Meet at Sukhumvit Airbnb on Day 1 and fly together on the Day 3 evening flight to Phuket." }
+      {
+        "origin": "Delhi & Lucknow (2 travelers)",
+        "route": "DEL → BKK & LKO → BKK (Day 1) · BKK → HKT (Day 3) · HKT → Home (Day 6)",
+        "note": "Open-jaw international ticket into Bangkok and out of Phuket saves backtracking."
+      },
+      {
+        "origin": "Hyderabad (1 traveler)",
+        "route": "HYD → BKK (Day 1) · BKK → HKT (Day 3) · HKT → HYD (Day 6)",
+        "note": "Meet at Sukhumvit Airbnb on Day 1 and fly together on the Day 3 evening flight to Phuket."
+      }
     ],
     "stays": [
-      { "area": "Bangkok · Sukhumvit (Day 1)", "type": "Airbnb for 3 (1 room)", "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)" },
-      { "area": "Pattaya · Beach Road (Day 2)", "type": "Airbnb for 3 (1 room)", "range": "₹2,500–3,500 total/night (₹850–1,200 pp)" },
-      { "area": "Phuket · Patong (Days 3–5)", "type": "Airbnb for 3 (1 room)", "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)" }
+      {
+        "area": "Bangkok · Sukhumvit (Day 1)",
+        "type": "Airbnb for 3 (1 room)",
+        "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)"
+      },
+      {
+        "area": "Pattaya · Beach Road (Day 2)",
+        "type": "Airbnb for 3 (1 room)",
+        "range": "₹2,500–3,500 total/night (₹850–1,200 pp)"
+      },
+      {
+        "area": "Phuket · Patong (Days 3–5)",
+        "type": "Airbnb for 3 (1 room)",
+        "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)"
+      }
     ],
     "entry": {
       "visa": "Visa-free for Indians (complete Thailand Digital Arrival Card / TDAC 3 days before departure).",
@@ -376,8 +766,14 @@
       "insurance": "Recommended for parasailing, jet ski, ATV, zipline, and scuba diving."
     },
     "faq": [
-      { "q": "Why return to Bangkok on Day 3 before Phuket?", "a": "BKK/DMK has the most frequent evening flights to Phuket (₹2,500–3,500 pp) right after Pattaya Floating Market & morning beach time." },
-      { "q": "Any dress code restrictions?", "a": "No temples are on this route, though rooftop bars like Octave and Above Eleven have smart-casual dress codes (no flip-flops or sleeveless shirts)." }
+      {
+        "q": "Why return to Bangkok on Day 3 before Phuket?",
+        "a": "BKK/DMK has the most frequent evening flights to Phuket (₹2,500–3,500 pp) right after Pattaya Floating Market & morning beach time."
+      },
+      {
+        "q": "Any dress code restrictions?",
+        "a": "No temples are on this route, though rooftop bars like Octave and Above Eleven have smart-casual dress codes (no flip-flops or sleeveless shirts)."
+      }
     ]
   },
   "checklist": [

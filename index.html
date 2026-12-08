@@ -859,10 +859,13 @@ function renderDays() {
           <b class="shrink-0 text-coral">${esc(d.optionalAdventure.cost)}</b>
         </div>`
       : '';
-    const photoHtml = d.image
+    const imgSrc = typeof d.image === 'string' ? d.image : d.image?.src;
+    const imgAlt = (typeof d.image === 'object' && d.image?.alt) ? d.image.alt : `${d.city || t.country} · ${d.title}`;
+    const hasCredit = typeof d.image === 'object' && d.image?.credit;
+    const photoHtml = imgSrc
       ? `<figure class="day-photo">
-          <img src="${esc(d.image.src)}" alt="${esc(d.image.alt)}" loading="lazy" decoding="async">
-          <figcaption>Photo: <a href="${esc(d.image.source)}" target="_blank" rel="noopener noreferrer">${esc(d.image.credit)}</a> · <a href="${esc(d.image.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.image.license)}</a></figcaption>
+          <img src="${esc(imgSrc)}" alt="${esc(imgAlt)}" loading="lazy" decoding="async" onerror="this.closest('.day-photo').style.display='none'">
+          ${hasCredit ? `<figcaption>Photo: <a href="${esc(d.image.source || '#')}" target="_blank" rel="noopener noreferrer">${esc(d.image.credit)}</a>${d.image.license ? ` · <a href="${esc(d.image.licenseUrl || '#')}" target="_blank" rel="noopener noreferrer">${esc(d.image.license)}</a>` : ''}</figcaption>` : ''}
         </figure>`
       : '';
 

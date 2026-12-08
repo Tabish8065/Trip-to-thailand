@@ -11,12 +11,12 @@
 <style>
 :root{--ink:#17202b;--paper:#fffdf6;--gold:#f59e0b;--mint:#34d399;--jakarta:"Plus Jakarta Sans",Inter,sans-serif;--inter:Inter,system-ui,sans-serif;--caveat:Caveat,cursive}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scrollbar-gutter:stable}
 body{margin:0;min-width:320px;color:var(--ink);font-family:var(--inter);background:#0f172a;overflow-x:hidden}
 button,select{font:inherit}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
-#ambient-backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#0f172a;isolation:isolate}
-.sky-layer{position:absolute;inset:-3%;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center}
+#ambient-backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#0f172a;isolation:isolate;transform:translateZ(0);contain:strict}
+.sky-layer{position:absolute;inset:-3%;opacity:0;transition:opacity 1.1s ease;background-size:cover;background-position:center;will-change:opacity}
 .sky-origin{background:linear-gradient(180deg,#1E1B4B 0%,#7C2D12 45%,#F59E0B 85%,#FDE68A 100%)}
 .sky-flight{background:linear-gradient(180deg,#0F172A 0%,#0369A1 45%,#0284C7 75%,#06B6D4 100%)}
 .sky-coastal{background:linear-gradient(180deg,#0EA5E9 0%,#2DD4BF 55%,#FEF3C7 100%)}
@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .scroll-cue{display:flex;align-items:center;gap:8px;margin-top:7px;color:#fff9dd;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .scroll-chevron{font-size:1.45rem;animation:chevron-drop 1.3s ease-in-out infinite}
 @keyframes chevron-drop{50%{transform:translateY(7px)}}
-.route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;contain:layout style}
 .route-base,.route-active{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .route-base{stroke:#ffffff59;stroke-width:5;stroke-dasharray:12 10}
 .route-active{stroke:url(#routeGradient);stroke-width:6}
@@ -76,7 +76,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .vehicle[data-mode="plane"] .vehicle-trail{display:block}
 .vehicle:not([data-mode="plane"]) .vehicle-trail{display:none}
 @keyframes contrail{from{opacity:.85;transform:translate(5px,-50%) scaleX(.55)}to{opacity:0;transform:translate(-14px,-50%) scaleX(1.3)}}
-.checkpoint-card{position:absolute;z-index:3;width:min(390px,39%);padding:11px 11px 15px;border:0;border-radius:4px 4px 7px 7px;background:var(--paper);box-shadow:0 20px 35px -10px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.25);color:var(--ink);cursor:pointer;text-align:left;transform:translateY(-50%) rotate(var(--card-tilt));transition:transform .3s ease,box-shadow .3s ease}
+.checkpoint-card{position:absolute;z-index:3;width:min(390px,39%);padding:11px 11px 15px;border:0;border-radius:4px 4px 7px 7px;background:var(--paper);box-shadow:0 20px 35px -10px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.25);color:var(--ink);cursor:pointer;text-align:left;transform:translateY(-50%) rotate(var(--card-tilt));transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,opacity .22s ease;will-change:transform}
+.checkpoint-card.is-lifted{opacity:.22;pointer-events:none}
 .checkpoint-card:hover,.checkpoint-card:focus-visible{z-index:6;box-shadow:0 25px 42px -10px rgba(0,0,0,.55),0 7px 18px rgba(0,0,0,.3);transform:translateY(calc(-50% - 4px)) rotate(0deg)}
 .checkpoint-card[data-side="right"]{left:56%;--card-tilt:2.5deg}
 .checkpoint-card[data-side="left"]{left:4%;--card-tilt:-2.5deg}
@@ -108,9 +109,9 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .home-button:hover{background:#155858;transform:translateY(-2px)}
 .journey-footer{padding:0 16px 35px;color:#fff9;text-align:center;font-size:.7rem}
 .load-error{position:fixed;z-index:30;inset:90px 20px auto;padding:16px;border:1px solid #fca5a5;border-radius:14px;background:#fff;color:#991b1b;text-align:center}
-.dossier-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:18px;background:#0f172aa6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .32s ease}
+.dossier-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:18px;background:#0f172aa6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .26s ease}
 .dossier-backdrop.open{display:grid;opacity:1}
-.dossier{position:relative;width:min(540px,92vw);max-height:min(88vh,860px);overflow-y:auto;border-radius:20px;background:#fffdf6;box-shadow:0 30px 90px #0007;opacity:.6;transform:translate3d(var(--flip-x,0px),var(--flip-y,0px),0) scale(var(--flip-scale,.55)) rotate(var(--flip-rot,-3deg));transition:transform .48s cubic-bezier(.22,1,.36,1),opacity .32s ease;transform-origin:center;will-change:transform,opacity}
+.dossier{position:relative;width:min(540px,92vw);max-height:min(88vh,860px);overflow-y:auto;border-radius:20px;background:#fffdf6;box-shadow:0 30px 90px #0007;opacity:0;transform:translate3d(var(--flip-x,0px),var(--flip-y,0px),0) scale(var(--flip-scale,.55)) rotate(var(--flip-rot,-3deg));transition:transform .44s cubic-bezier(.22,1,.36,1),opacity .26s ease;transform-origin:center;will-change:transform,opacity}
 .dossier.is-open{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}
 .dossier-hero{position:relative;height:220px;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
 .dossier-hero img{width:100%;height:100%;object-fit:cover}
@@ -315,6 +316,13 @@ let resizeFrame = 0;
 let confettiFrame = 0;
 let confettiPlayed = false;
 let confettiPieces = [];
+let cachedMaxScroll = 0;
+let cachedStageW = 0;
+let cachedStageH = 0;
+let cachedViewBoxH = 0;
+let targetProgress = 0;
+let renderedProgress = 0;
+let scrollAnimationId = 0;
 
 function safeImageUrl(value) {
   if (!value) return '';
@@ -556,6 +564,7 @@ function openDossier(checkpoint, opener) {
   dossier.style.setProperty('--flip-y', `${rect.top + rect.height / 2 - innerHeight / 2}px`);
   dossier.style.setProperty('--flip-scale', scale);
   dossier.style.setProperty('--flip-rot', opener.dataset.side === 'left' ? '-3deg' : '3deg');
+  opener.classList.add('is-lifted');
   dossier.classList.remove('is-open');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
@@ -569,17 +578,52 @@ function openDossier(checkpoint, opener) {
 
 function closeDossier(restoreFocus = true) {
   if (!modal.classList.contains('open')) return;
+  if (openerElement?.isConnected) {
+    const rect = openerElement.getBoundingClientRect();
+    const scale = clamp(rect.width / Math.min(540, innerWidth * .92), .35, .85);
+    dossier.style.setProperty('--flip-x', `${rect.left + rect.width / 2 - innerWidth / 2}px`);
+    dossier.style.setProperty('--flip-y', `${rect.top + rect.height / 2 - innerHeight / 2}px`);
+    dossier.style.setProperty('--flip-scale', scale);
+    dossier.style.setProperty('--flip-rot', openerElement.dataset.side === 'left' ? '-3deg' : '3deg');
+  }
+  document.body.style.overflow = '';
   dossier.classList.remove('is-open');
+  let finished = false;
   const finish = () => {
+    if (finished) return;
+    finished = true;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (openerElement) openerElement.classList.remove('is-lifted');
     dossier.removeEventListener('transitionend', finish);
     if (restoreFocus && openerElement?.isConnected) openerElement.focus({ preventScroll: true });
     else if (restoreFocus && lastFocusedElement?.isConnected) lastFocusedElement.focus({ preventScroll: true });
   };
   dossier.addEventListener('transitionend', finish);
-  setTimeout(finish, 550);
+  setTimeout(finish, 460);
+}
+
+function smoothScrollToElement(target, duration = 760) {
+  if (!target) return;
+  const rect = target.getBoundingClientRect();
+  const targetY = clamp(scrollY + rect.top + rect.height / 2 - innerHeight / 2, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
+  if (prefersReducedMotion) {
+    window.scrollTo(0, targetY);
+    return;
+  }
+  cancelAnimationFrame(scrollAnimationId);
+  const startY = scrollY;
+  const delta = targetY - startY;
+  if (Math.abs(delta) < 2) return;
+  const startTime = performance.now();
+  const easeInOutCubic = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const step = now => {
+    const elapsed = now - startTime;
+    const t = clamp(elapsed / duration, 0, 1);
+    window.scrollTo(0, startY + delta * easeInOutCubic(t));
+    if (t < 1) scrollAnimationId = requestAnimationFrame(step);
+  };
+  scrollAnimationId = requestAnimationFrame(step);
 }
 
 function updateChecklistProgress(checkpoint) {
@@ -672,12 +716,11 @@ function renderJourney() {
   });
   $('#continue-button').addEventListener('click', () => {
     const targetIndex = activeCheckpointIndex + 1;
+    const targetEl = targetIndex < checkpoints.length
+      ? document.querySelector(`[data-checkpoint-index="${targetIndex}"]`)
+      : $('#finale');
     closeDossier(false);
-    if (targetIndex < checkpoints.length) {
-      document.querySelector(`[data-checkpoint-index="${targetIndex}"]`)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    } else {
-      $('#finale').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-    }
+    setTimeout(() => smoothScrollToElement(targetEl, 780), prefersReducedMotion ? 0 : 180);
   });
   $('#finale').addEventListener('click', event => {
     if (event.target.closest('#home-link')) return;
@@ -727,12 +770,17 @@ function resizeJourney() {
   cards.forEach((card, index) => { card.style.top = `${checkpointYs[index]}px`; });
   pathLength = routeActive.getTotalLength();
   routeActive.style.strokeDasharray = `${pathLength} ${pathLength}`;
-  updateScrollState();
+  cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  cachedStageW = stage.clientWidth;
+  cachedStageH = stage.clientHeight;
+  cachedViewBoxH = Number(routeSvg.viewBox.baseVal.height) || stageHeight;
+  targetProgress = progressValue();
+  renderedProgress = targetProgress;
+  applyScrollVisuals(renderedProgress);
 }
 
 function progressValue() {
-  const maxScroll = document.documentElement.scrollHeight - innerHeight;
-  return maxScroll > 0 ? clamp(scrollY / maxScroll, 0, 1) : 0;
+  return cachedMaxScroll > 0 ? clamp(scrollY / cachedMaxScroll, 0, 1) : 0;
 }
 
 function activeLegIndex(pointY) {
@@ -762,23 +810,20 @@ function modeForProgress(progress, pointY) {
   return normaliseTransport(checkpoint?.transportToNext || nextCheckpoint?.transportFromPrev, clues);
 }
 
-function updateScrollState() {
+function applyScrollVisuals(progress) {
   if (!trip || !pathLength) return;
-  const progress = progressValue();
   routeActive.style.strokeDashoffset = String(pathLength * (1 - progress));
 
   const point = routeActive.getPointAtLength(pathLength * progress);
   const ahead = routeActive.getPointAtLength(Math.min(pathLength, pathLength * progress + 2));
   const mood = moodForProgress(progress, point.y);
-  backdrop.dataset.phase = mood.phase;
-  backdrop.dataset.mood = mood.mood;
-  backdrop.style.setProperty('--cloud-drift', `${Math.sin(progress * Math.PI * 4) * 35}px`);
-  backdrop.style.setProperty('--terrain-drift', `${progress * 24}px`);
+  if (backdrop.dataset.phase !== mood.phase) backdrop.dataset.phase = mood.phase;
+  if (backdrop.dataset.mood !== mood.mood) backdrop.dataset.mood = mood.mood;
+  backdrop.style.setProperty('--cloud-drift', `${(Math.sin(progress * Math.PI * 4) * 35).toFixed(1)}px`);
+  backdrop.style.setProperty('--terrain-drift', `${(progress * 24).toFixed(1)}px`);
 
-  const stageW = stage.clientWidth || routeSvg.getBoundingClientRect().width;
-  const stageH = stage.clientHeight || routeSvg.getBoundingClientRect().height;
-  const vx = point.x / 1000 * stageW;
-  const vy = point.y / Number(routeSvg.viewBox.baseVal.height) * stageH;
+  const vx = point.x / 1000 * cachedStageW;
+  const vy = point.y / cachedViewBoxH * cachedStageH;
   const mode = modeForProgress(progress, point.y);
   setVehicleMode(mode);
   const angle = mode === 'walk'
@@ -789,17 +834,35 @@ function updateScrollState() {
   const totalDays = trip.days.length;
   const leg = activeLegIndex(point.y);
   const dayNumber = leg >= 0 ? clamp(Number(checkpoints[leg]?.day) || 1, 1, totalDays) : 1;
-  $('#day-progress').textContent = `Day ${dayNumber} of ${totalDays} · ${Math.round(progress * 100)}% Explored`;
-  $('#progress-fill').style.width = `${Math.round(progress * 100)}%`;
+  const pct = Math.round(progress * 100);
+  $('#day-progress').textContent = `Day ${dayNumber} of ${totalDays} · ${pct}% Explored`;
+  $('#progress-fill').style.width = `${pct}%`;
   if (progress > .9 && !confettiPlayed) celebrate();
 }
 
-function scheduleScrollUpdate() {
-  if (animationFrame) return;
-  animationFrame = requestAnimationFrame(() => {
+function updateScrollState() {
+  targetProgress = progressValue();
+  if (prefersReducedMotion) {
+    renderedProgress = targetProgress;
+    applyScrollVisuals(renderedProgress);
+    return;
+  }
+  const diff = targetProgress - renderedProgress;
+  if (Math.abs(diff) < .0004) {
+    renderedProgress = targetProgress;
+    applyScrollVisuals(renderedProgress);
     animationFrame = 0;
-    updateScrollState();
-  });
+    return;
+  }
+  renderedProgress += diff * .18;
+  applyScrollVisuals(renderedProgress);
+  animationFrame = requestAnimationFrame(updateScrollState);
+}
+
+function scheduleScrollUpdate() {
+  targetProgress = progressValue();
+  if (animationFrame) return;
+  animationFrame = requestAnimationFrame(updateScrollState);
 }
 
 function resizeCanvas() {

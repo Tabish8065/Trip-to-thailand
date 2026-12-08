@@ -13,48 +13,239 @@
   "backdropImage": "backdrop.png",
   "heroRouteLabel": "India → Krabi → 4-Islands → Phuket → Phi Phi → James Bond",
   "places": [
-    { "name": "Krabi (Ao Nang)", "nights": 2, "tag": "4-Island Tour & Tiger Cave" },
-    { "name": "Phuket (Patong)", "nights": 2, "tag": "Phi Phi, James Bond & nightlife" }
+    {
+      "name": "Krabi (Ao Nang)",
+      "nights": 2,
+      "tag": "4-Island Tour & Tiger Cave"
+    },
+    {
+      "name": "Phuket (Patong)",
+      "nights": 2,
+      "tag": "Phi Phi, James Bond & nightlife"
+    }
   ],
   "map": {
-    "center": [12.5, 93.0],
+    "center": [
+      12.5,
+      93.0
+    ],
     "zoom": 5,
     "views": [
-      { "id": "all", "label": "Full globe route", "type": "bounds" },
-      { "id": "destination", "label": "Andaman coast", "type": "destinationBounds" },
-      { "id": "krabi", "label": "Krabi & 4-Islands", "center": [8.02, 98.84], "zoom": 11 },
-      { "id": "phuket", "label": "Phuket & Phi Phi", "center": [7.95, 98.55], "zoom": 10 }
+      {
+        "id": "all",
+        "label": "Full globe route",
+        "type": "bounds"
+      },
+      {
+        "id": "destination",
+        "label": "Andaman coast",
+        "type": "destinationBounds"
+      },
+      {
+        "id": "krabi",
+        "label": "Krabi & 4-Islands",
+        "center": [
+          8.02,
+          98.84
+        ],
+        "zoom": 11
+      },
+      {
+        "id": "phuket",
+        "label": "Phuket & Phi Phi",
+        "center": [
+          7.95,
+          98.55
+        ],
+        "zoom": 10
+      }
     ],
     "locations": [
-      { "key": "DEL", "name": "Delhi (DEL)", "latlng": [28.5562, 77.1], "kind": "airport", "note": "2 travelers (Delhi / Lucknow) → Krabi / Phuket" },
-      { "key": "LKO", "name": "Lucknow (LKO)", "latlng": [26.7606, 80.8893], "kind": "airport", "note": "Lucknow origin → Krabi / Phuket (via BKK/DEL)" },
-      { "key": "HYD", "name": "Hyderabad (HYD)", "latlng": [17.2403, 78.4294], "kind": "airport", "note": "1 traveler (Hyderabad) → Krabi / Phuket" },
-      { "key": "KBV", "name": "Krabi Airport (KBV)", "latlng": [8.0996, 98.9862], "kind": "airport", "note": "Day 1 arrival airport for Ao Nang" },
-      { "key": "AONANG", "name": "Ao Nang · Krabi", "latlng": [8.0322, 98.8235], "kind": "stay", "note": "Days 1–2 Stay · ₹2,500–3,500/night total" },
-      { "key": "RAILAY", "name": "Railay & 4-Islands", "latlng": [8.0115, 98.8375], "kind": "beach", "note": "Day 2 · Railay, Chicken, Tup & Poda Islands" },
-      { "key": "TIGERCAVE", "name": "Tiger Cave Temple", "latlng": [8.1267, 98.9242], "kind": "temple", "note": "Optional Adventure · 1,260-step summit" },
-      { "key": "PATONG", "name": "Patong & Old Town · Phuket", "latlng": [7.8965, 98.2965], "kind": "stay", "note": "Days 3–4 Stay · ₹3,000–4,000/night total" },
-      { "key": "PHIPHI", "name": "Phi Phi & Maya Bay", "latlng": [7.6781, 98.7654], "kind": "boat", "note": "Day 4 · Maya Bay, Pileh Lagoon & snorkeling" },
-      { "key": "JAMESBOND", "name": "James Bond Island", "latlng": [8.2746, 98.5013], "kind": "adventure", "note": "Day 5 · Sea cave kayaking & limestone spires" },
-      { "key": "HKT", "name": "Phuket Airport (HKT)", "latlng": [8.1132, 98.3169], "kind": "airport", "note": "Day 5 departure airport" }
+      {
+        "key": "DEL",
+        "name": "Delhi (DEL)",
+        "latlng": [
+          28.5562,
+          77.1
+        ],
+        "kind": "airport",
+        "note": "2 travelers (Delhi / Lucknow) → Krabi / Phuket"
+      },
+      {
+        "key": "LKO",
+        "name": "Lucknow (LKO)",
+        "latlng": [
+          26.7606,
+          80.8893
+        ],
+        "kind": "airport",
+        "note": "Lucknow origin → Krabi / Phuket (via BKK/DEL)"
+      },
+      {
+        "key": "HYD",
+        "name": "Hyderabad (HYD)",
+        "latlng": [
+          17.2403,
+          78.4294
+        ],
+        "kind": "airport",
+        "note": "1 traveler (Hyderabad) → Krabi / Phuket"
+      },
+      {
+        "key": "KBV",
+        "name": "Krabi Airport (KBV)",
+        "latlng": [
+          8.0996,
+          98.9862
+        ],
+        "kind": "airport",
+        "note": "Day 1 arrival airport for Ao Nang"
+      },
+      {
+        "key": "AONANG",
+        "name": "Ao Nang · Krabi",
+        "latlng": [
+          8.0322,
+          98.8235
+        ],
+        "kind": "stay",
+        "note": "Days 1–2 Stay · ₹2,500–3,500/night total"
+      },
+      {
+        "key": "RAILAY",
+        "name": "Railay & 4-Islands",
+        "latlng": [
+          8.0115,
+          98.8375
+        ],
+        "kind": "beach",
+        "note": "Day 2 · Railay, Chicken, Tup & Poda Islands"
+      },
+      {
+        "key": "TIGERCAVE",
+        "name": "Tiger Cave Temple",
+        "latlng": [
+          8.1267,
+          98.9242
+        ],
+        "kind": "temple",
+        "note": "Optional Adventure · 1,260-step summit"
+      },
+      {
+        "key": "PATONG",
+        "name": "Patong & Old Town · Phuket",
+        "latlng": [
+          7.8965,
+          98.2965
+        ],
+        "kind": "stay",
+        "note": "Days 3–4 Stay · ₹3,000–4,000/night total"
+      },
+      {
+        "key": "PHIPHI",
+        "name": "Phi Phi & Maya Bay",
+        "latlng": [
+          7.6781,
+          98.7654
+        ],
+        "kind": "boat",
+        "note": "Day 4 · Maya Bay, Pileh Lagoon & snorkeling"
+      },
+      {
+        "key": "JAMESBOND",
+        "name": "James Bond Island",
+        "latlng": [
+          8.2746,
+          98.5013
+        ],
+        "kind": "adventure",
+        "note": "Day 5 · Sea cave kayaking & limestone spires"
+      },
+      {
+        "key": "HKT",
+        "name": "Phuket Airport (HKT)",
+        "latlng": [
+          8.1132,
+          98.3169
+        ],
+        "kind": "airport",
+        "note": "Day 5 departure airport"
+      }
     ],
     "segments": [
-      { "from": "DEL", "to": "KBV", "type": "flight", "label": "Delhi → Krabi (2 travelers w/ LKO)" },
-      { "from": "LKO", "to": "KBV", "type": "flight", "label": "Lucknow → Krabi" },
-      { "from": "HYD", "to": "KBV", "type": "flight", "label": "Hyderabad → Krabi (1 traveler)" },
-      { "from": "KBV", "to": "AONANG", "type": "road", "label": "Krabi Airport → Ao Nang" },
-      { "from": "AONANG", "to": "RAILAY", "type": "road", "label": "Ao Nang → 4-Island Longtail" },
-      { "from": "AONANG", "to": "PATONG", "type": "road", "label": "Day 3 Transfer · Krabi → Phuket" },
-      { "from": "PATONG", "to": "PHIPHI", "type": "road", "label": "Phuket → Phi Phi Speedboat" },
-      { "from": "PATONG", "to": "JAMESBOND", "type": "road", "label": "Phuket → Phang Nga Bay" },
-      { "from": "PATONG", "to": "HKT", "type": "road", "label": "Patong → Phuket Airport (HKT)" }
+      {
+        "from": "DEL",
+        "to": "KBV",
+        "type": "flight",
+        "label": "Delhi → Krabi (2 travelers w/ LKO)"
+      },
+      {
+        "from": "LKO",
+        "to": "KBV",
+        "type": "flight",
+        "label": "Lucknow → Krabi"
+      },
+      {
+        "from": "HYD",
+        "to": "KBV",
+        "type": "flight",
+        "label": "Hyderabad → Krabi (1 traveler)"
+      },
+      {
+        "from": "KBV",
+        "to": "AONANG",
+        "type": "road",
+        "label": "Krabi Airport → Ao Nang"
+      },
+      {
+        "from": "AONANG",
+        "to": "RAILAY",
+        "type": "road",
+        "label": "Ao Nang → 4-Island Longtail"
+      },
+      {
+        "from": "AONANG",
+        "to": "PATONG",
+        "type": "road",
+        "label": "Day 3 Transfer · Krabi → Phuket"
+      },
+      {
+        "from": "PATONG",
+        "to": "PHIPHI",
+        "type": "road",
+        "label": "Phuket → Phi Phi Speedboat"
+      },
+      {
+        "from": "PATONG",
+        "to": "JAMESBOND",
+        "type": "road",
+        "label": "Phuket → Phang Nga Bay"
+      },
+      {
+        "from": "PATONG",
+        "to": "HKT",
+        "type": "road",
+        "label": "Patong → Phuket Airport (HKT)"
+      }
     ]
   },
   "facts": [
-    { "label": "Duration", "value": "5 Days · 20–24 March" },
-    { "label": "Origin Flights", "value": "DEL/LKO (2) + HYD (1) → KBV/HKT" },
-    { "label": "Island Tours", "value": "4-Islands + Phi Phi + James Bond" },
-    { "label": "Land Budget", "value": "₹20,500 – ₹28,000 pp" }
+    {
+      "label": "Duration",
+      "value": "5 Days · 20–24 March"
+    },
+    {
+      "label": "Origin Flights",
+      "value": "DEL/LKO (2) + HYD (1) → KBV/HKT"
+    },
+    {
+      "label": "Island Tours",
+      "value": "4-Islands + Phi Phi + James Bond"
+    },
+    {
+      "label": "Land Budget",
+      "value": "₹20,500 – ₹28,000 pp"
+    }
   ],
   "days": [
     {
@@ -73,12 +264,25 @@
         "cost": "₹300–500 pp"
       },
       "activities": [
-        { "name": "Ao Nang Beach sunset", "icon": "beach" },
-        { "name": "Ao Nang night market", "icon": "market" },
-        { "name": "Thai street food", "icon": "food" }
+        {
+          "name": "Ao Nang Beach sunset",
+          "icon": "beach"
+        },
+        {
+          "name": "Ao Nang night market",
+          "icon": "market"
+        },
+        {
+          "name": "Thai street food",
+          "icon": "food"
+        }
       ],
       "optionalAdventure": null,
-      "dayCostRange": "₹1,150–1,700 pp (stay + transfer)"
+      "dayCostRange": "₹1,150–1,700 pp (stay + transfer)",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Krabi limestone cliffs and Ao Nang beach at sunset"
+      }
     },
     {
       "day": 2,
@@ -96,16 +300,32 @@
         "cost": "Included in tour"
       },
       "activities": [
-        { "name": "Railay Beach", "icon": "beach" },
-        { "name": "Chicken Island", "icon": "boat" },
-        { "name": "Tup Island sandbar", "icon": "walk" },
-        { "name": "Poda Island & snorkeling", "icon": "adventure" }
+        {
+          "name": "Railay Beach",
+          "icon": "beach"
+        },
+        {
+          "name": "Chicken Island",
+          "icon": "boat"
+        },
+        {
+          "name": "Tup Island sandbar",
+          "icon": "walk"
+        },
+        {
+          "name": "Poda Island & snorkeling",
+          "icon": "adventure"
+        }
       ],
       "optionalAdventure": {
         "name": "Tiger Cave Temple summit hike",
         "cost": "Optional add-on"
       },
-      "dayCostRange": "₹2,500–3,500 pp"
+      "dayCostRange": "₹2,500–3,500 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
+        "alt": "Longtail boat on turquoise Andaman waters in Krabi"
+      }
     },
     {
       "day": 3,
@@ -123,12 +343,25 @@
         "cost": "₹800–1,000 pp"
       },
       "activities": [
-        { "name": "Phuket Old Town", "icon": "walk" },
-        { "name": "Patong Beach", "icon": "beach" },
-        { "name": "Bangla Street nightlife", "icon": "ticket" }
+        {
+          "name": "Phuket Old Town",
+          "icon": "walk"
+        },
+        {
+          "name": "Patong Beach",
+          "icon": "beach"
+        },
+        {
+          "name": "Bangla Street nightlife",
+          "icon": "ticket"
+        }
       ],
       "optionalAdventure": null,
-      "dayCostRange": "₹1,800–2,300 pp (transfer + stay)"
+      "dayCostRange": "₹1,800–2,300 pp (transfer + stay)",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phuket coastline and Patong evening vibe"
+      }
     },
     {
       "day": 4,
@@ -146,15 +379,28 @@
         "cost": "Included in tour"
       },
       "activities": [
-        { "name": "Maya Bay", "icon": "beach" },
-        { "name": "Pileh Lagoon swim", "icon": "boat" },
-        { "name": "Reef snorkeling", "icon": "adventure" }
+        {
+          "name": "Maya Bay",
+          "icon": "beach"
+        },
+        {
+          "name": "Pileh Lagoon swim",
+          "icon": "boat"
+        },
+        {
+          "name": "Reef snorkeling",
+          "icon": "adventure"
+        }
       ],
       "optionalAdventure": {
         "name": "Discover Scuba Diving",
         "cost": "Optional add-on"
       },
-      "dayCostRange": "₹3,500–4,500 pp"
+      "dayCostRange": "₹3,500–4,500 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phi Phi Islands Maya Bay and Pileh Lagoon"
+      }
     },
     {
       "day": 5,
@@ -172,12 +418,25 @@
         "cost": "Tour incl. / HKT cab"
       },
       "activities": [
-        { "name": "Sea cave kayaking", "icon": "adventure" },
-        { "name": "Limestone caves & hong lagoons", "icon": "boat" },
-        { "name": "James Bond Island viewpoints", "icon": "camera" }
+        {
+          "name": "Sea cave kayaking",
+          "icon": "adventure"
+        },
+        {
+          "name": "Limestone caves & hong lagoons",
+          "icon": "boat"
+        },
+        {
+          "name": "James Bond Island viewpoints",
+          "icon": "camera"
+        }
       ],
       "optionalAdventure": null,
-      "dayCostRange": "₹3,000–4,000 pp"
+      "dayCostRange": "₹3,000–4,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
+        "alt": "James Bond Island limestone spire in Phang Nga Bay"
+      }
     }
   ],
   "journeyCheckpoints": [
@@ -278,21 +537,71 @@
     }
   ],
   "budget": {
-    "perPersonLand": { "min": 20500, "max": 28000, "label": "₹20,500 – ₹28,000" },
+    "perPersonLand": {
+      "min": 20500,
+      "max": 28000,
+      "label": "₹20,500 – ₹28,000"
+    },
     "breakdown": [
-      { "category": "Stay (Airbnb · 3 sharing 1 room)", "min": 4500, "max": 6000, "note": "Ao Nang (2N) + Patong (2N)" },
-      { "category": "Transport & Krabi–Phuket Leg", "min": 4000, "max": 6000, "note": "Airport transfers, ferry/van & local cabs" },
-      { "category": "Activities & Island Tours", "min": 9000, "max": 12000, "note": "4-Island, Phi Phi & James Bond tours" },
-      { "category": "Food & Night Markets", "min": 3000, "max": 4000, "note": "Thai street food, cafes & beach meals" }
+      {
+        "category": "Stay (Airbnb · 3 sharing 1 room)",
+        "min": 4500,
+        "max": 6000,
+        "note": "Ao Nang (2N) + Patong (2N)"
+      },
+      {
+        "category": "Transport & Krabi–Phuket Leg",
+        "min": 4000,
+        "max": 6000,
+        "note": "Airport transfers, ferry/van & local cabs"
+      },
+      {
+        "category": "Activities & Island Tours",
+        "min": 9000,
+        "max": 12000,
+        "note": "4-Island, Phi Phi & James Bond tours"
+      },
+      {
+        "category": "Food & Night Markets",
+        "min": 3000,
+        "max": 4000,
+        "note": "Thai street food, cafes & beach meals"
+      }
     ],
     "flightEstimates": {
-      "DEL": { "label": "Delhi (DEL)", "travelers": 2, "min": 24000, "max": 33000, "route": "DEL → KBV (via BKK), out HKT" },
-      "LKO": { "label": "Lucknow (LKO)", "travelers": 2, "min": 26000, "max": 35000, "route": "LKO → KBV (via BKK/DEL), out HKT" },
-      "HYD": { "label": "Hyderabad (HYD)", "travelers": 1, "min": 22000, "max": 30000, "route": "HYD → KBV/HKT (via BKK/KUL)" }
+      "DEL": {
+        "label": "Delhi (DEL)",
+        "travelers": 2,
+        "min": 24000,
+        "max": 33000,
+        "route": "DEL → KBV (via BKK), out HKT"
+      },
+      "LKO": {
+        "label": "Lucknow (LKO)",
+        "travelers": 2,
+        "min": 26000,
+        "max": 35000,
+        "route": "LKO → KBV (via BKK/DEL), out HKT"
+      },
+      "HYD": {
+        "label": "Hyderabad (HYD)",
+        "travelers": 1,
+        "min": 22000,
+        "max": 30000,
+        "route": "HYD → KBV/HKT (via BKK/KUL)"
+      }
     },
     "optionalAddons": [
-      { "id": "pk-tiger", "name": "Tiger Cave Temple Hike", "cost": 600 },
-      { "id": "pk-scuba", "name": "Scuba Diving Add-on", "cost": 3500 }
+      {
+        "id": "pk-tiger",
+        "name": "Tiger Cave Temple Hike",
+        "cost": 600
+      },
+      {
+        "id": "pk-scuba",
+        "name": "Scuba Diving Add-on",
+        "cost": 3500
+      }
     ]
   },
   "comparison": {
@@ -304,12 +613,28 @@
   },
   "logistics": {
     "flights": [
-      { "origin": "Delhi / Lucknow (2 travelers)", "route": "DEL / LKO → Krabi (KBV) · Return from Phuket (HKT)", "note": "Open-jaw into Krabi and out of Phuket avoids backtracking." },
-      { "origin": "Hyderabad (1 traveler)", "route": "HYD → Krabi (KBV) · Return from Phuket (HKT)", "note": "Alternatively, all 3 can fly into HKT and take a direct van to Ao Nang (~2.5 hrs)." }
+      {
+        "origin": "Delhi / Lucknow (2 travelers)",
+        "route": "DEL / LKO → Krabi (KBV) · Return from Phuket (HKT)",
+        "note": "Open-jaw into Krabi and out of Phuket avoids backtracking."
+      },
+      {
+        "origin": "Hyderabad (1 traveler)",
+        "route": "HYD → Krabi (KBV) · Return from Phuket (HKT)",
+        "note": "Alternatively, all 3 can fly into HKT and take a direct van to Ao Nang (~2.5 hrs)."
+      }
     ],
     "stays": [
-      { "area": "Krabi · Ao Nang (Days 1–2)", "type": "Airbnb for 3 (1 room)", "range": "₹2,500–3,500 total/night (₹850–1,200 pp)" },
-      { "area": "Phuket · Patong (Days 3–4)", "type": "Airbnb for 3 (1 room)", "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)" }
+      {
+        "area": "Krabi · Ao Nang (Days 1–2)",
+        "type": "Airbnb for 3 (1 room)",
+        "range": "₹2,500–3,500 total/night (₹850–1,200 pp)"
+      },
+      {
+        "area": "Phuket · Patong (Days 3–4)",
+        "type": "Airbnb for 3 (1 room)",
+        "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)"
+      }
     ],
     "entry": {
       "visa": "Visa-free entry for Indian travelers (verify current Thailand Digital Arrival Card / TDAC requirement before flight).",
@@ -317,8 +642,14 @@
       "insurance": "Ensure policy covers speedboat & scuba/kayaking activities."
     },
     "faq": [
-      { "q": "What about national park fees?", "a": "Phi Phi (400 THB) and Phang Nga / 4-Islands park fees are sometimes paid in cash at the pier—keep ~1,000 THB cash ready." },
-      { "q": "Ferry vs minivan between Krabi and Phuket?", "a": "Ferry takes ~2 hours (scenic); private minivan takes ~2.5–3 hours door-to-door." }
+      {
+        "q": "What about national park fees?",
+        "a": "Phi Phi (400 THB) and Phang Nga / 4-Islands park fees are sometimes paid in cash at the pier—keep ~1,000 THB cash ready."
+      },
+      {
+        "q": "Ferry vs minivan between Krabi and Phuket?",
+        "a": "Ferry takes ~2 hours (scenic); private minivan takes ~2.5–3 hours door-to-door."
+      }
     ]
   },
   "checklist": [
