@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e1b4b">
+<title>Journey Mode · My Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17202b;--paper:#fffdf6;--gold:#f59e0b;--mint:#34d399;--jakarta:"Plus Jakarta Sans",Inter,sans-serif;--inter:Inter,system-ui,sans-serif;--caveat:Caveat,cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;color:var(--ink);font-family:var(--inter);background:#0f172a;overflow-x:hidden}
+button,select{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+#ambient-backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#0f172a;isolation:isolate}
+.sky-layer{position:absolute;inset:-3%;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center}
+.sky-origin{background:linear-gradient(180deg,#1E1B4B 0%,#7C2D12 45%,#F59E0B 85%,#FDE68A 100%)}
+.sky-flight{background:linear-gradient(180deg,#0F172A 0%,#0369A1 45%,#0284C7 75%,#06B6D4 100%)}
+.sky-coastal{background:linear-gradient(180deg,#0EA5E9 0%,#2DD4BF 55%,#FEF3C7 100%)}
+.sky-land{background:linear-gradient(180deg,#065F46 0%,#10B981 50%,#ECFDF5 100%)}
+.sky-sunset{background:linear-gradient(180deg,#311042 0%,#BE185D 45%,#FB923C 90%)}
+.sky-night{background:linear-gradient(180deg,#090D16 0%,#1E1B4B 55%,#312E81 100%)}
+.sky-return{background:linear-gradient(180deg,#1E1B4B 0%,#6D28D9 45%,#F59E0B 90%,#FEF08A 100%)}
+.sun-glow{position:absolute;top:12%;left:50%;width:min(68vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.42) 0%,rgba(245,158,11,.18) 42%,transparent 72%);transform:translate(-50%,-20%);opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+#ambient-backdrop[data-phase="origin"] .sun-glow,#ambient-backdrop[data-phase="return"] .sun-glow,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sun-glow{opacity:1}
+#ambient-backdrop[data-phase="origin"] .sky-origin,#ambient-backdrop[data-phase="flight"] .sky-flight,#ambient-backdrop[data-phase="return"] .sky-return{opacity:1}
+#ambient-backdrop[data-phase="destination"][data-mood="coastal"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="mountain"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="land"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="morning"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="afternoon"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sky-sunset,#ambient-backdrop[data-phase="destination"][data-mood="night"] .sky-night{opacity:1}
+.ambient-art{position:absolute;inset:0;width:100%;height:100%;opacity:.58;pointer-events:none}
+.ambient-clouds{transform:translateX(var(--cloud-drift,0px));transition:transform .2s linear}
+.ambient-terrain{transform:translateY(var(--terrain-drift,0px));transition:transform .2s linear}
+.ambient-waves{transform:translateX(calc(var(--cloud-drift,0px) * -0.5));transition:transform .2s linear}
+.glass-header{position:fixed;z-index:20;inset:0 0 auto;min-height:72px;display:grid;grid-template-columns:1fr minmax(200px,1.3fr) 1fr;align-items:center;gap:12px;padding:10px clamp(14px,4vw,48px);border-bottom:1px solid #ffffff3d;background:#0f172a68;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.back-link{justify-self:start;padding:10px 14px;border:1px solid #ffffff54;border-radius:999px;color:#fff;text-decoration:none;font-size:.83rem;font-weight:800;white-space:nowrap;transition:background .2s}
+.back-link:hover{background:#ffffff20}
+.header-progress{text-align:center;min-width:0}
+.header-title{display:block;overflow:hidden;color:#fff;font-family:var(--jakarta);font-size:.9rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.progress-pill{display:inline-flex;align-items:center;gap:7px;margin-top:3px;padding:4px 10px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff16;color:#fff;font-size:.68rem;font-weight:700}
+.progress-track{width:72px;height:5px;overflow:hidden;border-radius:9px;background:#ffffff38}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#fbbf24,#34d399);transition:width .18s ease}
+.trip-switch{justify-self:end;max-width:230px;padding:10px 34px 10px 12px;border:1px solid #ffffff54;border-radius:999px;background:#101b32;color:#fff;font-size:.76rem;font-weight:700}
+.page-shell{position:relative;width:min(1160px,100%);margin:0 auto;padding:106px 24px 20px}
+.route-stage{position:relative;width:100%;overflow:visible}
+.origin-launchpad{position:relative;z-index:2;padding:18px 0 8px 5%;width:min(540px,82%);color:#fff}
+.origin-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #fbbf24a8;border-radius:999px;background:#1e1b4bb8;box-shadow:0 0 32px #f59e0b45;color:#fff7d6;font-family:var(--jakarta);font-size:.78rem;font-weight:800}
+.origin-badge .glow-dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 15px #fbbf24}
+.origin-launchpad h1{max-width:620px;margin:17px 0 5px;color:#fff;font-family:var(--jakarta);font-size:clamp(2rem,4.4vw,3.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.04;text-shadow:0 5px 25px #10142a66}
+.origin-subtitle{max-width:610px;margin:9px 0;color:#fffbeb;font-size:clamp(.86rem,1.4vw,1.02rem);line-height:1.6}
+.handwritten{display:inline-block;margin:7px 0 0;color:#fff3c4;font-family:var(--caveat);font-size:clamp(1.3rem,2.4vw,2rem);font-weight:700;line-height:1.15;transform:rotate(-1deg)}
+.scroll-cue{display:flex;align-items:center;gap:8px;margin-top:7px;color:#fff9dd;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.scroll-chevron{font-size:1.45rem;animation:chevron-drop 1.3s ease-in-out infinite}
+@keyframes chevron-drop{50%{transform:translateY(7px)}}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.route-base,.route-active{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route-base{stroke:#ffffff59;stroke-width:5;stroke-dasharray:12 10}
+.route-active{stroke:url(#routeGradient);stroke-width:6;filter:drop-shadow(0 0 8px #fbbf24b0)}
+.checkpoint-tether{stroke:#fff9;stroke-width:1.5;stroke-dasharray:4 6}
+.checkpoint-ring{fill:#fff6;stroke:#fbbf24;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:node-pulse 2.2s ease-out infinite}
+.checkpoint-core{fill:#fffdf6;stroke:#10b981;stroke-width:4}
+@keyframes node-pulse{0%,100%{opacity:.9;transform:scale(.88)}50%{opacity:.35;transform:scale(1.4)}}
+.origin-node{fill:#fbbf24;stroke:#fff7d6;stroke-width:5;filter:drop-shadow(0 0 14px #f59e0b)}
+.vehicle{position:absolute;z-index:5;display:grid;width:48px;height:48px;place-items:center;border:3px solid #fbbf24;border-radius:50%;background:#ffffffed;box-shadow:0 4px 22px #0f172a66,0 0 25px #fbbf2480;transform:translate(-50%,-50%);transition:left .08s linear,top .08s linear,border-color .25s ease}
+.vehicle svg{width:32px;height:32px;overflow:visible}
+.vehicle[data-mode="plane"]{border-color:#f59e0b}
+.vehicle[data-mode="boat"]{border-color:#06b6d4;box-shadow:0 4px 22px #0f172a66,0 0 24px #06b6d470}
+.vehicle[data-mode="cab"]{border-color:#10b981;box-shadow:0 4px 22px #0f172a66,0 0 24px #10b98170}
+.vehicle[data-mode="walk"]{border-color:#34d399}
+.vehicle[data-mode="train"]{border-color:#38bdf8}
+.vehicle-trail{position:absolute;top:50%;left:-22px;width:18px;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,#93c5fd);transform:translateY(-50%);animation:contrail .75s ease-out infinite}
+.vehicle[data-mode="plane"] .vehicle-trail{display:block}
+.vehicle:not([data-mode="plane"]) .vehicle-trail{display:none}
+@keyframes contrail{from{opacity:.85;transform:translate(5px,-50%) scaleX(.55)}to{opacity:0;transform:translate(-14px,-50%) scaleX(1.3)}}
+.checkpoint-card{position:absolute;z-index:3;width:min(390px,39%);padding:11px 11px 15px;border:0;border-radius:4px 4px 7px 7px;background:var(--paper);box-shadow:0 20px 35px -10px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.25);color:var(--ink);cursor:pointer;text-align:left;transform:translateY(-50%) rotate(var(--card-tilt));transition:transform .3s ease,box-shadow .3s ease}
+.checkpoint-card:hover,.checkpoint-card:focus-visible{z-index:6;box-shadow:0 25px 42px -10px rgba(0,0,0,.55),0 7px 18px rgba(0,0,0,.3);transform:translateY(calc(-50% - 4px)) rotate(0deg)}
+.checkpoint-card[data-side="right"]{left:56%;--card-tilt:2.5deg}
+.checkpoint-card[data-side="left"]{left:4%;--card-tilt:-2.5deg}
+.card-clip{position:absolute;z-index:2;top:-9px;left:50%;width:35px;height:18px;border:2px solid #c18b3b;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#d9b469,#f1d899,#bd8433);box-shadow:0 2px 3px #0003;transform:translateX(-50%)}
+.checkpoint-card[data-pin="true"] .card-clip{top:-6px;width:14px;height:14px;border:0;border-radius:50%;background:#e85d57;box-shadow:0 2px 4px #0005}
+.day-badge{display:inline-flex;margin:3px 0 8px;padding:5px 9px;border-radius:999px;background:#0f3d3e;color:#fff;font-family:var(--jakarta);font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.checkpoint-photo{position:relative;width:100%;height:110px;overflow:hidden;border-radius:4px;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
+.checkpoint-photo:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#08121c56);content:""}
+.checkpoint-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.checkpoint-card:hover .checkpoint-photo img{transform:scale(1.04)}
+.photo-credit{position:absolute;z-index:1;right:5px;bottom:5px;left:5px;overflow:hidden;color:#fff;font-size:.55rem;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+.photo-credit a{color:inherit}
+.checkpoint-card h2{margin:9px 2px 3px;color:#163d3c;font-family:var(--jakarta);font-size:1.02rem;font-weight:800;line-height:1.22}
+.checkpoint-card .hook{display:-webkit-box;overflow:hidden;margin:5px 2px 0;color:#6b5260;font-family:var(--caveat);font-size:1.12rem;font-weight:600;line-height:1.05;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.tap-cue{position:absolute;top:48%;display:flex;align-items:center;gap:5px;color:#fff;font-size:.58rem;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 1px 5px #0f172a}
+.checkpoint-card[data-side="right"] .tap-cue{left:-96px;flex-direction:row-reverse}
+.checkpoint-card[data-side="left"] .tap-cue{right:-96px}
+.tap-icon{position:relative;display:grid;width:35px;height:35px;place-items:center;border-radius:50%;background:#ffffffec;box-shadow:0 2px 12px #06142655;color:#0f3d3e;font-size:1.2rem;text-shadow:none}
+.tap-icon:after{position:absolute;inset:-5px;border:2px solid #fff9;border-radius:50%;content:"";animation:tapPulse 1.5s ease-out infinite}
+@keyframes tapPulse{0%{opacity:.9;transform:scale(.75)}100%{opacity:0;transform:scale(1.7)}}
+.finale{position:absolute;z-index:4;top:var(--finale-y);left:50%;width:min(730px,92%);padding:26px;border:1px solid #fff9;border-radius:26px;background:linear-gradient(145deg,#fffdf4f2,#fff9e8ed);box-shadow:0 25px 65px #10142a55;text-align:center;transform:translate(-50%,-50%)}
+.finale-kicker{display:inline-flex;padding:6px 11px;border-radius:999px;background:#e8fff3;color:#08734f;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.finale h2{margin:12px 0 5px;color:#163d3c;font-family:var(--jakarta);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;line-height:1.1}
+.finale p{margin:8px auto 16px;max-width:590px;color:#53656a;font-size:.9rem;line-height:1.55}
+.finale-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.finale-stat{padding:12px 8px;border:1px solid #0f3d3e18;border-radius:14px;background:#fff}
+.finale-stat b{display:block;color:#0f3d3e;font-family:var(--jakarta);font-size:1.13rem}
+.finale-stat span{display:block;margin-top:4px;color:#63716f;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.home-button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 18px;border:0;border-radius:999px;background:#0f3d3e;color:#fff;font-size:.85rem;font-weight:800;text-decoration:none;box-shadow:0 7px 18px #0f3d3e35;transition:transform .2s,background .2s}
+.home-button:hover{background:#155858;transform:translateY(-2px)}
+.journey-footer{padding:0 16px 35px;color:#fff9;text-align:center;font-size:.7rem}
+.load-error{position:fixed;z-index:30;inset:90px 20px auto;padding:16px;border:1px solid #fca5a5;border-radius:14px;background:#fff;color:#991b1b;text-align:center}
+.dossier-backdrop{position:fixed;z-index:40;inset:0;display:none;place-items:center;padding:18px;background:#0f172aa6;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;transition:opacity .35s ease,backdrop-filter .35s ease}
+.dossier-backdrop.open{display:grid;opacity:1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dossier{position:relative;width:min(540px,92vw);max-height:min(88vh,860px);overflow-y:auto;border-radius:20px;background:#fffdf6;box-shadow:0 30px 90px #0007;opacity:.94;transform:translate(var(--flip-x,0px),var(--flip-y,0px)) scale(var(--flip-scale,.72));transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .3s ease;transform-origin:center}
+.dossier.is-open{opacity:1;transform:translate(0,0) scale(1)}
+.dossier-hero{position:relative;height:220px;overflow:hidden;background:linear-gradient(135deg,#0ea5e9,#065f46 55%,#f59e0b)}
+.dossier-hero img{width:100%;height:100%;object-fit:cover}
+.dossier-hero:after{position:absolute;inset:0;background:linear-gradient(180deg,#07111c17 25%,#07111ccc 100%);content:""}
+.dossier-title{position:absolute;z-index:1;right:62px;bottom:17px;left:20px;color:#fff;font-family:var(--jakarta);font-size:1.55rem;font-weight:800;line-height:1.08;text-shadow:0 2px 10px #0008}
+.dossier-badge{position:absolute;z-index:2;top:15px;left:16px;padding:6px 10px;border-radius:999px;background:#0f3d3e;color:#fff;font-size:.68rem;font-weight:800}
+.dossier-close{position:absolute;z-index:3;top:12px;right:12px;width:39px;height:39px;border:1px solid #fff9;border-radius:50%;background:#07111c88;color:#fff;font-size:1.55rem;line-height:1;cursor:pointer}
+.dossier-content{padding:20px}
+.dossier-story{margin:0 0 17px;color:#594f54;font-family:var(--caveat);font-size:1.65rem;font-weight:600;line-height:1.12}
+.dossier-content h3{margin:0 0 10px;color:#173c3b;font-family:var(--jakarta);font-size:.88rem}
+.checklist{display:grid;gap:8px}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #0f3d3e16;border-radius:12px;background:#fff;font-size:.78rem;line-height:1.4;cursor:pointer}
+.check-row input{width:17px;height:17px;margin:0;flex:0 0 auto;accent-color:#0f9477}
+.check-row:has(input:checked) span{color:#718078;text-decoration:line-through}
+.check-progress{display:flex;justify-content:space-between;margin:11px 2px 4px;color:#60716c;font-size:.7rem;font-weight:800}
+.check-progress-track{height:6px;overflow:hidden;border-radius:99px;background:#e2ece6}
+.check-progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#34d399,#0f766e);transition:width .25s}
+.quick-info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
+.info-pill{min-width:0;padding:10px;border:1px solid #0f3d3e18;border-radius:12px;background:#f7f5eb}
+.info-pill small{display:block;color:#738079;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.info-pill b{display:block;margin-top:5px;color:#244a46;font-size:.69rem;line-height:1.3;overflow-wrap:anywhere}
+.dossier-footer{padding:0 20px 20px}
+.continue-button{width:100%;min-height:45px;padding:11px 14px;border:0;border-radius:12px;background:#0f3d3e;color:#fff;font-size:.82rem;font-weight:800;cursor:pointer}
+.continue-button:hover{background:#155858}
+#confetti-canvas{position:fixed;z-index:50;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:700px){
+  .glass-header{grid-template-columns:auto 1fr auto;min-height:64px;gap:6px;padding:8px 10px}
+  .back-link{padding:9px 10px;font-size:.71rem}
+  .header-title{max-width:38vw;font-size:.69rem}
+  .progress-pill{gap:4px;padding:4px 6px;font-size:.58rem}
+  .progress-track{width:38px}
+  .trip-switch{max-width:112px;width:auto;padding:8px 10px;border-radius:999px;font-size:.66rem}
+  .trip-switch option{font-size:14px}
+  .page-shell{padding:83px 12px 10px}
+  .origin-launchpad{padding:12px 0 6px 4%;width:92%}
+  .origin-launchpad h1{font-size:clamp(1.85rem,8vw,2.8rem)}
+  .origin-subtitle{max-width:95%;font-size:.8rem}
+  .handwritten{max-width:94%;font-size:1.35rem}
+  .scroll-cue{font-size:.62rem}
+  .checkpoint-card{width:74%;padding:9px 9px 12px}
+  .checkpoint-card[data-side="right"]{left:24%}
+  .checkpoint-card[data-side="left"]{left:2%}
+  .checkpoint-photo{height:102px}
+  .checkpoint-card h2{font-size:.88rem}
+  .checkpoint-card .hook{font-size:1rem}
+  .tap-cue{gap:3px;font-size:.52rem}
+  .checkpoint-card[data-side="right"] .tap-cue{left:-56px}
+  .checkpoint-card[data-side="left"] .tap-cue{right:-56px}
+  .tap-cue span:last-child{display:none}
+  .tap-icon{width:30px;height:30px;font-size:1rem}
+  .vehicle{width:46px;height:46px}
+  .vehicle svg{width:29px;height:29px}
+  .finale{width:94%;padding:19px 13px;border-radius:20px}
+  .finale-stats{gap:5px}
+  .finale-stat{padding:10px 4px}
+  .finale-stat b{font-size:.94rem}
+  .finale-stat span{font-size:.53rem}
+  .finale p{font-size:.8rem}
+  .dossier-backdrop{padding:10px}
+  .dossier{width:96vw;max-height:92vh}
+  .dossier-hero{height:190px}
+  .dossier-content{padding:15px}
+  .dossier-footer{padding:0 15px 15px}
+  .quick-info{gap:5px}
+  .info-pill{padding:8px 6px}
+  .info-pill b{font-size:.61rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="ambient-backdrop" data-phase="origin" data-mood="sunset" aria-hidden="true">
+  <div class="sky-layer sky-origin"></div>
+  <div class="sky-layer sky-flight"></div>
+  <div class="sky-layer sky-coastal"></div>
+  <div class="sky-layer sky-land"></div>
+  <div class="sky-layer sky-sunset"></div>
+  <div class="sky-layer sky-night"></div>
+  <div class="sky-layer sky-return"></div>
+  <div class="sun-glow"></div>
+  <svg class="ambient-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <g class="ambient-clouds" fill="#ffffff" opacity=".25">
+      <path d="M75 194c6-27 30-42 57-34 11-29 48-40 73-21 22-11 51 3 55 28 23 5 31 37 10 51H97c-19-4-28-14-22-24Z"/>
+      <path d="M890 160c8-30 37-45 65-34 12-28 48-37 73-16 24-12 53 6 54 31 26 6 31 36 10 52H912c-20-6-28-20-22-33Z"/>
+      <path d="M510 286c6-20 27-32 48-25 10-22 37-28 56-13 18-9 40 4 41 22 20 4 23 28 7 39H526c-16-3-22-12-16-23Z"/>
+    </g>
+    <g class="ambient-terrain">
+      <path d="M0 690 160 574l114 75 182-202 174 222 137-117 175 159 175-197 170 111 153-90v365H0Z" fill="#0b2932" opacity=".42"/>
+      <path d="M0 758 132 690l110 38 151-101 121 98 144-76 169 111 170-96 147 58 196-111v289H0Z" fill="#081a27" opacity=".57"/>
+      <path d="M0 781c150-22 250 10 388-5s211-4 344 7 222 2 345-8 246-4 363 13v112H0Z" fill="#0b2333" opacity=".65"/>
+    </g>
+    <g class="ambient-waves" fill="none" stroke="#ffffff" stroke-width="2" opacity=".25">
+      <path d="M0 735q80-18 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0"/>
+      <path d="M0 779q80-18 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0"/>
+      <path d="M0 821q80-18 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0"/>
+    </g>
+    <g fill="#11152b" opacity=".55">
+      <path d="M0 745h80v-62h32v62h25V641h39v104h21v-87h52v87h39V619h38v126h31V680h43v65h31v-45h46v45h40v155H0Z"/>
+      <path d="M935 755h34v-79h22v79h26V643h39v112h22v-54h34v54h25v-94h48v94h31v-70h28v70h43v145H935Z"/>
+    </g>
+  </svg>
+</div>
+
+<header class="glass-header">
+  <a id="back-link" class="back-link" href="index.html">← Back to Planner</a>
+  <div class="header-progress">
+    <span id="header-title" class="header-title">Loading your route…</span>
+    <span class="progress-pill"><span id="day-progress">Day 1 of — · 0% Explored</span><span class="progress-track"><span id="progress-fill" class="progress-fill"></span></span></span>
+  </div>
+  <select id="trip-switch" class="trip-switch" aria-label="Switch itinerary"><option>Loading…</option></select>
+</header>
+
+<main class="page-shell">
+  <p id="load-error" class="load-error" role="alert" hidden>Could not load this journey. Start a local HTTP server and try again.</p>
+  <section id="route-stage" class="route-stage" aria-label="Scroll-driven trip route">
+    <div class="origin-launchpad">
+      <span class="origin-badge"><span class="glow-dot"></span><span id="origin-label">DEL / LKO + HYD → Destination</span></span>
+      <h1 id="journey-heading">Your trip, in motion.</h1>
+      <p id="journey-subtitle" class="origin-subtitle">A living route through every day of your adventure.</p>
+      <p class="handwritten">3 travelers, 1 shared room, 2 departure cities — Scroll down to taxi onto the runway ↓</p>
+      <div class="scroll-cue"><span>Scroll to follow the route</span><span class="scroll-chevron" aria-hidden="true">⌄</span></div>
+    </div>
+    <svg id="route-svg" class="route-svg" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="routeGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#34D399"/></linearGradient></defs>
+      <path id="route-base" class="route-base"></path>
+      <path id="route-active" class="route-active"></path>
+      <g id="route-nodes"></g>
+    </svg>
+    <div id="vehicle" class="vehicle" data-mode="plane" aria-hidden="true"><span class="vehicle-trail"></span></div>
+    <div id="checkpoint-list"></div>
+    <section id="finale" class="finale" aria-labelledby="finale-heading">
+      <span class="finale-kicker">Journey complete · Homecoming</span>
+      <h2 id="finale-heading">Hooray! Welcome Back Home to India! 🎉🇮🇳</h2>
+      <p id="finale-copy"></p>
+      <div class="finale-stats">
+        <div class="finale-stat"><b id="stat-days">—</b><span>Total Days</span></div>
+        <div class="finale-stat"><b id="stat-checkpoints">—</b><span>Checkpoints Unwrapped</span></div>
+        <div class="finale-stat"><b id="stat-budget">—</b><span>Est. Per-Person Budget</span></div>
+      </div>
+      <a id="home-link" class="home-button" href="index.html">🏠 Back to Main Trip Planner</a>
+    </section>
+  </section>
+</main>
+<footer class="journey-footer">A little story stitched from your trip plan · Scroll back anytime to revisit a stop</footer>
+
+<div id="dossier-backdrop" class="dossier-backdrop" aria-hidden="true">
+  <section id="dossier" class="dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title" tabindex="-1">
+    <div class="dossier-hero">
+      <img id="dossier-image" alt="">
+      <span id="dossier-badge" class="dossier-badge"></span>
+      <h2 id="dossier-title" class="dossier-title"></h2>
+      <button id="dossier-close" class="dossier-close" type="button" aria-label="Close travel details">×</button>
+    </div>
+    <div class="dossier-content">
+      <p id="dossier-story" class="dossier-story"></p>
+      <h3>What to do here</h3>
+      <div id="dossier-checklist" class="checklist"></div>
+      <div class="check-progress"><span>Checkpoint progress</span><span id="check-progress-label">0/0 done</span></div>
+      <div class="check-progress-track"><div id="check-progress-fill" class="check-progress-fill"></div></div>
+      <div class="quick-info">
+        <div class="info-pill"><small>Est. Cost</small><b id="info-cost">—</b></div>
+        <div class="info-pill"><small>Duration / Timing</small><b id="info-time">—</b></div>
+        <div class="info-pill"><small>How to Go Next</small><b id="info-next">—</b></div>
+      </div>
+    </div>
+    <div class="dossier-footer"><button id="continue-button" class="continue-button" type="button">Continue Journey to Next Stop ↓</button></div>
+  </section>
+</div>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const safeText = value => String(value ?? '');
+const escapeHtml = value => safeText(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+const params = new URLSearchParams(location.search);
+const requestedTripId = params.get('trip');
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const backdrop = $('#ambient-backdrop');
+const stage = $('#route-stage');
+const routeSvg = $('#route-svg');
+const routeBase = $('#route-base');
+const routeActive = $('#route-active');
+const routeNodes = $('#route-nodes');
+const vehicle = $('#vehicle');
+const modal = $('#dossier-backdrop');
+const dossier = $('#dossier');
+const canvas = $('#confetti-canvas');
+const ctx = canvas.getContext('2d');
+let trip = null;
+let checkpoints = [];
+let pathLength = 0;
+let pathStartY = 0;
+let checkpointYs = [];
+let homeY = 0;
+let activeCheckpointIndex = -1;
+let openerElement = null;
+let lastFocusedElement = null;
+let animationFrame = 0;
+let resizeFrame = 0;
+let confettiFrame = 0;
+let confettiPlayed = false;
+let confettiPieces = [];
+
+function safeImageUrl(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(value, location.href);
+    if (url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === location.origin)) return url.href;
+  } catch {}
+  return '';
+}
+
+function inferMood(parts) {
+  const text = parts.join(' ').toLowerCase();
+  if (/night market|nightlife|after dark|late night/.test(text)) return 'night';
+  if (/sunset|sunrise|evening|twilight|sunset deck|sunset views/.test(text)) return 'sunset';
+  if (/island|beach|coast|sea |sea$|bay|boat|ferry|cruise|waterfall|river|lagoon/.test(text)) return 'coastal';
+  if (/mountain|valley|hill|cave|hike|balloon|snow|peak/.test(text)) return 'mountain';
+  if (/morning|arrival|airport|breakfast/.test(text)) return 'morning';
+  if (/afternoon|market|city|old quarter|old town/.test(text)) return 'afternoon';
+  return 'land';
+}
+
+function inferTransport(parts) {
+  const text = parts.join(' ').toLowerCase();
+  if (/boat|ferry|island|cruise|phi phi|ha long|bosphorus|speedboat|sampan|kayak|harbour|harbor/.test(text)) return 'boat';
+  if (/flight|airplane|airport|fly home|domestic flight|boarding/.test(text)) return 'plane';
+  if (/train|railway|rail journey/.test(text)) return 'train';
+  if (/walk|walking|on foot|hike|cycling/.test(text)) return 'walk';
+  return 'cab';
+}
+
+function normaliseTransport(value, fallbackParts = []) {
+  const text = safeText(value).toLowerCase();
+  if (/boat|ferry|island|cruise|phi phi|ha long|bosphorus|speedboat|sampan|kayak|harbour|harbor/.test(text)) return 'boat';
+  if (/plane|flight|air|airport/.test(text)) return 'plane';
+  if (/walk|foot|hike|cycle/.test(text)) return 'walk';
+  if (/cab|taxi|car|bus|coach|van|transfer|road|grab|metro|tram/.test(text)) return 'cab';
+  if (/train|rail/.test(text)) return 'train';
+  return inferTransport(fallbackParts);
+}
+
+function generatedCheckpoints(sourceTrip) {
+  if (Array.isArray(sourceTrip.journeyCheckpoints) && sourceTrip.journeyCheckpoints.length) {
+    return sourceTrip.journeyCheckpoints.map((checkpoint, index) => {
+      const day = sourceTrip.days.find(item => item.day === checkpoint.day) || sourceTrip.days[0] || {};
+      const imageObject = day.image && typeof day.image === 'object' ? day.image : {};
+      const rawImage = checkpoint.image && typeof checkpoint.image === 'object' ? checkpoint.image.src : checkpoint.image;
+      const alt = checkpoint.image && typeof checkpoint.image === 'object' ? checkpoint.image.alt : imageObject.alt;
+      const source = checkpoint.image && typeof checkpoint.image === 'object' ? checkpoint.image.source : imageObject.source;
+      return {
+        ...checkpoint,
+        id: checkpoint.id || `checkpoint-${index + 1}`,
+        title: checkpoint.title || day.title || `Day ${checkpoint.day || index + 1}`,
+        hookLine: checkpoint.hookLine || day.summary || '',
+        mood: checkpoint.mood || inferMood([day.city, day.title, day.summary]),
+        transportFromPrev: normaliseTransport(checkpoint.transportFromPrev, [day.transport?.mode || '']),
+        transportToNext: normaliseTransport(checkpoint.transportToNext, [day.transport?.mode || '', day.title || '']),
+        howToGoNext: checkpoint.howToGoNext || day.transport?.mode || 'Continue to the next planned stop',
+        estCost: checkpoint.estCost || day.dayCostRange || sourceTrip.budget?.perPersonLand?.label || 'See trip budget',
+        image: safeImageUrl(rawImage || imageObject.src || sourceTrip.backdropImage),
+        imageAlt: alt || `${day.city || sourceTrip.country} travel scene`,
+        imageCredit: imageObject.credit || '',
+        imageSource: safeImageUrl(source || ''),
+        timeLabel: checkpoint.timeLabel || `${day.date || `Day ${checkpoint.day || index + 1}`} · ${day.city || ''}`,
+        checklist: Array.isArray(checkpoint.checklist) && checkpoint.checklist.length
+          ? checkpoint.checklist
+          : (day.activities || []).map(activity => activity.name)
+      };
+    });
+  }
+
+  return (sourceTrip.days || []).map((day, index, days) => {
+    const previousDay = days[index - 1];
+    const nextDay = days[index + 1];
+    const image = day.image && typeof day.image === 'object' ? day.image : {};
+    const clues = [day.city, day.title, day.summary, day.transport?.mode, ...(day.activities || []).map(activity => activity.name)];
+    const checklist = (day.activities || []).map(activity => activity.name);
+    if (!checklist.length) checklist.push(day.summary || day.title);
+    return {
+      id: `day-${day.day}-${String(day.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      day: day.day,
+      timeLabel: `${day.date || `Day ${day.day}`} · ${day.city || ''}`,
+      title: day.title || `Day ${day.day}`,
+      hookLine: day.summary || `Take in the best of ${day.city || sourceTrip.country}.`,
+      mood: inferMood(clues),
+      transportFromPrev: normaliseTransport(day.transport?.mode, clues),
+      transportToNext: normaliseTransport(nextDay?.transport?.mode || day.transport?.mode, [nextDay?.title || '', nextDay?.transport?.mode || '', ...(nextDay?.activities || []).map(activity => activity.name)]),
+      howToGoNext: nextDay?.transport?.mode || (index === days.length - 1 ? 'Board your return journey to India' : `Continue on to ${nextDay?.city || 'the next stop'}`),
+      estCost: day.dayCostRange || sourceTrip.budget?.perPersonLand?.label || 'See trip budget',
+      image: safeImageUrl(image.src || sourceTrip.backdropImage),
+      imageAlt: image.alt || `${day.city || sourceTrip.country} travel scene`,
+      imageCredit: image.credit || '',
+      imageSource: safeImageUrl(image.source || ''),
+      timeLabel: `${day.date || `Day ${day.day}`} · ${day.city || ''}`,
+      checklist
+    };
+  });
+}
+
+function vehicleMarkup(mode) {
+  const icons = {
+    plane: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M44 24 29 19 18 5h-4l5 14H10l-4-5H3l2 10-2 10h3l4-5h9l-5 14h4l11-14 15-5Z" fill="#f59e0b" stroke="#183b50" stroke-width="2" stroke-linejoin="round"/></svg>',
+    cab: '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="headlightGlow" cx="1" cy=".5" r=".7"><stop offset="0%" stop-color="#fef08a" stop-opacity=".95"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/></radialGradient></defs><path d="M36 14h11v6H36zM36 28h11v6H36z" fill="url(#headlightGlow)"/><rect x="7" y="13" width="31" height="22" rx="7" fill="#fbbf24" stroke="#0f766e" stroke-width="2.4"/><rect x="14" y="16" width="15" height="16" rx="4" fill="#dff8ff" stroke="#0f766e" stroke-width="1.6"/><rect x="19" y="20" width="5" height="8" rx="1.5" fill="#0f766e"/><circle cx="37" cy="18" r="2.2" fill="#fef9c3"/><circle cx="37" cy="30" r="2.2" fill="#fef9c3"/><rect x="11" y="10" width="6" height="3" rx="1.5" fill="#153448"/><rect x="27" y="10" width="6" height="3" rx="1.5" fill="#153448"/><rect x="11" y="35" width="6" height="3" rx="1.5" fill="#153448"/><rect x="27" y="35" width="6" height="3" rx="1.5" fill="#153448"/></svg>',
+    boat: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17c10-4 24-4 36 7-12 11-26 11-36 7l4-7Z" fill="#0ea5a4" stroke="#164e63" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 19c7-2 15-2 22 5-7 7-15 7-22 5Z" fill="#fffdf6" stroke="#164e63" stroke-width="1.6"/><rect x="16" y="20" width="10" height="8" rx="2" fill="#38bdf8" stroke="#164e63" stroke-width="1.4"/><path d="M40 24l6-4m-6 4l6 4M4 16q-3 8 0 16" fill="none" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/></svg>',
+    train: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="35" height="22" rx="8" fill="#38bdf8" stroke="#164e63" stroke-width="2.4"/><path d="M26 17h10v14H26z" fill="#e0f7ff" stroke="#164e63" stroke-width="1.6"/><rect x="11" y="18" width="11" height="12" rx="2" fill="#e0f7ff" stroke="#164e63" stroke-width="1.4"/><circle cx="39" cy="19" r="2" fill="#fef08a"/><circle cx="39" cy="29" r="2" fill="#fef08a"/></svg>',
+    walk: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="9" r="4.5" fill="#34d399" stroke="#164e63" stroke-width="2"/><path d="m23 15-6 10 7 5-3 11m2-26 7 8 7 2m-14 2-8 7-6 1" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m17 25-4 8m14-2 7 7" stroke="#f59e0b" stroke-width="3.6" stroke-linecap="round"/></svg>'
+  };
+  return icons[mode] || icons.cab;
+}
+
+let currentVehicleMode = '';
+function setVehicleMode(mode) {
+  if (mode === currentVehicleMode && vehicle.querySelector('svg')) return;
+  currentVehicleMode = mode;
+  vehicle.dataset.mode = mode;
+  vehicle.innerHTML = `<span class="vehicle-trail"></span>${vehicleMarkup(mode)}`;
+}
+
+function formatDayBadge(checkpoint) {
+  const title = checkpoint.title.toLowerCase();
+  let label = 'EXPLORE';
+  if (/arrival|airport|touchdown|depart|return|home/.test(title)) label = 'ARRIVAL';
+  else if (/fly|flight|transfer|drive|bus|train/.test(title)) label = 'ON THE MOVE';
+  else if (/sunset|evening|night/.test(title)) label = 'EVENING';
+  return `DAY ${checkpoint.day || 1} · ${label}`;
+}
+
+function imageMarkup(checkpoint, dossierView = false) {
+  if (!checkpoint.image) return '';
+  const credit = checkpoint.imageCredit
+    ? `<span class="photo-credit">${checkpoint.imageSource ? `<a href="${escapeHtml(checkpoint.imageSource)}" target="_blank" rel="noopener noreferrer">` : ''}${escapeHtml(checkpoint.imageCredit)}${checkpoint.imageSource ? '</a>' : ''}</span>`
+    : '';
+  return `<img src="${escapeHtml(checkpoint.image)}" alt="${escapeHtml(checkpoint.imageAlt)}" loading="${dossierView ? 'eager' : 'lazy'}" decoding="async" onerror="this.style.display='none'">${dossierView ? '' : credit}`;
+}
+
+function renderCheckpointCard(checkpoint, index, y, x) {
+  const side = x < 500 ? 'right' : 'left';
+  const label = `${formatDayBadge(checkpoint)} · ${checkpoint.title}`;
+  return `<button class="checkpoint-card" data-checkpoint-index="${index}" data-side="${side}" data-pin="${index % 2 === 1}" style="top:${y}px" type="button" aria-label="Unwrap ${escapeHtml(label)}">
+    <span class="card-clip" aria-hidden="true"></span>
+    <span class="day-badge">${escapeHtml(formatDayBadge(checkpoint))}</span>
+    <span class="checkpoint-photo">${imageMarkup(checkpoint)}</span>
+    <span class="photo-credit-spacer"></span>
+    <span class="checkpoint-title"><h2>${escapeHtml(checkpoint.title)}</h2></span>
+    <span class="hook">${escapeHtml(checkpoint.hookLine)}</span>
+    <span class="tap-cue" aria-hidden="true"><span class="tap-icon">☝️</span><span>Tap to unwrap</span></span>
+  </button>`;
+}
+
+function getFlightRanges() {
+  const estimates = trip.budget?.flightEstimates || {};
+  const ranges = Object.values(estimates).map(value => [Number(value.min) || 0, Number(value.max) || 0]).filter(([min, max]) => min || max);
+  if (!ranges.length) return '';
+  return ` · flights ${moneyRange(Math.min(...ranges.map(range => range[0])), Math.max(...ranges.map(range => range[1])))}`;
+}
+
+function moneyRange(min, max) {
+  const format = value => `₹${Math.round(value).toLocaleString('en-IN')}`;
+  return `${format(min)}–${format(max)}`;
+}
+
+function storageKey(checkpoint) {
+  return `journey_checklist_${trip.id}_${checkpoint.id}`;
+}
+
+function readChecklist(checkpoint) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey(checkpoint)) || '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveChecklist(checkpoint, checked) {
+  try {
+    localStorage.setItem(storageKey(checkpoint), JSON.stringify(checked));
+  } catch {
+    $('#check-progress-label').textContent = 'Progress not saved in this browser';
+  }
+}
+
+function renderDossier(checkpoint, opener) {
+  openerElement = opener;
+  activeCheckpointIndex = checkpoints.indexOf(checkpoint);
+  const badge = formatDayBadge(checkpoint);
+  $('#dossier-badge').textContent = badge;
+  $('#dossier-title').textContent = checkpoint.title;
+  $('#dossier-story').textContent = checkpoint.hookLine;
+  $('#info-cost').textContent = checkpoint.estCost;
+  $('#info-time').textContent = checkpoint.timeLabel;
+  $('#info-next').textContent = checkpoint.howToGoNext;
+
+  const hero = $('.dossier-hero');
+  const image = $('#dossier-image');
+  image.alt = checkpoint.imageAlt;
+  image.hidden = !checkpoint.image;
+  image.onerror = () => { image.hidden = true; hero.classList.add('image-fallback'); };
+  if (checkpoint.image) image.src = checkpoint.image;
+
+  const checked = readChecklist(checkpoint);
+  const tasks = checkpoint.checklist.length ? checkpoint.checklist : ['Take a moment to enjoy this stop.'];
+  $('#dossier-checklist').innerHTML = tasks.map((task, index) => `
+    <label class="check-row"><input type="checkbox" data-task-index="${index}" ${checked.includes(index) ? 'checked' : ''}><span>${escapeHtml(task)}</span></label>
+  `).join('');
+  updateChecklistProgress(checkpoint);
+  const nextButton = $('#continue-button');
+  nextButton.textContent = activeCheckpointIndex < checkpoints.length - 1
+    ? 'Continue Journey to Next Stop ↓'
+    : 'Continue Journey to Homecoming ↓';
+}
+
+function unwrappedStorageKey() {
+  return `journey_unwrapped_${trip.id}`;
+}
+
+function readUnwrapped() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(unwrappedStorageKey()) || '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function markUnwrapped(checkpointId) {
+  try {
+    const set = new Set(readUnwrapped());
+    set.add(checkpointId);
+    localStorage.setItem(unwrappedStorageKey(), JSON.stringify([...set]));
+  } catch {}
+  updateCheckpointCount();
+}
+
+function openDossier(checkpoint, opener) {
+  lastFocusedElement = document.activeElement;
+  markUnwrapped(checkpoint.id);
+  renderDossier(checkpoint, opener);
+  const rect = opener.getBoundingClientRect();
+  const scale = clamp(rect.width / Math.min(540, innerWidth * .92), .35, .9);
+  dossier.style.setProperty('--flip-x', `${rect.left + rect.width / 2 - innerWidth / 2}px`);
+  dossier.style.setProperty('--flip-y', `${rect.top + rect.height / 2 - innerHeight / 2}px`);
+  dossier.style.setProperty('--flip-scale', scale);
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => {
+    dossier.classList.add('is-open');
+    dossier.focus({ preventScroll: true });
+  });
+}
+
+function closeDossier(restoreFocus = true) {
+  if (!modal.classList.contains('open')) return;
+  dossier.classList.remove('is-open');
+  const finish = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    dossier.removeEventListener('transitionend', finish);
+    if (restoreFocus && openerElement?.isConnected) openerElement.focus({ preventScroll: true });
+    else if (restoreFocus && lastFocusedElement?.isConnected) lastFocusedElement.focus({ preventScroll: true });
+  };
+  dossier.addEventListener('transitionend', finish);
+  setTimeout(finish, 550);
+}
+
+function updateChecklistProgress(checkpoint) {
+  const boxes = [...$('#dossier-checklist').querySelectorAll('input[type="checkbox"]')];
+  const done = boxes.filter(box => box.checked).length;
+  const total = boxes.length;
+  $('#check-progress-label').textContent = `${done}/${total} done`;
+  $('#check-progress-fill').style.width = total ? `${Math.round(done / total * 100)}%` : '0%';
+  saveChecklist(checkpoint, boxes.filter(box => box.checked).map(box => Number(box.dataset.taskIndex)));
+  updateCheckpointCount();
+}
+
+function updateCheckpointCount() {
+  const unwrapped = new Set(readUnwrapped());
+  const unwrappedCount = checkpoints.filter(cp => unwrapped.has(cp.id)).length;
+  $('#stat-checkpoints').textContent = `${unwrappedCount} / ${checkpoints.length}`;
+}
+
+function renderJourney() {
+  document.title = `Journey Mode · ${trip.title}`;
+  $('#header-title').textContent = trip.title;
+  $('#journey-heading').textContent = trip.title;
+  $('#journey-subtitle').textContent = trip.subtitle || `Follow ${trip.places.map(place => place.name).join(' → ')} one stop at a time.`;
+  $('#origin-label').textContent = `DEL / LKO + HYD → ${trip.places?.[0]?.name || trip.country}`;
+  $('#back-link').href = `index.html?trip=${encodeURIComponent(trip.id)}`;
+  $('#home-link').href = `index.html?trip=${encodeURIComponent(trip.id)}`;
+  $('#trip-switch').innerHTML = window.journeyManifest.trips.map(file => {
+    const item = window.journeyTrips.find(candidate => candidate._file === file);
+    if (!item) return '';
+    return `<option value="${escapeHtml(item.id)}" ${item.id === trip.id ? 'selected' : ''}>${escapeHtml(item.tabLabel)}</option>`;
+  }).join('');
+
+  checkpoints = generatedCheckpoints(trip);
+  const days = trip.days || [];
+  const spacing = innerWidth <= 700 ? 360 : 420;
+  const launchpad = $('.origin-launchpad');
+  pathStartY = Math.max(250, (launchpad ? launchpad.offsetTop + launchpad.offsetHeight + 36 : 250));
+  const firstY = pathStartY + 320;
+  checkpointYs = checkpoints.map((_, index) => firstY + index * spacing);
+  homeY = firstY + checkpoints.length * spacing;
+  const stageHeight = homeY + 285;
+  stage.style.height = `${stageHeight}px`;
+  $('#finale').style.setProperty('--finale-y', `${homeY}px`);
+  $('#finale-copy').textContent = `From takeoff to touchdown — you just explored all ${days.length} days and ${checkpoints.length} checkpoints of ${trip.title}!`;
+  $('#stat-days').textContent = days.length;
+  $('#stat-budget').textContent = trip.budget?.perPersonLand?.label || 'See itinerary';
+  $('#checkpoint-list').innerHTML = checkpoints.map((checkpoint, index) => {
+    const x = index % 2 === 0 ? 780 : 220;
+    return renderCheckpointCard(checkpoint, index, checkpointYs[index], x);
+  }).join('');
+  setVehicleMode('plane');
+
+  const start = { x: 220, y: pathStartY };
+  const points = [start, ...checkpointYs.map((y, index) => ({ x: index % 2 === 0 ? 780 : 220, y })), { x: 500, y: homeY }];
+  const d = points.map((point, index) => {
+    if (index === 0) return `M ${point.x} ${point.y}`;
+    const previous = points[index - 1];
+    const delta = point.y - previous.y;
+    return `C ${previous.x} ${previous.y + delta * .46}, ${point.x} ${point.y - delta * .46}, ${point.x} ${point.y}`;
+  }).join(' ');
+  routeSvg.setAttribute('viewBox', `0 0 1000 ${stageHeight}`);
+  routeBase.setAttribute('d', d);
+  routeActive.setAttribute('d', d);
+  const nodeMarkup = [`<circle class="origin-node" cx="${start.x}" cy="${start.y}" r="11"/>`];
+  checkpoints.forEach((checkpoint, index) => {
+    const point = points[index + 1];
+    const tetherX = point.x < 500 ? (innerWidth <= 700 ? 260 : 560) : (innerWidth <= 700 ? 740 : 440);
+    nodeMarkup.push(`<line class="checkpoint-tether" x1="${point.x}" y1="${point.y}" x2="${tetherX}" y2="${point.y}"/>`);
+    nodeMarkup.push(`<circle class="checkpoint-ring" cx="${point.x}" cy="${point.y}" r="14"/>`);
+    nodeMarkup.push(`<circle class="checkpoint-core" cx="${point.x}" cy="${point.y}" r="6"/>`);
+  });
+  nodeMarkup.push(`<circle class="checkpoint-ring" cx="500" cy="${homeY}" r="18"/><circle class="checkpoint-core" cx="500" cy="${homeY}" r="8"/>`);
+  routeNodes.innerHTML = nodeMarkup.join('');
+  pathLength = routeActive.getTotalLength();
+  routeActive.style.strokeDasharray = `${pathLength} ${pathLength}`;
+  routeActive.style.strokeDashoffset = pathLength;
+
+  const tripSwitch = $('#trip-switch');
+  tripSwitch.addEventListener('change', () => {
+    location.href = `journey.html?trip=${encodeURIComponent(tripSwitch.value)}`;
+  });
+  $('#checkpoint-list').addEventListener('click', event => {
+    const card = event.target.closest('[data-checkpoint-index]');
+    if (!card) return;
+    openDossier(checkpoints[Number(card.dataset.checkpointIndex)], card);
+  });
+  $('#dossier-close').addEventListener('click', () => closeDossier());
+  $('#dossier-checklist').addEventListener('change', () => {
+    if (activeCheckpointIndex >= 0) updateChecklistProgress(checkpoints[activeCheckpointIndex]);
+  });
+  $('#continue-button').addEventListener('click', () => {
+    const targetIndex = activeCheckpointIndex + 1;
+    closeDossier(false);
+    if (targetIndex < checkpoints.length) {
+      document.querySelector(`[data-checkpoint-index="${targetIndex}"]`)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+    } else {
+      $('#finale').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+  $('#finale').addEventListener('click', event => {
+    if (event.target.closest('#home-link')) return;
+    celebrate();
+  });
+  updateCheckpointCount();
+  resizeJourney();
+  updateScrollState();
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) celebrate();
+  }, { threshold: .35 });
+  observer.observe($('#finale'));
+}
+
+function resizeJourney() {
+  if (!trip) return;
+  const spacing = innerWidth <= 700 ? 360 : 420;
+  const launchpad = $('.origin-launchpad');
+  pathStartY = Math.max(250, (launchpad ? launchpad.offsetTop + launchpad.offsetHeight + 36 : 250));
+  const firstY = pathStartY + 320;
+  checkpointYs = checkpoints.map((_, index) => firstY + index * spacing);
+  homeY = firstY + checkpoints.length * spacing;
+  const stageHeight = homeY + 285;
+  stage.style.height = `${stageHeight}px`;
+  $('#finale').style.setProperty('--finale-y', `${homeY}px`);
+  const points = [{ x: 220, y: pathStartY }, ...checkpointYs.map((y, index) => ({ x: index % 2 === 0 ? 780 : 220, y })), { x: 500, y: homeY }];
+  const d = points.map((point, index) => {
+    if (!index) return `M ${point.x} ${point.y}`;
+    const previous = points[index - 1], delta = point.y - previous.y;
+    return `C ${previous.x} ${previous.y + delta * .46}, ${point.x} ${point.y - delta * .46}, ${point.x} ${point.y}`;
+  }).join(' ');
+  routeSvg.setAttribute('viewBox', `0 0 1000 ${stageHeight}`);
+  routeBase.setAttribute('d', d);
+  routeActive.setAttribute('d', d);
+  routeNodes.replaceChildren();
+  const nodeMarkup = [`<circle class="origin-node" cx="220" cy="${pathStartY}" r="11"/>`];
+  checkpoints.forEach((checkpoint, index) => {
+    const x = index % 2 === 0 ? 780 : 220, y = checkpointYs[index];
+    const tetherX = x < 500 ? (innerWidth <= 700 ? 260 : 560) : (innerWidth <= 700 ? 740 : 440);
+    nodeMarkup.push(`<line class="checkpoint-tether" x1="${x}" y1="${y}" x2="${tetherX}" y2="${y}"/><circle class="checkpoint-ring" cx="${x}" cy="${y}" r="14"/><circle class="checkpoint-core" cx="${x}" cy="${y}" r="6"/>`);
+  });
+  nodeMarkup.push(`<circle class="checkpoint-ring" cx="500" cy="${homeY}" r="18"/><circle class="checkpoint-core" cx="500" cy="${homeY}" r="8"/>`);
+  routeNodes.innerHTML = nodeMarkup.join('');
+  $('#checkpoint-list').querySelectorAll('[data-checkpoint-index]').forEach((card, index) => { card.style.top = `${checkpointYs[index]}px`; });
+  pathLength = routeActive.getTotalLength();
+  routeActive.style.strokeDasharray = `${pathLength} ${pathLength}`;
+  updateScrollState();
+}
+
+function progressValue() {
+  const maxScroll = document.documentElement.scrollHeight - innerHeight;
+  return maxScroll > 0 ? clamp(scrollY / maxScroll, 0, 1) : 0;
+}
+
+function activeLegIndex(pointY) {
+  if (!checkpointYs.length) return -1;
+  if (pointY < checkpointYs[0]) return -1;
+  for (let i = 0; i < checkpointYs.length - 1; i++) {
+    if (pointY < checkpointYs[i + 1]) return i;
+  }
+  return checkpointYs.length - 1;
+}
+
+function moodForProgress(progress, pointY) {
+  if (progress < .12 || pointY < pathStartY + (checkpointYs[0] - pathStartY) * .45) return { phase: 'origin', mood: 'sunset' };
+  if (pointY < checkpointYs[0]) return { phase: 'flight', mood: 'coastal' };
+  if (progress >= .88 || pointY >= checkpointYs[checkpointYs.length - 1] + (homeY - checkpointYs[checkpointYs.length - 1]) * .35) return { phase: 'return', mood: 'sunset' };
+  const idx = clamp(activeLegIndex(pointY), 0, checkpoints.length - 1);
+  return { phase: 'destination', mood: checkpoints[idx]?.mood || 'land' };
+}
+
+function modeForProgress(progress, pointY) {
+  const leg = activeLegIndex(pointY);
+  if (leg < 0) return 'plane';
+  if (leg >= checkpoints.length - 1) return 'plane';
+  const checkpoint = checkpoints[leg];
+  const nextCheckpoint = checkpoints[leg + 1];
+  const clues = [checkpoint?.title || '', checkpoint?.howToGoNext || '', nextCheckpoint?.title || ''];
+  return normaliseTransport(checkpoint?.transportToNext || nextCheckpoint?.transportFromPrev, clues);
+}
+
+function updateScrollState() {
+  if (!trip || !pathLength) return;
+  const progress = progressValue();
+  routeActive.style.strokeDashoffset = String(pathLength * (1 - progress));
+
+  const point = routeActive.getPointAtLength(pathLength * progress);
+  const ahead = routeActive.getPointAtLength(Math.min(pathLength, pathLength * progress + 2));
+  const mood = moodForProgress(progress, point.y);
+  backdrop.dataset.phase = mood.phase;
+  backdrop.dataset.mood = mood.mood;
+  backdrop.style.setProperty('--cloud-drift', `${Math.sin(progress * Math.PI * 4) * 35}px`);
+  backdrop.style.setProperty('--terrain-drift', `${progress * 24}px`);
+
+  const bounds = routeSvg.getBoundingClientRect();
+  vehicle.style.left = `${point.x / 1000 * bounds.width}px`;
+  vehicle.style.top = `${point.y / Number(routeSvg.viewBox.baseVal.height) * bounds.height}px`;
+  const mode = modeForProgress(progress, point.y);
+  setVehicleMode(mode);
+  const angle = mode === 'walk'
+    ? clamp((ahead.x - point.x) * 8, -12, 12)
+    : Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+  vehicle.style.transform = `translate(-50%,-50%) rotate(${angle.toFixed(1)}deg)`;
+
+  const totalDays = trip.days.length;
+  const leg = activeLegIndex(point.y);
+  const dayNumber = leg >= 0 ? clamp(Number(checkpoints[leg]?.day) || 1, 1, totalDays) : 1;
+  $('#day-progress').textContent = `Day ${dayNumber} of ${totalDays} · ${Math.round(progress * 100)}% Explored`;
+  $('#progress-fill').style.width = `${Math.round(progress * 100)}%`;
+  if (progress > .9 && !confettiPlayed) celebrate();
+}
+
+function scheduleScrollUpdate() {
+  if (animationFrame) return;
+  animationFrame = requestAnimationFrame(() => {
+    animationFrame = 0;
+    updateScrollState();
+  });
+}
+
+function resizeCanvas() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * ratio);
+  canvas.height = Math.round(innerHeight * ratio);
+  canvas.style.width = `${innerWidth}px`;
+  canvas.style.height = `${innerHeight}px`;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function celebrate() {
+  if (confettiPlayed || !ctx) return;
+  confettiPlayed = true;
+  cancelAnimationFrame(confettiFrame);
+  resizeCanvas();
+  const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899'];
+  confettiPieces = Array.from({ length: 125 }, () => ({
+    x: innerWidth * (.25 + Math.random() * .5),
+    y: innerHeight * (.12 + Math.random() * .15),
+    vx: (Math.random() - .5) * 7,
+    vy: Math.random() * -6 - 2,
+    gravity: .14 + Math.random() * .13,
+    spin: (Math.random() - .5) * .2,
+    angle: Math.random() * Math.PI,
+    size: 4 + Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    life: 170 + Math.random() * 80
+  }));
+  const draw = () => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    confettiPieces = confettiPieces.filter(piece => piece.life-- > 0 && piece.y < innerHeight + 20);
+    confettiPieces.forEach(piece => {
+      piece.vy += piece.gravity;
+      piece.x += piece.vx;
+      piece.y += piece.vy;
+      piece.angle += piece.spin;
+      ctx.save();
+      ctx.translate(piece.x, piece.y);
+      ctx.rotate(piece.angle);
+      ctx.fillStyle = piece.color;
+      ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * .62);
+      ctx.restore();
+    });
+    if (confettiPieces.length) confettiFrame = requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  draw();
+}
+
+async function bootstrap() {
+  try {
+    const manifestResponse = await fetch('itineraries/manifest.json');
+    if (!manifestResponse.ok) throw new Error(`Manifest request failed (${manifestResponse.status})`);
+    window.journeyManifest = await manifestResponse.json();
+    const responses = await Promise.all(window.journeyManifest.trips.map(async file => {
+      const response = await fetch(`itineraries/${encodeURIComponent(file)}`);
+      if (!response.ok) throw new Error(`Could not load ${file} (${response.status})`);
+      return { file, data: await response.json() };
+    }));
+    window.journeyTrips = responses.map(({ file, data }) => ({ ...data, _file: file }));
+    const defaultId = window.journeyManifest.defaultTripId;
+    trip = window.journeyTrips.find(item => item.id === requestedTripId) || window.journeyTrips.find(item => item.id === defaultId) || window.journeyTrips[0];
+    if (!trip) throw new Error('No itineraries are registered in the manifest.');
+    renderJourney();
+  } catch (error) {
+    console.error('Journey mode failed to load:', error);
+    const message = $('#load-error');
+    message.textContent = `Could not load this journey: ${error.message}. Start a local HTTP server and try again.`;
+    message.hidden = false;
+  }
+}
+
+addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    if (!trip) return;
+    const previousSpacing = innerWidth <= 700 ? 360 : 420;
+    resizeJourney(previousSpacing);
+    resizeCanvas();
+  });
+}, { passive: true });
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && modal.classList.contains('open')) closeDossier();
+  if (event.key === 'Tab' && modal.classList.contains('open')) {
+    const focusable = [...dossier.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')];
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+});
+modal.addEventListener('click', event => { if (event.target === modal) closeDossier(); });
+$('#dossier-checklist').addEventListener('change', () => {
+  if (activeCheckpointIndex >= 0) updateChecklistProgress(checkpoints[activeCheckpointIndex]);
+});
+
+bootstrap();
+</script>
+</body>
+</html>

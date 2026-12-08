@@ -177,6 +177,103 @@
       "dayCostRange": "₹1,000–1,800 pp"
     }
   ],
+  "journeyCheckpoints": [
+    {
+      "id": "bp5-bkk-arrival",
+      "day": 1,
+      "timeLabel": "Day 1 · Afternoon & Evening",
+      "title": "Bangkok Arrival & Chao Phraya Riverfront",
+      "hookLine": "Touch down at Suvarnabhumi, ride the Rail Link to Sukhumvit, and watch Wat Arun glow.",
+      "mood": "sunset",
+      "transportFromPrev": "plane",
+      "transportToNext": "cab",
+      "howToGoNext": "BTS Skytrain & river ferry to Bangkok temples",
+      "estCost": "₹1,300–1,800 pp (stay + local)",
+      "image": "assets/backdrop-bangkok.jpg",
+      "checklist": [
+        "Clear BKK immigration & pick up AIS/TrueMove SIM",
+        "Check into Sukhumvit Airbnb (2 nights, 1 shared room)",
+        "Catch Wat Arun lit up across the Chao Phraya",
+        "Browse Asiatique The Riverfront & street food stalls"
+      ]
+    },
+    {
+      "id": "bp5-bkk-temples",
+      "day": 2,
+      "timeLabel": "Day 2 · Full Day",
+      "title": "Grand Palace, Wat Pho & Khao San Road",
+      "hookLine": "Explore glittering royal spires by morning and Khao San Road's buzz after dark.",
+      "mood": "night",
+      "transportFromPrev": "cab",
+      "transportToNext": "cab",
+      "howToGoNext": "Day 3 morning 2-hr Ekkamai bus or cab to Pattaya",
+      "estCost": "₹2,000–2,800 pp",
+      "image": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Wear modest attire for The Grand Palace & Wat Pho",
+        "Ride the Chao Phraya express river boat",
+        "Soak in Khao San Road's evening street food & music",
+        "Optional: Chao Phraya dinner cruise"
+      ]
+    },
+    {
+      "id": "bp5-pattaya-night",
+      "day": 3,
+      "timeLabel": "Day 3 · Afternoon & Night",
+      "title": "Pattaya Transfer & Walking Street",
+      "hookLine": "A breezy 2-hour road trip brings you to Pattaya Beach and its vibrant night markets.",
+      "mood": "night",
+      "transportFromPrev": "cab",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 4 morning speedboat from Bali Hai Pier to Coral Island",
+      "estCost": "₹1,150–1,700 pp (transfer + stay)",
+      "image": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Take Ekkamai bus or private cab to Pattaya (~2 hrs)",
+        "Check into Beach Road Airbnb (2 nights)",
+        "Stroll Pattaya Beach at sunset",
+        "Explore Walking Street & Pattaya Night Market"
+      ]
+    },
+    {
+      "id": "bp5-coral-island",
+      "day": 4,
+      "timeLabel": "Day 4 · Full Day",
+      "title": "Coral Island Water Sports",
+      "hookLine": "Fly high on a parasail, bounce on a banana boat, and snorkel clear Koh Larn waters.",
+      "mood": "coastal",
+      "transportFromPrev": "boat",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 5 morning visit to Pattaya Floating Market",
+      "estCost": "₹2,500–3,500 pp",
+      "image": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Board speedboat from Bali Hai Pier to Koh Larn",
+        "Parasailing & banana boat water sports",
+        "Snorkeling & beach relaxation",
+        "Optional: visit the hand-carved Sanctuary of Truth"
+      ]
+    },
+    {
+      "id": "bp5-floating-return",
+      "day": 5,
+      "timeLabel": "Day 5 · Morning to Departure",
+      "title": "Floating Market & Direct BKK Return",
+      "hookLine": "Pick up last-minute souvenirs on the water before cruising straight to BKK Airport.",
+      "mood": "afternoon",
+      "transportFromPrev": "cab",
+      "transportToNext": "plane",
+      "howToGoNext": "Direct 1.5-hr motorway cab to Bangkok Airport (BKK)",
+      "estCost": "₹1,000–1,800 pp",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Morning boat & stalls at Pattaya Floating Market",
+        "Last-minute souvenir & snack shopping",
+        "Take direct motorway cab from Pattaya to BKK",
+        "Board return flights home to India"
+      ]
+    }
+  ],
   "budget": {
     "perPersonLand": { "min": 16000, "max": 23000, "label": "₹16,000 – ₹23,000" },
     "breakdown": [
