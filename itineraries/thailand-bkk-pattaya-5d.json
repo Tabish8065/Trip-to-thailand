@@ -11,7 +11,7 @@
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
   "backdropImage": "assets/thailand-bkk-pattaya/backdrop.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Bangkok (2N) → Pattaya (2N) → BKK",
+  "heroRouteLabel": "India (DEL + HYD) → Bangkok (2N) → Pattaya (2N) → BKK",
   "places": [
     {
       "name": "Bangkok",
@@ -44,14 +44,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -86,10 +86,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "BKK",
         "type": "flight",
-        "label": "Lucknow ↔ Bangkok (1 pax)"
+        "label": "Delhi ↔ Bangkok (1 pax)"
       },
       {
         "from": "HYD",
@@ -112,7 +112,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1) ↔ BKK"
+      "value": "DEL (1) + HYD (1) ↔ BKK"
     },
     {
       "label": "Stay Style",
@@ -315,19 +315,19 @@
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
-        "min": 20000,
-        "max": 27000,
-        "route": "LKO ↔ BKK"
+        "min": 19000,
+        "max": 28000,
+        "route": "DEL ↔ BKK (Direct)"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 18000,
-        "max": 25000,
-        "route": "HYD ↔ BKK"
+        "max": 26000,
+        "route": "HYD ↔ BKK (Direct)"
       }
     },
     "optionalAddons": [
@@ -353,14 +353,14 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO ↔ BKK",
-        "note": "Simple round-trip."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL ↔ BKK",
+        "note": "Direct daily flights ~₹19,000–₹28,000 return."
       },
       {
         "origin": "Hyderabad (1 traveler)",
         "route": "HYD ↔ BKK",
-        "note": "Multiple daily non-stops."
+        "note": "Multiple daily non-stops ~₹18,000–₹26,000 return."
       }
     ],
     "stays": [
@@ -383,7 +383,7 @@
     ]
   },
   "checklist": [
-    "Book LKO ↔ BKK & HYD ↔ BKK round-trips",
+    "Book DEL ↔ BKK & HYD ↔ BKK round-trips",
     "Carry IDP + Indian DL for Pattaya scooty",
     "Reserve 1 double-room Airbnbs"
   ],

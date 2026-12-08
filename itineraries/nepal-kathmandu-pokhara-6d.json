@@ -10,8 +10,8 @@
   "durationDays": 6,
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
-  "backdropImage": "assets/nepal/backdrop.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Kathmandu → Pokhara → Kathmandu",
+  "backdropImage": "backdrop.png",
+  "heroRouteLabel": "India (DEL + HYD) → Kathmandu → Pokhara → Kathmandu",
   "places": [
     {
       "name": "Kathmandu",
@@ -67,14 +67,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -129,10 +129,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "KTM",
         "type": "flight",
-        "label": "Lucknow → Kathmandu (1 pax)"
+        "label": "Delhi → Kathmandu (1 pax)"
       },
       {
         "from": "HYD",
@@ -167,7 +167,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1)"
+      "value": "DEL (1) + HYD (1)"
     },
     {
       "label": "Stay Style",
@@ -319,7 +319,7 @@
       "date": "Day 6",
       "city": "Kathmandu",
       "title": "Morning Cafés & Flights Home",
-      "summary": "Thamel coffee & pashmina shopping before Pathao/cab to KTM for LKO & HYD flights.",
+      "summary": "Thamel coffee & pashmina shopping before Pathao/cab to KTM for DEL & HYD flights.",
       "stay": {
         "name": "Checkout",
         "totalRange": "—",
@@ -415,19 +415,19 @@
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
-        "min": 20500,
-        "max": 26000,
-        "route": "LKO ↔ KTM"
+        "min": 14000,
+        "max": 22000,
+        "route": "DEL ↔ KTM (Direct)"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 21500,
-        "max": 28000,
-        "route": "HYD ↔ KTM"
+        "max": 30000,
+        "route": "HYD ↔ KTM (1-stop)"
       }
     },
     "optionalAddons": [
@@ -458,14 +458,14 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO ↔ KTM",
-        "note": "1-stop IndiGo/Air India ~₹20,500–₹26,000 return."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL ↔ KTM",
+        "note": "Direct daily flights (IndiGo/Air India/Nepal Airlines) ~₹14,000–₹22,000 return."
       },
       {
         "origin": "Hyderabad (1 traveler)",
         "route": "HYD ↔ KTM",
-        "note": "1-stop Air India/IndiGo ~₹21,500–₹28,000 return."
+        "note": "1-stop Air India/IndiGo ~₹21,500–₹30,000 return."
       }
     ],
     "stays": [
@@ -488,9 +488,9 @@
     ]
   },
   "checklist": [
-    "Carry valid Indian Passport or original physical Voter ID",
-    "Carry Indian driving licence for Pokhara scooty",
-    "Book LKO + HYD ↔ KTM flights"
+    "Carry valid Indian Passport or original physical Voter ID (Aadhaar/PAN rejected)",
+    "Carry Indian two-wheeler driving licence for Pokhara scooty",
+    "Book DEL + HYD ↔ KTM flights"
   ],
   "suggestions": []
 }

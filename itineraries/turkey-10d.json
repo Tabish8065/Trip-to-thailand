@@ -11,7 +11,7 @@
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
   "backdropImage": "assets/turkey/day-01.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Istanbul → Cappadocia → Pamukkale → Antalya → IST",
+  "heroRouteLabel": "India (DEL + HYD) → Istanbul → Cappadocia → Pamukkale → Antalya → IST",
   "places": [
     {
       "name": "Istanbul",
@@ -54,14 +54,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -116,10 +116,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "IST",
         "type": "flight",
-        "label": "Lucknow → Istanbul (1 pax)"
+        "label": "Delhi → Istanbul (1 pax)"
       },
       {
         "from": "HYD",
@@ -160,7 +160,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1)"
+      "value": "DEL (1) + HYD (1)"
     },
     {
       "label": "Stay Style",
@@ -178,6 +178,7 @@
       "city": "Istanbul",
       "title": "Arrival & Sultanahmet Walk",
       "summary": "Havaist shuttle from IST; Galata Bridge sunset, Karaköy balık ekmek, Istiklal Street.",
+      "image": "assets/turkey/day-01.jpg",
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -205,6 +206,7 @@
       "city": "Istanbul",
       "title": "Old City Classics",
       "summary": "Hagia Sophia, Blue Mosque, Basilica Cistern, Topkapi courtyard, Grand & Spice Bazaars.",
+      "image": "assets/turkey/day-02.jpg",
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -232,6 +234,7 @@
       "city": "Istanbul",
       "title": "Bosphorus & Asian Side",
       "summary": "Dolmabahçe exterior, Ortaköy, Bosphorus ferry, Kadıköy & Moda walk.",
+      "image": "assets/turkey/day-03.jpg",
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -259,6 +262,7 @@
       "city": "Cappadocia",
       "title": "Fly to Cappadocia & North Valleys",
       "summary": "Fly IST→NAV/ASR, shared shuttle to Göreme, Devrent, Paşabağ, Avanos pottery, Lover's Hill sunset.",
+      "image": "assets/turkey/day-04.jpg",
       "stay": {
         "name": "Göreme Cave Hotel (Double Suite)",
         "totalRange": "₹8,000–9,500 total",
@@ -286,6 +290,7 @@
       "city": "Cappadocia",
       "title": "Balloon Sunrise & Green Tour",
       "summary": "Sunrise hot-air balloon, Underground City, Ihlara Valley hike, Uçhisar Castle.",
+      "image": "assets/turkey/day-05.jpg",
       "stay": {
         "name": "Göreme Cave Hotel (Double Suite)",
         "totalRange": "₹8,000–9,500 total",
@@ -313,6 +318,7 @@
       "city": "Cappadocia → Pamukkale",
       "title": "Rose Valley ATV & Sleeper Bus",
       "summary": "Sunset ATV ride in Rose & Red Valleys, overnight VIP sleeper bus to Denizli/Pamukkale.",
+      "image": "assets/turkey/day-06.jpg",
       "stay": {
         "name": "Overnight VIP Sleeper Bus",
         "totalRange": "Included",
@@ -340,6 +346,7 @@
       "city": "Pamukkale",
       "title": "Travertines & Hierapolis",
       "summary": "Shared dolmuş from Denizli, white travertines, Hierapolis Roman Theatre & Cleopatra's Pool.",
+      "image": "assets/turkey/day-07.jpg",
       "stay": {
         "name": "Pamukkale Village Hotel",
         "totalRange": "₹5,000–6,500 total",
@@ -367,6 +374,7 @@
       "city": "Antalya",
       "title": "Coach to Antalya & Kaleiçi",
       "summary": "Intercity coach to Antalya (3.5 hrs), Kaleiçi Old Town, Hadrian's Gate & Roman Harbour.",
+      "image": "assets/turkey/day-08.jpg",
       "stay": {
         "name": "Kaleiçi Old Town Hotel",
         "totalRange": "₹8,000–11,000 total",
@@ -394,6 +402,7 @@
       "city": "Antalya",
       "title": "Düden Waterfalls & Konyaaltı Beach",
       "summary": "Local bus/tram to Lower & Upper Düden Waterfalls, Konyaaltı Beach & Old Bazaar.",
+      "image": "assets/turkey/day-09.jpg",
       "stay": {
         "name": "Kaleiçi Old Town Hotel",
         "totalRange": "₹8,000–11,000 total",
@@ -420,7 +429,8 @@
       "date": "Day 10",
       "city": "Antalya → IST",
       "title": "Fly Home via Istanbul",
-      "summary": "Tram/bus to AYT, domestic flight AYT→IST, connect to LKO & HYD flights.",
+      "summary": "Tram/bus to AYT, domestic flight AYT→IST, connect to DEL & HYD flights.",
+      "image": "assets/turkey/day-10.jpg",
       "stay": {
         "name": "Checkout",
         "totalRange": "—",
@@ -513,22 +523,22 @@
         "category": "Visa & Travel Insurance",
         "min": 6000,
         "max": 12000,
-        "note": "Turkey visa + comprehensive insurance"
+        "note": "e-Visa (~₹6k–6.8k w/ valid US/UK/Schengen visa) + insurance; VFS sticker visa adds ~₹12k–15k"
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
         "min": 42000,
-        "max": 52000,
-        "route": "LKO → IST · AYT → IST → LKO"
+        "max": 58000,
+        "route": "DEL → IST · AYT → IST → DEL"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
-        "min": 40000,
-        "max": 50000,
+        "min": 44000,
+        "max": 58000,
         "route": "HYD → IST · AYT → IST → HYD"
       }
     },
@@ -537,6 +547,11 @@
         "id": "hammam",
         "name": "Turkish Hammam",
         "cost": 2500
+      },
+      {
+        "id": "vfs-sticker-diff",
+        "name": "VFS Sticker Visa Diff (if no US/UK/Schengen)",
+        "cost": 13000
       }
     ]
   },
@@ -550,14 +565,14 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO ↔ IST",
-        "note": "1-stop via DEL/DOH/DXB."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL ↔ IST",
+        "note": "Direct IndiGo/Turkish Airlines or 1-stop Gulf carriers (~₹42k–₹58k)."
       },
       {
         "origin": "Hyderabad (1 traveler)",
         "route": "HYD ↔ IST",
-        "note": "1-stop via DOH/DXB/DEL."
+        "note": "1-stop via DOH/DXB/AUH (~₹44k–₹58k)."
       }
     ],
     "stays": [
@@ -568,7 +583,7 @@
       }
     ],
     "entry": {
-      "visa": "Check Turkey sticker/e-Visa eligibility before booking.",
+      "visa": "Turkey e-Visa (~₹6,000–6,850) if holding a valid US/UK/Schengen/OECD visa; otherwise VFS Global sticker visa (~₹18,000–22,000).",
       "sim": "Turkcell eSIM.",
       "insurance": "Schengen-grade travel insurance recommended."
     },
@@ -580,8 +595,8 @@
     ]
   },
   "checklist": [
-    "Verify Turkey visa requirements",
-    "Book LKO/HYD ↔ IST & domestic flights",
+    "Verify Turkey e-Visa vs VFS sticker visa eligibility",
+    "Book DEL/HYD ↔ IST & domestic flights (IST→NAV, AYT→IST)",
     "Book Cappadocia balloon with Day 6 backup"
   ],
   "suggestions": []

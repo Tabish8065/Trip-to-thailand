@@ -10,8 +10,8 @@
   "durationDays": 6,
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
-  "backdropImage": "assets/bali/backdrop.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Ubud (3N) → Nusa Penida → Seminyak (2N)",
+  "backdropImage": "backdrop.png",
+  "heroRouteLabel": "India (DEL + HYD) → Ubud (3N) → Nusa Penida → Seminyak (2N)",
   "places": [
     {
       "name": "Ubud",
@@ -62,14 +62,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -134,10 +134,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "DPS",
         "type": "flight",
-        "label": "Lucknow → Bali DPS (1 pax)"
+        "label": "Delhi → Bali DPS (1 pax)"
       },
       {
         "from": "HYD",
@@ -172,7 +172,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1)"
+      "value": "DEL (1) + HYD (1)"
     },
     {
       "label": "Stay Style",
@@ -324,7 +324,7 @@
       "date": "Day 6",
       "city": "Seminyak → DPS",
       "title": "Tanah Lot / Shopping & Fly Home",
-      "summary": "Morning Tanah Lot or Seminyak boutiques, then Grab to DPS for LKO & HYD flights.",
+      "summary": "Morning Tanah Lot or Seminyak boutiques, then Grab to DPS for DEL & HYD flights.",
       "stay": {
         "name": "Checkout",
         "totalRange": "—",
@@ -436,19 +436,19 @@
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
-        "min": 44500,
-        "max": 54000,
-        "route": "LKO ↔ DPS"
+        "min": 35000,
+        "max": 52000,
+        "route": "DEL ↔ DPS (1-stop)"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 35500,
-        "max": 46000,
-        "route": "HYD ↔ DPS"
+        "max": 48000,
+        "route": "HYD ↔ DPS (1-stop)"
       }
     },
     "optionalAddons": [
@@ -479,14 +479,14 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO ↔ DPS",
-        "note": "1-stop IndiGo/Air India ~₹44,500–₹54,000 return."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL ↔ DPS",
+        "note": "1-stop via KUL/SIN/BKK ~₹35,000–₹52,000 return."
       },
       {
         "origin": "Hyderabad (1 traveler)",
         "route": "HYD ↔ DPS",
-        "note": "1-stop AirAsia/VietJet/IndiGo ~₹35,500–₹46,000 return."
+        "note": "1-stop AirAsia/Scoot/IndiGo ~₹35,500–₹48,000 return."
       }
     ],
     "stays": [
@@ -512,7 +512,7 @@
     "Apply for Indonesia e-VOA & pay Bali Tourist Levy",
     "Submit free All Indonesia Arrival Card 72 hrs prior",
     "Carry motorcycle-endorsed IDP + Indian DL",
-    "Book LKO + HYD ↔ DPS flights"
+    "Book DEL + HYD ↔ DPS flights"
   ],
   "suggestions": []
 }

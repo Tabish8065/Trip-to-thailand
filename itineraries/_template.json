@@ -6,11 +6,11 @@
   "title": "Country · Main Route",
   "heroHeadline": "Destination,",
   "heroHighlight": "in motion.",
-  "subtitle": "Short adventurous tagline describing the route, vibe, and pace for 3 travelers sharing one room.",
+  "subtitle": "Short adventurous tagline describing the route, vibe, and pace for 2 travelers sharing one room.",
   "dates": "20–24 March",
   "durationDays": 5,
-  "travelers": 3,
-  "roomNote": "3 travelers · 1 shared room",
+  "travelers": 2,
+  "roomNote": "2 travelers · 1 shared room",
   "backdropImage": "backdrop.png",
   "heroRouteLabel": "India → City 1 → City 2",
   "places": [
@@ -26,24 +26,22 @@
       { "id": "city1", "label": "City 1", "center": [13.7563, 100.5018], "zoom": 10 }
     ],
     "locations": [
-      { "key": "DEL", "name": "Delhi (DEL)", "latlng": [28.5562, 77.1], "kind": "airport", "note": "Origin: 1–2 travelers (Delhi / Lucknow)" },
-      { "key": "LKO", "name": "Lucknow (LKO)", "latlng": [26.7606, 80.8893], "kind": "airport", "note": "Origin: Lucknow traveler(s)" },
+      { "key": "DEL", "name": "Delhi (DEL)", "latlng": [28.5562, 77.1], "kind": "airport", "note": "Origin: 1 traveler (Delhi)" },
       { "key": "HYD", "name": "Hyderabad (HYD)", "latlng": [17.2403, 78.4294], "kind": "airport", "note": "Origin: 1 traveler (Hyderabad)" },
       { "key": "DEST_APT", "name": "Destination Airport", "latlng": [13.69, 100.7501], "kind": "airport", "note": "Arrival near Day 1 city" },
       { "key": "CITY1_STAY", "name": "City 1 Airbnb", "latlng": [13.742, 100.556], "kind": "stay", "note": "Shared room base" },
       { "key": "SPOT1", "name": "Highlight Activity", "latlng": [13.7437, 100.4889], "kind": "temple", "note": "Day 1 sightseeing" }
     ],
     "segments": [
-      { "from": "DEL", "to": "DEST_APT", "type": "flight", "label": "Delhi → Destination (2 pax w/ LKO)" },
-      { "from": "LKO", "to": "DEST_APT", "type": "flight", "label": "Lucknow → Destination" },
+      { "from": "DEL", "to": "DEST_APT", "type": "flight", "label": "Delhi → Destination (1 pax)" },
       { "from": "HYD", "to": "DEST_APT", "type": "flight", "label": "Hyderabad → Destination (1 pax)" },
       { "from": "DEST_APT", "to": "CITY1_STAY", "type": "road", "label": "Airport → Stay" }
     ]
   },
   "facts": [
     { "label": "Duration", "value": "5 Days / 4 Nights" },
-    { "label": "Flights", "value": "DEL/LKO (2) + HYD (1)" },
-    { "label": "Stay Style", "value": "Airbnb · 3 sharing 1 room" },
+    { "label": "Flights", "value": "DEL (1) + HYD (1)" },
+    { "label": "Stay Style", "value": "Airbnb · 2 sharing 1 room" },
     { "label": "Land Budget", "value": "₹20,000 – ₹28,000 pp" }
   ],
   "days": [
@@ -142,15 +140,14 @@
   "budget": {
     "perPersonLand": { "min": 20000, "max": 28000, "label": "₹20,000 – ₹28,000" },
     "breakdown": [
-      { "category": "Stay (3 sharing 1 room)", "min": 4000, "max": 5500, "note": "Airbnb split across 3 travelers" },
+      { "category": "Stay (2 sharing 1 room)", "min": 4000, "max": 5500, "note": "Airbnb split across 2 travelers" },
       { "category": "Local Transport & Domestic", "min": 3500, "max": 5500, "note": "Cabs, Grab, ferries, or domestic leg" },
       { "category": "Activities & Day Tours", "min": 8000, "max": 12000, "note": "Core tours, boats, entry tickets" },
       { "category": "Food & Cafes", "min": 3000, "max": 4000, "note": "Street food, local meals & coffee" },
       { "category": "Visa, SIM & Insurance", "min": 1500, "max": 2000, "note": "eSIM + travel insurance (plus visa if required)" }
     ],
     "flightEstimates": {
-      "DEL": { "label": "Delhi (DEL)", "travelers": 2, "min": 22000, "max": 30000, "route": "DEL → Day 1 Airport" },
-      "LKO": { "label": "Lucknow (LKO)", "travelers": 2, "min": 24000, "max": 33000, "route": "LKO → Day 1 Airport" },
+      "DEL": { "label": "Delhi (DEL)", "travelers": 1, "min": 22000, "max": 30000, "route": "DEL → Day 1 Airport" },
       "HYD": { "label": "Hyderabad (HYD)", "travelers": 1, "min": 21000, "max": 29000, "route": "HYD → Day 1 Airport" }
     },
     "optionalAddons": [
@@ -166,11 +163,11 @@
   },
   "logistics": {
     "flights": [
-      { "origin": "Delhi / Lucknow (2 travelers)", "route": "DEL / LKO → Day 1 Airport", "note": "Book early for synchronized morning arrival on Day 1." },
-      { "origin": "Hyderabad (1 traveler)", "route": "HYD → Day 1 Airport", "note": "Match arrival window within 1–2 hours of Delhi/Lucknow group." }
+      { "origin": "Delhi (1 traveler)", "route": "DEL → Day 1 Airport", "note": "Book early for synchronized morning arrival on Day 1." },
+      { "origin": "Hyderabad (1 traveler)", "route": "HYD → Day 1 Airport", "note": "Match arrival window within 1–2 hours of Delhi traveler." }
     ],
     "stays": [
-      { "area": "Base 1", "type": "Airbnb (1 room / studio for 3)", "range": "₹2,500–3,500 total / night (₹850–1,200 pp)" }
+      { "area": "Base 1", "type": "Airbnb (1 double room for 2)", "range": "₹2,500–3,500 total / night (₹1,250–1,750 pp)" }
     ],
     "entry": {
       "visa": "Verify official visa / digital arrival card rules before departure.",
@@ -178,13 +175,13 @@
       "insurance": "Comprehensive travel insurance covering water sports / scooter rides."
     },
     "faq": [
-      { "q": "How is room cost split?", "a": "All Airbnb prices are optimized for 3 travelers sharing one room or 1BHK." },
+      { "q": "How is room cost split?", "a": "All Airbnb prices are optimized for 2 travelers sharing one double/twin room." },
       { "q": "Currency & payments?", "a": "Carry zero-forex card + small cash notes for street markets, boats, and tips." }
     ]
   },
   "checklist": [
-    "Book synchronized flights (DEL/LKO + HYD → Day 1 airport)",
-    "Reserve Airbnbs for 3 guests (1 shared room)",
+    "Book synchronized flights (DEL + HYD → Day 1 airport)",
+    "Reserve Airbnbs for 2 guests (1 shared room)",
     "Verify passport validity (6+ months) & entry rules",
     "Buy travel insurance & eSIM",
     "Pre-book key day tour / boat trip"

@@ -864,7 +864,7 @@ function renderJourney() {
   $('#header-title').textContent = trip.title;
   $('#journey-heading').textContent = trip.title;
   $('#journey-subtitle').textContent = trip.subtitle || `Follow ${trip.places.map(place => place.name).join(' → ')} one stop at a time.`;
-  $('#origin-label').textContent = `DEL / LKO + HYD → ${trip.places?.[0]?.name || trip.country}`;
+  $('#origin-label').textContent = `DEL + HYD → ${trip.places?.[0]?.name || trip.country}`;
   $('#back-link').href = `index.html?trip=${encodeURIComponent(trip.id)}`;
   $('#home-link').href = `index.html?trip=${encodeURIComponent(trip.id)}`;
   $('#trip-switch').innerHTML = window.journeyManifest.trips.map(file => {

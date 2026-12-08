@@ -11,7 +11,7 @@
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
   "backdropImage": "assets/thailand-bkk-pattaya-phuket/backdrop.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Bangkok → Pattaya → Phuket",
+  "heroRouteLabel": "India (DEL + HYD) → Bangkok → Pattaya → Phuket",
   "places": [
     {
       "name": "Bangkok",
@@ -67,14 +67,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -119,10 +119,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "BKK",
         "type": "flight",
-        "label": "Lucknow → Bangkok (1 pax)"
+        "label": "Delhi → Bangkok (1 pax)"
       },
       {
         "from": "HYD",
@@ -151,7 +151,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1)"
+      "value": "DEL (1) + HYD (1)"
     },
     {
       "label": "Stay Style",
@@ -331,7 +331,7 @@
       "date": "25 March",
       "city": "Phuket",
       "title": "Old Town Scooty Loop & Fly Home",
-      "summary": "Scooty ride to Phuket Old Town, Kata/Karon beaches, Central Phuket shopping, then Smart Bus to HKT for evening flights to LKO and HYD.",
+      "summary": "Scooty ride to Phuket Old Town, Kata/Karon beaches, Central Phuket shopping, then Smart Bus to HKT for evening flights to DEL and HYD.",
       "stay": {
         "name": "Checkout",
         "totalRange": "—",
@@ -427,18 +427,18 @@
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
-        "min": 24000,
-        "max": 33000,
-        "route": "LKO → BKK · HKT → LKO"
+        "min": 23000,
+        "max": 32000,
+        "route": "DEL → BKK · HKT → DEL"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 21000,
-        "max": 29000,
+        "max": 30000,
         "route": "HYD → BKK · HKT → HYD"
       }
     },
@@ -470,9 +470,9 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO → BKK · HKT → LKO",
-        "note": "Synchronize Day 1 BKK arrival."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL → BKK · HKT → DEL",
+        "note": "Synchronize Day 1 BKK arrival; direct options available."
       },
       {
         "origin": "Hyderabad (1 traveler)",
@@ -500,7 +500,7 @@
     ]
   },
   "checklist": [
-    "Book synchronized LKO + HYD → BKK & HKT → Home flights",
+    "Book synchronized DEL + HYD → BKK & HKT → Home flights",
     "Carry IDP + Indian DL for rental scooty",
     "Reserve 1 double-room Airbnbs in Sukhumvit, Pattaya & Patong",
     "Pre-book Phi Phi & James Bond Island tours"

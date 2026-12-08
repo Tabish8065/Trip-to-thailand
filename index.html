@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f3d3e">
-<title>My Trip Planner · Vietnam &amp; Thailand</title>
+<title>My Trip Planner · International Group Itineraries</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
         </div>
         <div class="min-w-0 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm">
           <small class="text-[11px] text-white/70">Flight plan</small>
-          <b id="heroFlightSplit" class="mt-1 block break-words text-sm sm:text-lg">1 LKO + 1 HYD</b>
+          <b id="heroFlightSplit" class="mt-1 block break-words text-sm sm:text-lg">1 DEL + 1 HYD</b>
         </div>
         <div class="col-span-2 min-w-0 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm sm:col-span-1">
           <small class="text-[11px] text-white/70">Trip length</small>
@@ -244,11 +244,11 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div id="viewModeButtons" class="flex gap-1.5">
-          <button class="mode-btn active" data-mode="pp" type="button">Per Person</button>
-          <button class="mode-btn" data-mode="group" type="button">Group (×2)</button>
+          <button class="mode-btn" data-mode="pp" type="button">Per Person</button>
+          <button class="mode-btn active" data-mode="group" type="button">Group (×2)</button>
         </div>
         <div id="cityButtons" class="flex gap-1.5">
-          <button class="city-btn active" data-city="LKO" type="button">Lucknow</button>
+          <button class="city-btn active" data-city="DEL" type="button">Delhi</button>
           <button class="city-btn" data-city="HYD" type="button">Hyderabad</button>
         </div>
       </div>
@@ -259,7 +259,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
 
       <aside class="space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5">
         <div class="flex items-center justify-between">
-          <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Per Person</span> · <span id="cityName">Lucknow</span></small>
+          <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Group (2 Travelers)</span> · <span id="cityName">Delhi</span></small>
           <span id="flightRouteBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal"></span>
         </div>
 
@@ -494,8 +494,8 @@ const state = {
   trips: [],
   tripsById: {},
   selectedId: null,
-  origin: 'LKO',
-  budgetMode: 'pp',
+  origin: 'DEL',
+  budgetMode: 'group',
   activeInfoTab: 'flights',
   dayFilter: 'all',
   map: null,
@@ -519,7 +519,9 @@ const activityIcons = {
   camera: 'camera',
   walk: 'footprints',
   ticket: 'ticket',
-  plane: 'plane'
+  plane: 'plane',
+  nightlife: 'moon',
+  park: 'trees'
 };
 
 const pinStyles = {
@@ -532,7 +534,8 @@ const pinStyles = {
   mountain: ['⛰️', '#0d9488'],
   market: ['🛍️', '#d946ef'],
   adventure: ['🧭', '#7c3aed'],
-  activity: ['🎟️', '#8152bf']
+  activity: ['🎟️', '#8152bf'],
+  park: ['🌿', '#15803d']
 };
 
 function esc(str) {
@@ -610,9 +613,16 @@ function renderHero() {
   const img = document.getElementById('heroBackdrop');
   if (t.backdropImage && img.getAttribute('src') !== t.backdropImage) {
     img.style.opacity = '0.15';
+    delete img.dataset.fallback;
     img.onload = () => { img.style.opacity = '0.5'; };
+    img.onerror = () => {
+      if (!img.dataset.fallback) {
+        img.dataset.fallback = '1';
+        img.src = 'backdrop.png';
+      }
+    };
     img.src = t.backdropImage;
-    if (img.complete) img.style.opacity = '0.5';
+    if (img.complete && img.naturalWidth > 0) img.style.opacity = '0.5';
   }
 
   renderHeroJourneySvg(t);
@@ -620,7 +630,7 @@ function renderHero() {
 
 function renderHeroJourneySvg(t) {
   const svg = document.getElementById('journeySvg');
-  const stops = [{ name: 'INDIA', sub: 'LKO + HYD', color: '#e0a458' }, ...t.places.map((p, idx) => ({
+  const stops = [{ name: 'INDIA', sub: 'DEL + HYD', color: '#e0a458' }, ...t.places.map((p, idx) => ({
     name: p.name.toUpperCase(),
     sub: p.nights ? `${p.nights}N` : 'Day trip',
     color: idx === t.places.length - 1 ? '#e86a48' : '#38bdf8'
@@ -956,7 +966,7 @@ function renderBudget() {
     </article>
   `).join('') + `
     <article class="rounded-2xl border border-teal/15 bg-sand/50 p-4 text-xs text-teal/80">
-      <b>Room-sharing savings:</b> Stay costs are split across ${t.travelers || 2} travelers sharing one room, keeping accommodation under ₹1,300 per person per night across all bases.
+      <b>Room-sharing savings:</b> Stay costs are split across ${t.travelers || 2} travelers sharing one double/twin room.
     </article>
   `;
 }
@@ -1008,7 +1018,7 @@ function renderPanel() {
   if (state.activeInfoTab === 'flights') {
     panel.innerHTML = `
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-lg font-extrabold text-teal">2-Traveler Flight Plan (Lucknow + Hyderabad)</h3>
+        <h3 class="text-lg font-extrabold text-teal">2-Traveler Flight Plan (Delhi + Hyderabad)</h3>
         <span class="rounded-full bg-sand px-3 py-1 text-xs font-bold text-teal">Land near Day 1 city</span>
       </div>
       <div class="grid gap-4 sm:grid-cols-2">

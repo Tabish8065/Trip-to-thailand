@@ -11,7 +11,7 @@
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
   "backdropImage": "assets/vietnam/backdrop.jpg",
-  "heroRouteLabel": "India (LKO + HYD) → Hanoi → Ha Long Bay → Ninh Binh → Da Nang",
+  "heroRouteLabel": "India (DEL + HYD) → Hanoi → Ha Long Bay → Ninh Binh → Da Nang",
   "places": [
     {
       "name": "Hanoi",
@@ -44,14 +44,14 @@
     ],
     "locations": [
       {
-        "key": "LKO",
-        "name": "Lucknow (LKO)",
+        "key": "DEL",
+        "name": "Delhi (DEL)",
         "latlng": [
-          26.7606,
-          80.8893
+          28.5562,
+          77.1
         ],
         "kind": "airport",
-        "note": "Origin: 1 traveler (Lucknow)"
+        "note": "Origin: 1 traveler (Delhi)"
       },
       {
         "key": "HYD",
@@ -86,10 +86,10 @@
     ],
     "segments": [
       {
-        "from": "LKO",
+        "from": "DEL",
         "to": "HAN",
         "type": "flight",
-        "label": "Lucknow → Hanoi (1 pax)"
+        "label": "Delhi → Hanoi (1 pax)"
       },
       {
         "from": "HYD",
@@ -112,7 +112,7 @@
     },
     {
       "label": "Flights",
-      "value": "LKO (1) + HYD (1)"
+      "value": "DEL (1) + HYD (1)"
     },
     {
       "label": "Stay Style",
@@ -317,42 +317,42 @@
       },
       {
         "category": "Shared Transit, Scooty & Domestic",
-        "min": 3500,
-        "max": 5000,
-        "note": "HAN→DAD flight + Bus 86 + GrabBike + Da Nang scooty"
+        "min": 4500,
+        "max": 7000,
+        "note": "HAN→DAD flight (₹2.5k–3.5k) + Bus 86 + GrabBike + Da Nang scooty"
       },
       {
         "category": "Activities & Tours",
         "min": 10000,
-        "max": 13000,
+        "max": 14000,
         "note": "Ha Long Bay, Ninh Binh & Ba Na Hills"
       },
       {
         "category": "Food & Coffee",
-        "min": 2000,
-        "max": 3000,
-        "note": "Pho, banh mi & egg coffee"
+        "min": 3000,
+        "max": 4500,
+        "note": "Pho, banh mi, egg coffee & local dinners"
       },
       {
         "category": "e-Visa, SIM & Insurance",
         "min": 2500,
-        "max": 2500,
-        "note": "Vietnam e-Visa (~₹2,100) + eSIM"
+        "max": 3000,
+        "note": "Vietnam e-Visa (~₹2,100) + Viettel eSIM + insurance"
       }
     ],
     "flightEstimates": {
-      "LKO": {
-        "label": "Lucknow (LKO)",
+      "DEL": {
+        "label": "Delhi (DEL)",
         "travelers": 1,
         "min": 24000,
-        "max": 33000,
-        "route": "LKO → HAN · DAD → LKO"
+        "max": 35000,
+        "route": "DEL → HAN · DAD → DEL"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
-        "min": 23000,
-        "max": 32000,
+        "min": 24000,
+        "max": 34000,
         "route": "HYD → HAN · DAD → HYD"
       }
     },
@@ -379,14 +379,14 @@
   "logistics": {
     "flights": [
       {
-        "origin": "Lucknow (1 traveler)",
-        "route": "LKO → HAN · DAD → LKO",
-        "note": "Open-jaw return saves backtracking."
+        "origin": "Delhi (1 traveler)",
+        "route": "DEL → HAN · DAD → DEL",
+        "note": "Open-jaw return saves backtracking; direct/1-stop options."
       },
       {
         "origin": "Hyderabad (1 traveler)",
         "route": "HYD → HAN · DAD → HYD",
-        "note": "1-stop via SGN/BKK."
+        "note": "1-stop via SGN/BKK/KUL."
       }
     ],
     "stays": [
@@ -410,7 +410,7 @@
   },
   "checklist": [
     "Apply for Vietnam e-Visa",
-    "Book open-jaw LKO/HYD → HAN & DAD → Home flights",
+    "Book open-jaw DEL/HYD → HAN & DAD → Home flights",
     "Book HAN→DAD domestic flight",
     "Carry IDP + Indian DL for Da Nang scooty"
   ],
