@@ -44,10 +44,11 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425
 .trip-picker{position:sticky;top:64px;z-index:900;background:#fbf7f0f5;backdrop-filter:blur(12px);border-bottom:1px solid #0f3d3e20}
 .trip-strip{display:flex;gap:.55rem;overflow-x:auto;padding:.35rem 0 .65rem;scrollbar-width:thin}
 .trip-tab,.day-tab,.info-tab,.city-btn,.map-view-btn,.map-style-btn,.mode-btn{border:1px solid #0f3d3e2b;border-radius:999px;padding:.52rem .88rem;font-size:.77rem;font-weight:700;color:var(--teal);background:#fff;white-space:nowrap;transition:all .15s;cursor:pointer}
+.trip-tab:focus-visible,.day-tab:focus-visible,.info-tab:focus-visible,.city-btn:focus-visible,.map-view-btn:focus-visible,.map-style-btn:focus-visible,.mode-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .trip-tab{flex:0 0 auto}
 .trip-tab:hover,.day-tab:hover,.info-tab:hover,.city-btn:hover,.map-view-btn:hover,.map-style-btn:hover,.mode-btn:hover{border-color:var(--teal)}
 .trip-tab.active,.day-tab.active,.info-tab.active,.city-btn.active,.map-view-btn.active,.map-style-btn.active,.mode-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
-#tripMap{height:clamp(420px,55vw,620px);width:100%;border-radius:1.15rem;background:#0a252a}
+#tripMap{height:clamp(420px,55vw,620px);width:100%;border-radius:1.15rem;background:#0a252a;isolation:isolate;position:relative;z-index:1}
 .leaflet-container{font-family:Inter,system-ui,sans-serif}
 .leaflet-tooltip{font-family:Inter,system-ui,sans-serif;font-weight:700;color:var(--teal);border-radius:8px;border:1px solid #0f3d3e22;box-shadow:0 4px 12px #0002}
 .site-pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;box-shadow:0 4px 12px #07191866;font-size:15px}
@@ -63,11 +64,13 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
 @media(max-width:640px){#tripMap{height:430px}.header-nav{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 @media print{
-  header,.trip-picker,#map,#compare,#export,.no-print{display:none!important}
+  header,.trip-picker,#map,#compare,#export,.no-print,#dayFilters,#tabs,#viewModeButtons,#cityButtons,#heroPdfBtn{display:none!important}
   body{background:#fff;color:#000}
   #top{background:#0f3d3e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1.5rem 1rem!important}
+  #top a{display:none!important}
   .hero-bg{display:none!important}
   .reveal{opacity:1!important;transform:none!important}
+  #dayList{grid-template-columns:1fr!important}
   .day-card{break-inside:avoid;box-shadow:none!important;border:1px solid #ccc!important}
   #budget,#logistics,#checklist{break-inside:avoid;box-shadow:none!important}
 }
@@ -104,7 +107,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
       <div>
         <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-coral">Choose your adventure</p>
-        <p class="text-xs text-teal/65">Each itinerary loads dynamically from its JSON file</p>
+        <p class="hidden text-xs text-teal/65 sm:block">Each itinerary loads dynamically from its JSON file</p>
       </div>
       <div class="flex items-center gap-2">
         <b id="selectedTripName" class="text-xs text-teal">Loading itineraries…</b>
@@ -245,7 +248,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
         </div>
 
         <div>
-          <p class="text-xs font-semibold text-teal/70">Land cost estimate (range)</p>
+          <p id="landRangeLabel" class="text-xs font-semibold text-teal/70">Land cost estimate (range)</p>
           <b id="landRangeDisplay" class="block text-2xl font-extrabold text-teal sm:text-3xl">—</b>
         </div>
 
@@ -581,12 +584,12 @@ function renderHeroJourneySvg(t) {
   }))];
 
   const count = stops.length;
-  const xStart = 44, xEnd = 396;
+  const xStart = 50, xEnd = 390;
   const pts = stops.map((s, i) => {
     const u = count > 1 ? i / (count - 1) : 0.5;
     const x = xStart + (xEnd - xStart) * u;
-    const arcLift = Math.sin(u * Math.PI) * 58;
-    const y = 192 - arcLift - u * 48;
+    const arcLift = Math.sin(u * Math.PI) * 56;
+    const y = 190 - arcLift - u * 46;
     return { ...s, x, y };
   });
 
@@ -813,7 +816,7 @@ function renderDays() {
         </div>`
       : '';
 
-    return `<article class="reveal day-card flex flex-col justify-between p-5">
+    return `<article class="${state.dayFilter === 'all' ? 'reveal' : 'reveal visible'} day-card flex flex-col justify-between p-5">
       <div>
         <div class="flex items-start justify-between gap-3">
           <div>
@@ -879,7 +882,10 @@ function renderBudget() {
   const mid = Math.round((totalMin + totalMax) / 2);
   const buffer = Math.round(mid * pct / 100);
 
-  document.getElementById('landRangeDisplay').textContent = `${money(landMin)} – ${money(landMax)}`;
+  document.getElementById('landRangeLabel').textContent = includeFlights
+    ? (addonsSelected ? 'Total w/ flights & add-ons (range)' : 'Total w/ estimated flights (range)')
+    : (addonsSelected ? 'Land cost + selected add-ons (range)' : 'Land cost estimate (range)');
+  document.getElementById('landRangeDisplay').textContent = `${money(totalMin)} – ${money(totalMax)}`;
   document.getElementById('flightEstimateText').textContent = originInfo.route || '';
   document.getElementById('flightEstimateValue').textContent = `${money(originInfo.min * mult)}–${money(originInfo.max * mult)}`;
   document.getElementById('midpointTotal').textContent = money(mid);
@@ -1360,7 +1366,10 @@ document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
   if (!b) return;
   state.activeInfoTab = b.dataset.tab;
-  document.querySelectorAll('#tabs [data-tab]').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('#tabs [data-tab]').forEach(x => {
+    x.classList.toggle('active', x === b);
+    x.setAttribute('aria-selected', String(x === b));
+  });
   renderPanel();
 });
 
