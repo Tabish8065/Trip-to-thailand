@@ -41,7 +41,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .progress-pill{display:inline-flex;align-items:center;gap:7px;margin-top:3px;padding:4px 10px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff16;color:#fff;font-size:.68rem;font-weight:700}
 .progress-track{width:72px;height:5px;overflow:hidden;border-radius:9px;background:#ffffff38}
 .progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#fbbf24,#34d399);transition:width .18s ease}
-.trip-switch{justify-self:end;max-width:230px;padding:10px 34px 10px 12px;border:1px solid #ffffff54;border-radius:999px;background:#101b32;color:#fff;font-size:.76rem;font-weight:700}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:8px;min-width:0}
+.sound-toggle{display:inline-flex;align-items:center;gap:5px;padding:9px 11px;border:1px solid #ffffff54;border-radius:999px;background:#ffffff14;color:#fff;font-size:.73rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.sound-toggle:hover{background:#ffffff24}
+.sound-toggle[aria-pressed="true"]{border-color:#fbbf24;background:#fbbf2426;color:#fef08a}
+.trip-switch{max-width:210px;padding:10px 30px 10px 12px;border:1px solid #ffffff54;border-radius:999px;background:#101b32;color:#fff;font-size:.76rem;font-weight:700}
 .page-shell{position:relative;width:min(1160px,100%);margin:0 auto;padding:106px 24px 20px}
 .route-stage{position:relative;width:100%;overflow:visible}
 .origin-launchpad{position:relative;z-index:2;padding:18px 0 8px 5%;width:min(540px,82%);color:#fff}
@@ -105,6 +109,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .finale-stat{padding:12px 8px;border:1px solid #0f3d3e18;border-radius:14px;background:#fff}
 .finale-stat b{display:block;color:#0f3d3e;font-family:var(--jakarta);font-size:1.13rem}
 .finale-stat span{display:block;margin-top:4px;color:#63716f;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.passport-section{margin:16px 0 20px;padding:14px;border:1px dashed #0f3d3e38;border-radius:18px;background:#fffbf0}
+.passport-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#0f3d3e;font-family:var(--jakarta);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.passport-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.passport-stamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;max-width:128px;padding:8px 10px;border:2px dashed #0f766e;border-radius:14px;background:#ecfdf5;color:#065f46;font-family:var(--jakarta);font-size:.63rem;font-weight:800;line-height:1.2;transform:rotate(var(--stamp-rot,-3deg));box-shadow:inset 0 0 0 2px #fff;transition:transform .2s}
+.passport-stamp:hover{transform:rotate(0deg) scale(1.05)}
+.passport-stamp small{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:2px}
+.passport-stamp.is-locked{border-color:#94a3b8;background:#f8fafc;color:#64748b;cursor:pointer;opacity:.75}
+.passport-stamp.is-locked small{color:#94a3b8}
 .home-button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 18px;border:0;border-radius:999px;background:#0f3d3e;color:#fff;font-size:.85rem;font-weight:800;text-decoration:none;box-shadow:0 7px 18px #0f3d3e35;transition:transform .2s,background .2s}
 .home-button:hover{background:#155858;transform:translateY(-2px)}
 .journey-footer{padding:0 16px 35px;color:#fff9;text-align:center;font-size:.7rem}
@@ -131,10 +143,15 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .check-progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#34d399,#0f766e);transition:width .25s}
 .quick-info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
 .info-pill{min-width:0;padding:10px;border:1px solid #0f3d3e18;border-radius:12px;background:#f7f5eb}
+.info-pill-btn{width:100%;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.info-pill-btn:hover{border-color:#f59e0b;background:#fff8e6}
+.flip-hint{color:#d97706;font-size:.56rem;margin-left:3px}
 .info-pill small{display:block;color:#738079;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .info-pill b{display:block;margin-top:5px;color:#244a46;font-size:.69rem;line-height:1.3;overflow-wrap:anywhere}
-.dossier-footer{padding:0 20px 20px}
-.continue-button{width:100%;min-height:45px;padding:11px 14px;border:0;border-radius:12px;background:#0f3d3e;color:#fff;font-size:.82rem;font-weight:800;cursor:pointer}
+.dossier-footer{display:flex;gap:8px;padding:0 20px 20px}
+.postcard-button{flex:0 0 auto;min-height:45px;padding:11px 14px;border:1px solid #0f3d3e35;border-radius:12px;background:#fff;color:#0f3d3e;font-size:.8rem;font-weight:800;cursor:pointer;transition:background .2s}
+.postcard-button:hover{background:#f0fdf4}
+.continue-button{flex:1 1 auto;min-height:45px;padding:11px 14px;border:0;border-radius:12px;background:#0f3d3e;color:#fff;font-size:.82rem;font-weight:800;cursor:pointer}
 .continue-button:hover{background:#155858}
 #confetti-canvas{position:fixed;z-index:50;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:700px){
@@ -143,7 +160,9 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
   .header-title{max-width:38vw;font-size:.69rem}
   .progress-pill{gap:4px;padding:4px 6px;font-size:.58rem}
   .progress-track{width:38px}
-  .trip-switch{max-width:112px;width:auto;padding:8px 10px;border-radius:999px;font-size:.66rem}
+  .trip-switch{max-width:98px;width:auto;padding:8px 8px;border-radius:999px;font-size:.64rem}
+  .sound-toggle{padding:8px 9px;font-size:.66rem}
+  .sound-toggle .sound-label{display:none}
   .trip-switch option{font-size:14px}
   .page-shell{padding:83px 12px 10px}
   .origin-launchpad{padding:12px 0 6px 4%;width:92%}
@@ -220,7 +239,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
     <span id="header-title" class="header-title">Loading your route…</span>
     <span class="progress-pill"><span id="day-progress">Day 1 of — · 0% Explored</span><span class="progress-track"><span id="progress-fill" class="progress-fill"></span></span></span>
   </div>
-  <select id="trip-switch" class="trip-switch" aria-label="Switch itinerary"><option>Loading…</option></select>
+  <div class="header-actions">
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" title="Toggle ambient travel soundscape"><span>🎧</span><span class="sound-label">Sound</span></button>
+    <select id="trip-switch" class="trip-switch" aria-label="Switch itinerary"><option>Loading…</option></select>
+  </div>
 </header>
 
 <main class="page-shell">
@@ -250,6 +272,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
         <div class="finale-stat"><b id="stat-checkpoints">—</b><span>Checkpoints Unwrapped</span></div>
         <div class="finale-stat"><b id="stat-budget">—</b><span>Est. Per-Person Budget</span></div>
       </div>
+      <div class="passport-section">
+        <div class="passport-head"><span>🛂 Group Passport Stamps</span><span id="passport-progress">0 stamped</span></div>
+        <div id="passport-grid" class="passport-grid"></div>
+      </div>
       <a id="home-link" class="home-button" href="index.html">🏠 Back to Main Trip Planner</a>
     </section>
   </section>
@@ -271,12 +297,15 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
       <div class="check-progress"><span>Checkpoint progress</span><span id="check-progress-label">0/0 done</span></div>
       <div class="check-progress-track"><div id="check-progress-fill" class="check-progress-fill"></div></div>
       <div class="quick-info">
-        <div class="info-pill"><small>Est. Cost</small><b id="info-cost">—</b></div>
+        <button id="info-cost-pill" class="info-pill info-pill-btn" type="button" title="Tap to toggle INR and local currency"><small>Est. Cost <span class="flip-hint">⇄ Flip</span></small><b id="info-cost">—</b></button>
         <div class="info-pill"><small>Duration / Timing</small><b id="info-time">—</b></div>
         <div class="info-pill"><small>How to Go Next</small><b id="info-next">—</b></div>
       </div>
     </div>
-    <div class="dossier-footer"><button id="continue-button" class="continue-button" type="button">Continue Journey to Next Stop ↓</button></div>
+    <div class="dossier-footer">
+      <button id="postcard-button" class="postcard-button" type="button">📸 Save Polaroid</button>
+      <button id="continue-button" class="continue-button" type="button">Continue Journey to Next Stop ↓</button>
+    </div>
   </section>
 </div>
 <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -323,6 +352,11 @@ let cachedViewBoxH = 0;
 let targetProgress = 0;
 let renderedProgress = 0;
 let scrollAnimationId = 0;
+let costCurrencyFlipped = false;
+let soundEnabled = false;
+let audioCtx = null;
+let noiseGain = null;
+let noiseFilter = null;
 
 function safeImageUrl(value) {
   if (!value) return '';
@@ -505,6 +539,7 @@ function saveChecklist(checkpoint, checked) {
 function renderDossier(checkpoint, opener) {
   openerElement = opener;
   activeCheckpointIndex = checkpoints.indexOf(checkpoint);
+  costCurrencyFlipped = false;
   const badge = formatDayBadge(checkpoint);
   $('#dossier-badge').textContent = badge;
   $('#dossier-title').textContent = checkpoint.title;
@@ -640,6 +675,188 @@ function updateCheckpointCount() {
   const unwrapped = new Set(readUnwrapped());
   const unwrappedCount = checkpoints.filter(cp => unwrapped.has(cp.id)).length;
   $('#stat-checkpoints').textContent = `${unwrappedCount} / ${checkpoints.length}`;
+  renderPassportStamps(unwrapped, unwrappedCount);
+}
+
+function renderPassportStamps(unwrapped = new Set(readUnwrapped()), unwrappedCount = 0) {
+  const grid = $('#passport-grid');
+  if (!grid || !trip) return;
+  const code = (trip.country || 'TR').slice(0, 2).toUpperCase();
+  $('#passport-progress').textContent = `${unwrappedCount} / ${checkpoints.length} stamped`;
+  grid.innerHTML = checkpoints.map((cp, idx) => {
+    const unlocked = unwrapped.has(cp.id);
+    const rot = (idx % 2 === 0 ? -3 : 3) + (idx % 3 - 1);
+    const shortTitle = cp.title.split('·')[0].split('&')[0].trim().slice(0, 18);
+    if (unlocked) {
+      return `<span class="passport-stamp" style="--stamp-rot:${rot}deg"><small>${escapeHtml(code)} · DAY ${cp.day || 1}</small><span>✓ ${escapeHtml(shortTitle)}</span></span>`;
+    }
+    return `<button type="button" class="passport-stamp is-locked" data-stamp-index="${idx}" style="--stamp-rot:${rot}deg"><small>LOCKED · DAY ${cp.day || 1}</small><span>Tap to visit</span></button>`;
+  }).join('');
+}
+
+function formatConvertedCost(rawCost) {
+  const country = (trip?.country || '').toLowerCase();
+  const rates = country.includes('vietnam')
+    ? { rate: 300, symbol: '₫', unit: ' VND' }
+    : country.includes('turkey')
+      ? { rate: 0.42, symbol: '₺', unit: ' TRY' }
+      : { rate: 0.41, symbol: '฿', unit: ' THB' };
+  const converted = safeText(rawCost).replace(/₹\s*([\d,]+)/g, (_, num) => {
+    const val = Math.round(Number(num.replace(/,/g, '')) * rates.rate);
+    return `${rates.symbol}${val.toLocaleString('en-IN')}`;
+  });
+  return converted === rawCost ? `${rawCost} (${rates.unit.trim()})` : `${converted}${rates.unit} (approx)`;
+}
+
+function exportPolaroidPostcard() {
+  if (activeCheckpointIndex < 0) return;
+  const cp = checkpoints[activeCheckpointIndex];
+  const cardCanvas = document.createElement('canvas');
+  cardCanvas.width = 900;
+  cardCanvas.height = 1080;
+  const c = cardCanvas.getContext('2d');
+  c.fillStyle = '#fffdf6';
+  c.fillRect(0, 0, 900, 1080);
+  c.strokeStyle = '#e7e0cf';
+  c.lineWidth = 4;
+  c.strokeRect(2, 2, 896, 1076);
+
+  const drawTextAndSave = () => {
+    c.fillStyle = '#0f3d3e';
+    c.beginPath();
+    c.roundRect(54, 675, 210, 44, 22);
+    c.fill();
+    c.fillStyle = '#ffffff';
+    c.font = '800 20px "Plus Jakarta Sans", sans-serif';
+    c.fillText(formatDayBadge(cp), 74, 704);
+
+    c.fillStyle = '#163d3c';
+    c.font = '800 42px "Plus Jakarta Sans", sans-serif';
+    const titleWords = cp.title.split(' ');
+    let line = '', y = 780;
+    for (const w of titleWords) {
+      const test = line ? `${line} ${w}` : w;
+      if (c.measureText(test).width > 780) { c.fillText(line, 54, y); line = w; y += 52; }
+      else line = test;
+    }
+    if (line) c.fillText(line, 54, y);
+
+    c.fillStyle = '#6b5260';
+    c.font = '600 38px Caveat, cursive';
+    const hookWords = cp.hookLine.split(' ');
+    let hLine = '', hy = y + 58;
+    for (const w of hookWords) {
+      const test = hLine ? `${hLine} ${w}` : w;
+      if (c.measureText(test).width > 780) { c.fillText(hLine, 54, hy); hLine = w; hy += 44; }
+      else hLine = test;
+    }
+    if (hLine) c.fillText(hLine, 54, hy);
+
+    c.save();
+    c.translate(770, 965);
+    c.rotate(-0.14);
+    c.strokeStyle = '#0f766e';
+    c.lineWidth = 4;
+    c.setLineDash([8, 6]);
+    c.beginPath();
+    c.arc(0, 0, 62, 0, Math.PI * 2);
+    c.stroke();
+    c.fillStyle = '#0f766e';
+    c.font = '800 18px "Plus Jakarta Sans", sans-serif';
+    c.textAlign = 'center';
+    c.fillText((trip.country || 'TRIP').toUpperCase(), 0, -6);
+    c.fillText(`DAY ${cp.day || 1}`, 0, 20);
+    c.restore();
+
+    c.fillStyle = '#738079';
+    c.font = '700 20px Inter, sans-serif';
+    c.fillText(`${trip.title} · ${cp.timeLabel}`, 54, 1020);
+
+    const link = document.createElement('a');
+    link.download = `${trip.id}-day-${cp.day || 1}.png`;
+    link.href = cardCanvas.toDataURL('image/png');
+    link.click();
+  };
+
+  const grad = c.createLinearGradient(54, 54, 846, 634);
+  grad.addColorStop(0, '#0ea5e9');
+  grad.addColorStop(0.55, '#065f46');
+  grad.addColorStop(1, '#f59e0b');
+  c.fillStyle = grad;
+  c.fillRect(54, 54, 792, 580);
+
+  if (cp.image) {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const ratio = Math.max(792 / img.width, 580 / img.height);
+        const w = img.width * ratio, h = img.height * ratio;
+        c.save();
+        c.beginPath();
+        c.rect(54, 54, 792, 580);
+        c.clip();
+        c.drawImage(img, 54 + (792 - w) / 2, 54 + (580 - h) / 2, w, h);
+        c.restore();
+      } catch {}
+      drawTextAndSave();
+    };
+    img.onerror = drawTextAndSave;
+    img.src = cp.image;
+  } else {
+    drawTextAndSave();
+  }
+}
+
+function updateSoundProfile(phase, mood) {
+  if (!soundEnabled || !audioCtx || !noiseFilter || !noiseGain) return;
+  const now = audioCtx.currentTime;
+  const freq = phase === 'flight' || phase === 'origin' || phase === 'return'
+    ? 320
+    : (mood === 'coastal' ? 540 : 420);
+  noiseFilter.frequency.setTargetAtTime(freq, now, 0.4);
+  noiseGain.gain.setTargetAtTime(phase === 'flight' ? 0.045 : 0.032, now, 0.4);
+}
+
+function toggleSoundscape() {
+  const btn = $('#sound-toggle');
+  soundEnabled = !soundEnabled;
+  btn.setAttribute('aria-pressed', String(soundEnabled));
+  const label = btn.querySelector('.sound-label');
+  if (label) label.textContent = soundEnabled ? 'Sound On' : 'Sound';
+  if (!soundEnabled) {
+    if (noiseGain && audioCtx) noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
+    return;
+  }
+  if (!audioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioCtx = new AudioCtx();
+    const bufferSize = audioCtx.sampleRate * 2;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = data[i];
+      data[i] *= 2.5;
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    noiseFilter = audioCtx.createBiquadFilter();
+    noiseFilter.type = 'lowpass';
+    noiseFilter.frequency.value = 420;
+    noiseGain = audioCtx.createGain();
+    noiseGain.gain.value = 0;
+    src.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(audioCtx.destination);
+    src.start();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  updateSoundProfile(backdrop.dataset.phase, backdrop.dataset.mood);
 }
 
 function renderJourney() {
@@ -723,9 +940,23 @@ function renderJourney() {
     setTimeout(() => smoothScrollToElement(targetEl, 780), prefersReducedMotion ? 0 : 180);
   });
   $('#finale').addEventListener('click', event => {
+    const stampBtn = event.target.closest('[data-stamp-index]');
+    if (stampBtn) {
+      const targetCard = document.querySelector(`[data-checkpoint-index="${stampBtn.dataset.stampIndex}"]`);
+      smoothScrollToElement(targetCard, 780);
+      return;
+    }
     if (event.target.closest('#home-link')) return;
     celebrate();
   });
+  $('#info-cost-pill').addEventListener('click', () => {
+    if (activeCheckpointIndex < 0) return;
+    const cp = checkpoints[activeCheckpointIndex];
+    costCurrencyFlipped = !costCurrencyFlipped;
+    $('#info-cost').textContent = costCurrencyFlipped ? formatConvertedCost(cp.estCost) : cp.estCost;
+  });
+  $('#postcard-button').addEventListener('click', exportPolaroidPostcard);
+  $('#sound-toggle').addEventListener('click', toggleSoundscape);
   updateCheckpointCount();
   resizeJourney();
   updateScrollState();
@@ -819,6 +1050,7 @@ function applyScrollVisuals(progress) {
   const mood = moodForProgress(progress, point.y);
   if (backdrop.dataset.phase !== mood.phase) backdrop.dataset.phase = mood.phase;
   if (backdrop.dataset.mood !== mood.mood) backdrop.dataset.mood = mood.mood;
+  updateSoundProfile(mood.phase, mood.mood);
   backdrop.style.setProperty('--cloud-drift', `${(Math.sin(progress * Math.PI * 4) * 35).toFixed(1)}px`);
   backdrop.style.setProperty('--terrain-drift', `${(progress * 24).toFixed(1)}px`);
 
