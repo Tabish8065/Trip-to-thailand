@@ -10,7 +10,7 @@
   "durationDays": 6,
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
-  "backdropImage": "backdrop.png",
+  "backdropImage": "assets/nepal/backdrop.jpg",
   "heroRouteLabel": "India (DEL + HYD) → Kathmandu → Pokhara → Kathmandu",
   "places": [
     {
@@ -204,7 +204,11 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹1,500–2,800 pp"
+      "dayCostRange": "₹1,500–2,800 pp",
+      "image": {
+        "src": "assets/nepal/day-01.jpg",
+        "alt": "Kathmandu Durbar Square architecture and Thamel streets in Nepal"
+      }
     },
     {
       "day": 2,
@@ -231,7 +235,11 @@
         "name": "Everest Mountain Flight",
         "cost": "₹12,000–15,000 pp"
       },
-      "dayCostRange": "₹2,000–3,500 pp"
+      "dayCostRange": "₹2,000–3,500 pp",
+      "image": {
+        "src": "assets/nepal/day-02.jpg",
+        "alt": "Boudhanath Stupa prayer flags and dome in Kathmandu"
+      }
     },
     {
       "day": 3,
@@ -258,7 +266,11 @@
         "name": "KTM→PKR 25-min flight",
         "cost": "+₹3,500–4,500 pp"
       },
-      "dayCostRange": "₹2,500–4,000 pp"
+      "dayCostRange": "₹2,500–4,000 pp",
+      "image": {
+        "src": "assets/nepal/day-03.jpg",
+        "alt": "Colorful wooden boats floating on Phewa Lake in Pokhara"
+      }
     },
     {
       "day": 4,
@@ -285,7 +297,11 @@
         "name": "Paragliding / ZipFlyer",
         "cost": "₹5,500–7,500 pp"
       },
-      "dayCostRange": "₹2,000–3,400 pp"
+      "dayCostRange": "₹2,000–3,400 pp",
+      "image": {
+        "src": "assets/nepal/day-04.jpg",
+        "alt": "Sunrise glowing over the Annapurna Himalayas from Sarangkot"
+      }
     },
     {
       "day": 5,
@@ -312,7 +328,11 @@
         "name": "Return flight PKR→KTM",
         "cost": "+₹3,500–4,500 pp"
       },
-      "dayCostRange": "₹2,400–3,800 pp"
+      "dayCostRange": "₹2,400–3,800 pp",
+      "image": {
+        "src": "assets/nepal/day-05.jpg",
+        "alt": "Bhaktapur Durbar Square brick temples and courtyard in Nepal"
+      }
     },
     {
       "day": 6,
@@ -339,40 +359,120 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹1,000–1,600 pp"
+      "dayCostRange": "₹1,000–1,600 pp",
+      "image": {
+        "src": "assets/nepal/day-06.jpg",
+        "alt": "Swayambhunath stupa overlooking Kathmandu Valley"
+      }
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "cp-ktm",
-      "day": 2,
-      "timeLabel": "Day 2 · Sunset",
-      "title": "Boudhanath Stupa",
-      "hookLine": "SAARC entry is just NPR 100 (~₹63) with your Indian ID.",
-      "mood": "heritage",
-      "transportFromPrev": "cab",
-      "transportToNext": "bus",
-      "howToGoNext": "7 AM VIP 2x1 Sofa Bus to Pokhara",
-      "estCost": "₹650 pp",
-      "image": "assets/nepal/day-02.jpg",
+      "id": "np-ktm-arrival",
+      "day": 1,
+      "timeLabel": "Day 1 · Afternoon",
+      "title": "Kathmandu Touchdown & Thamel",
+      "hookLine": "Clear visa-free entry with Passport or original Voter ID, then settle into Thamel.",
+      "mood": "sunset",
+      "transportFromPrev": "plane",
+      "transportToNext": "cab",
+      "howToGoNext": "Pathao / InDrive ride-hailing around Kathmandu Valley",
+      "estCost": "₹1,500–2,800 pp",
+      "image": "assets/nepal/day-01.jpg",
       "checklist": [
-        "Carry Passport or original physical Voter ID"
+        "Carry valid Indian Passport or original physical Voter ID",
+        "Grab Ncell/NTC tourist SIM & NPR cash at KTM",
+        "Walk Garden of Dreams and share momos & thali in Thamel"
       ]
     },
     {
-      "id": "cp-pkr",
+      "id": "np-ktm-heritage",
+      "day": 2,
+      "timeLabel": "Day 2 · Full Day",
+      "title": "Swayambhunath, Patan & Boudhanath",
+      "hookLine": "Enjoy SAARC-rate entry (NPR 50–500) across Kathmandu’s UNESCO stupas and squares.",
+      "mood": "heritage",
+      "transportFromPrev": "cab",
+      "transportToNext": "bus",
+      "howToGoNext": "7 AM VIP 2x1 Tourist Sofa Bus along the Trishuli River to Pokhara",
+      "estCost": "₹2,000–3,500 pp",
+      "image": "assets/nepal/day-02.jpg",
+      "checklist": [
+        "Climb Swayambhunath Stupa (NPR 50 SAARC)",
+        "Explore Patan Durbar Square & Pashupatinath Temple (free for Indians)",
+        "Catch golden-hour kora around Boudhanath Stupa (NPR 100)"
+      ]
+    },
+    {
+      "id": "np-pokhara-phewa",
+      "day": 3,
+      "timeLabel": "Day 3 · Evening",
+      "title": "VIP Sofa Bus & Phewa Lake",
+      "hookLine": "Glide into Pokhara by evening and row across calm Phewa Lake at sunset.",
+      "mood": "coastal",
+      "transportFromPrev": "bus",
+      "transportToNext": "scooter",
+      "howToGoNext": "Rent 1 shared Honda Dio/Ntorq scooty for Pokhara viewpoints",
+      "estCost": "₹2,500–4,000 pp",
+      "image": "assets/nepal/day-03.jpg",
+      "checklist": [
+        "Board 7 AM VIP 2x1 Tourist Sofa Bus (NPR 1,600–1,800 pp)",
+        "Check into Lakeside Pokhara hotel (1 shared room)",
+        "Row boat on Phewa Lake to Tal Barahi Temple"
+      ]
+    },
+    {
+      "id": "np-sarangkot-scooty",
       "day": 4,
-      "timeLabel": "Day 4 · Dawn",
+      "timeLabel": "Day 4 · Dawn to Dusk",
       "title": "Sarangkot Sunrise by Scooty",
       "hookLine": "Ride up before dawn for golden Annapurna & Machhapuchhre peaks.",
       "mood": "mountain",
       "transportFromPrev": "scooter",
       "transportToNext": "bus",
-      "howToGoNext": "Return VIP Sofa Bus to Kathmandu on Day 5",
-      "estCost": "₹450 pp",
+      "howToGoNext": "Return VIP Sofa Bus from Pokhara to Kathmandu on Day 5",
+      "estCost": "₹2,000–3,400 pp",
       "image": "assets/nepal/day-04.jpg",
       "checklist": [
-        "Carry Indian two-wheeler driving licence"
+        "Carry Indian two-wheeler driving licence (no IDP needed in Nepal)",
+        "Catch sunrise at Sarangkot Viewpoint",
+        "Loop Devi’s Fall, Gupteshwor Cave & World Peace Pagoda"
+      ]
+    },
+    {
+      "id": "np-bhaktapur",
+      "day": 5,
+      "timeLabel": "Day 5 · Afternoon",
+      "title": "Return Coach & Bhaktapur",
+      "hookLine": "Step back in time at Bhaktapur’s brick palaces and juju dhau yogurt stalls.",
+      "mood": "heritage",
+      "transportFromPrev": "bus",
+      "transportToNext": "cab",
+      "howToGoNext": "Final Thamel coffee morning & Pathao cab to KTM on Day 6",
+      "estCost": "₹2,400–3,800 pp",
+      "image": "assets/nepal/day-05.jpg",
+      "checklist": [
+        "Ride return VIP Sofa Bus Pokhara → Kathmandu",
+        "Tour Bhaktapur Durbar Square (NPR 500 SAARC)",
+        "Pick up pashmina & Himalayan tea souvenirs in Thamel"
+      ]
+    },
+    {
+      "id": "np-departure",
+      "day": 6,
+      "timeLabel": "Day 6 · Departure",
+      "title": "Thamel Cafés & Flights Home",
+      "hookLine": "Wrap up with rooftop Himalayan coffee before separate flights to Delhi & Hyderabad.",
+      "mood": "sunset",
+      "transportFromPrev": "cab",
+      "transportToNext": "plane",
+      "howToGoNext": "Fly out from Tribhuvan International Airport (KTM)",
+      "estCost": "₹1,000–1,600 pp",
+      "image": "assets/nepal/day-06.jpg",
+      "checklist": [
+        "Spend remaining NPR cash on coffee & snacks",
+        "Take Pathao cab to KTM 2.5 hrs before departure",
+        "Board return flights to DEL and HYD"
       ]
     }
   ],

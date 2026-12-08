@@ -196,7 +196,11 @@
         "name": "Mahanakhon SkyWalk",
         "cost": "₹2,200 pp"
       },
-      "dayCostRange": "₹2,200–3,000 pp"
+      "dayCostRange": "₹2,200–3,000 pp",
+      "image": {
+        "src": "assets/thailand-bkk-pattaya-phuket/backdrop.jpg",
+        "alt": "Bangkok modern skyline and riverfront at dusk"
+      }
     },
     {
       "day": 2,
@@ -231,7 +235,11 @@
         "name": "Pattaya Viewpoint scooty ride",
         "cost": "Included"
       },
-      "dayCostRange": "₹4,000–5,500 pp"
+      "dayCostRange": "₹4,000–5,500 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Pattaya coast and Coral Island watersports"
+      }
     },
     {
       "day": 3,
@@ -262,7 +270,11 @@
         "name": "Simon Cabaret Show",
         "cost": "₹1,500 pp"
       },
-      "dayCostRange": "₹4,500–6,000 pp"
+      "dayCostRange": "₹4,500–6,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+        "alt": "Pattaya to Phuket beach evening"
+      }
     },
     {
       "day": 4,
@@ -293,7 +305,11 @@
         "name": "Scuba diving",
         "cost": "₹3,500–6,000 pp"
       },
-      "dayCostRange": "₹3,800–5,000 pp"
+      "dayCostRange": "₹3,800–5,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phi Phi Islands speedboat excursion"
+      }
     },
     {
       "day": 5,
@@ -324,7 +340,11 @@
         "name": "ATV + Zipline combo",
         "cost": "₹2,500 pp"
       },
-      "dayCostRange": "₹3,500–4,800 pp"
+      "dayCostRange": "₹3,500–4,800 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phang Nga Bay and James Bond Island kayaking"
+      }
     },
     {
       "day": 6,
@@ -355,42 +375,126 @@
         "name": "Similan Islands / Elephant Sanctuary",
         "cost": "₹4,000 pp"
       },
-      "dayCostRange": "₹1,500–2,500 pp"
+      "dayCostRange": "₹1,500–2,500 pp",
+      "image": {
+        "src": "backdrop.png",
+        "alt": "Phuket beaches and adventure finale"
+      }
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "cp-bkk",
+      "id": "bpk6-bkk-arrival",
       "day": 1,
-      "timeLabel": "Day 1 · Evening",
-      "title": "Bangkok Rooftops & Soi 11",
-      "hookLine": "Skip the temples and dive straight into Sukhumvit malls and skyline bars.",
-      "mood": "nightlife",
+      "timeLabel": "Day 1 · Afternoon & Night",
+      "title": "Bangkok Touchdown, Malls & Rooftops",
+      "hookLine": "Land in Bangkok, check into Sukhumvit, shop Terminal 21, and toast from a sky-high rooftop.",
+      "mood": "night",
       "transportFromPrev": "plane",
-      "transportToNext": "bus",
-      "howToGoNext": "2-hr Ekkamai AC bus to Pattaya",
-      "estCost": "₹2,200 pp",
-      "image": "assets/thailand-bkk-pattaya-phuket/day-01.jpg",
+      "transportToNext": "cab",
+      "howToGoNext": "Day 2 morning 2-hr highway drive from Bangkok to Pattaya",
+      "estCost": "₹1,300–1,800 pp (stay + transfer)",
+      "image": "assets/thailand-bkk-pattaya-phuket/backdrop.jpg",
       "checklist": [
-        "Take Airport Rail Link to Phaya Thai/Asok",
-        "Get AIS/TrueMove tourist eSIM"
+        "Clear BKK immigration, grab AIS/TrueMove SIM & head to Sukhumvit",
+        "Shop Terminal 21, Siam Paragon & MBK",
+        "Stroll Asiatique Riverfront at dusk",
+        "Dress smart-casual for Octave / Above Eleven & Soi 11"
       ]
     },
     {
-      "id": "cp-phi-phi",
+      "id": "bpk6-pattaya-coral",
+      "day": 2,
+      "timeLabel": "Day 2 · Full Day",
+      "title": "Pattaya Coral Island & Walking Street",
+      "hookLine": "Road-trip to the coast for parasailing, jet skis, and neon-lit Walking Street energy.",
+      "mood": "coastal",
+      "transportFromPrev": "cab",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 3 morning Floating Market, then Bangkok → Phuket flight",
+      "estCost": "₹3,500–5,000 pp",
+      "image": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Drive 2 hours from Bangkok to Pattaya Beach Road Airbnb",
+        "Speedboat to Coral Island (Koh Larn) for water sports",
+        "Try parasailing, banana boat, jet ski & snorkeling",
+        "Explore Pattaya Walking Street nightlife"
+      ]
+    },
+    {
+      "id": "bpk6-fly-phuket",
+      "day": 3,
+      "timeLabel": "Day 3 · Morning to Night",
+      "title": "Floating Market & Fly to Phuket",
+      "hookLine": "Browse Pattaya Floating Market, catch an evening flight south, and hit Bangla Street.",
+      "mood": "sunset",
+      "transportFromPrev": "cab",
+      "transportToNext": "plane",
+      "howToGoNext": "Evening domestic flight BKK → HKT, then cab to Patong",
+      "estCost": "₹3,800–5,200 pp (flight + stay)",
+      "image": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Visit Pattaya Floating Market & grab beach time",
+        "Transfer back to Bangkok Airport for evening Phuket flight",
+        "Check into Patong Airbnb (3 nights, 1 shared room)",
+        "Walk Patong Beach & Bangla Street nightlife"
+      ]
+    },
+    {
+      "id": "bpk6-phi-phi",
       "day": 4,
-      "timeLabel": "Day 4 · Morning",
-      "title": "Phi Phi & Maya Bay Speedboat",
-      "hookLine": "Emerald lagoons and towering karst cliffs on the Andaman Sea.",
+      "timeLabel": "Day 4 · Full Day",
+      "title": "Phi Phi Islands, Maya Bay & Viking Cave",
+      "hookLine": "Zoom across the Andaman Sea to Maya Bay, Pileh Lagoon, and vibrant coral reefs.",
+      "mood": "coastal",
+      "transportFromPrev": "plane",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 5 morning van & Phang Nga Bay tour boat",
+      "estCost": "₹3,500–4,500 pp",
+      "image": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Early hotel pickup to Phuket Marina",
+        "Visit Maya Bay, Pileh Lagoon & Viking Cave",
+        "Snorkel turquoise reefs & enjoy buffet lunch",
+        "Optional: add Discover Scuba Diving"
+      ]
+    },
+    {
+      "id": "bpk6-james-bond",
+      "day": 5,
+      "timeLabel": "Day 5 · Full Day",
+      "title": "James Bond Island & Sea Cave Kayaking",
+      "hookLine": "Glide through sea caves beneath towering karst spires and dine at a floating village.",
       "mood": "coastal",
       "transportFromPrev": "boat",
-      "transportToNext": "scooter",
-      "howToGoNext": "Return to Patong and explore by scooty",
-      "estCost": "₹3,800 pp",
-      "image": "assets/thailand-bkk-pattaya-phuket/day-04.jpg",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 6 adventure add-on & Central Phuket shopping",
+      "estCost": "₹3,000–4,000 pp",
+      "image": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
       "checklist": [
-        "Carry reef-safe sunscreen & dry bag",
-        "Bring IDP + Indian DL for Phuket scooty"
+        "Kayak through Phang Nga Bay limestone caves",
+        "Lunch at Koh Panyee floating village",
+        "Snap James Bond Island viewpoints",
+        "Optional evening: ATV ride, Zipline, or Tiger Park"
+      ]
+    },
+    {
+      "id": "bpk6-phuket-finale",
+      "day": 6,
+      "timeLabel": "Day 6 · Morning to Departure",
+      "title": "Adventure Add-on, Shopping & Fly Home",
+      "hookLine": "Pick one final adrenaline rush or mall spree at Central Phuket before your flight home.",
+      "mood": "afternoon",
+      "transportFromPrev": "cab",
+      "transportToNext": "plane",
+      "howToGoNext": "45-min cab to Phuket Airport (HKT) for return flight",
+      "estCost": "Flexible / Add-on",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Pick Day 6 adventure (Similan / ATV+Zipline / Sanctuary / Jet Ski)",
+        "Souvenir shopping at Central Phuket",
+        "Pack & head to Phuket Airport (HKT)",
+        "Board return flights home to India"
       ]
     }
   ],

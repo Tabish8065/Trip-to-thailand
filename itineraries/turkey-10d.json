@@ -178,7 +178,14 @@
       "city": "Istanbul",
       "title": "Arrival & Sultanahmet Walk",
       "summary": "Havaist shuttle from IST; Galata Bridge sunset, Karaköy balık ekmek, Istiklal Street.",
-      "image": "assets/turkey/day-01.jpg",
+      "image": {
+        "src": "assets/turkey/day-01.jpg",
+        "alt": "Galata Tower and the Golden Horn at sunset in Istanbul",
+        "credit": "Tolga Bakı · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Galata_Tower_Sunset_Golden_Horn_View_Istanbul_2026.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -206,7 +213,14 @@
       "city": "Istanbul",
       "title": "Old City Classics",
       "summary": "Hagia Sophia, Blue Mosque, Basilica Cistern, Topkapi courtyard, Grand & Spice Bazaars.",
-      "image": "assets/turkey/day-02.jpg",
+      "image": {
+        "src": "assets/turkey/day-02.jpg",
+        "alt": "Hagia Sophia in Istanbul",
+        "credit": "Arild Vågen · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -234,7 +248,14 @@
       "city": "Istanbul",
       "title": "Bosphorus & Asian Side",
       "summary": "Dolmabahçe exterior, Ortaköy, Bosphorus ferry, Kadıköy & Moda walk.",
-      "image": "assets/turkey/day-03.jpg",
+      "image": {
+        "src": "assets/turkey/day-03.jpg",
+        "alt": "A passenger ferry crossing the Bosphorus in Istanbul",
+        "credit": "Matti Blume · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100293).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "stay": {
         "name": "Sultanahmet / Karaköy Hotel",
         "totalRange": "₹6,500–8,000 total",
@@ -262,7 +283,14 @@
       "city": "Cappadocia",
       "title": "Fly to Cappadocia & North Valleys",
       "summary": "Fly IST→NAV/ASR, shared shuttle to Göreme, Devrent, Paşabağ, Avanos pottery, Lover's Hill sunset.",
-      "image": "assets/turkey/day-04.jpg",
+      "image": {
+        "src": "assets/turkey/day-04.jpg",
+        "alt": "Fairy chimney rock formations near Göreme in Cappadocia",
+        "credit": "Benh LIEU SONG · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_Chimneys_Wikimedia_Commons.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "stay": {
         "name": "Göreme Cave Hotel (Double Suite)",
         "totalRange": "₹8,000–9,500 total",
@@ -290,7 +318,14 @@
       "city": "Cappadocia",
       "title": "Balloon Sunrise & Green Tour",
       "summary": "Sunrise hot-air balloon, Underground City, Ihlara Valley hike, Uçhisar Castle.",
-      "image": "assets/turkey/day-05.jpg",
+      "image": {
+        "src": "assets/turkey/day-05.jpg",
+        "alt": "Hot-air balloons rising over Cappadocia at sunrise",
+        "credit": "MusikAnimal · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_at_sunrise_over_Cappadocia,_Turkey.JPG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "stay": {
         "name": "Göreme Cave Hotel (Double Suite)",
         "totalRange": "₹8,000–9,500 total",
@@ -318,7 +353,14 @@
       "city": "Cappadocia → Pamukkale",
       "title": "Rose Valley ATV & Sleeper Bus",
       "summary": "Sunset ATV ride in Rose & Red Valleys, overnight VIP sleeper bus to Denizli/Pamukkale.",
-      "image": "assets/turkey/day-06.jpg",
+      "image": {
+        "src": "assets/turkey/day-06.jpg",
+        "alt": "Rose Valley landscape in Cappadocia",
+        "credit": "Zeynel Cebeci · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Rose_Valley,_Cappadocia_-_K%C4%B1z%C4%B1l%C3%A7ukur_Vadisi,_Kapadokya_08.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "stay": {
         "name": "Overnight VIP Sleeper Bus",
         "totalRange": "Included",
@@ -346,7 +388,14 @@
       "city": "Pamukkale",
       "title": "Travertines & Hierapolis",
       "summary": "Shared dolmuş from Denizli, white travertines, Hierapolis Roman Theatre & Cleopatra's Pool.",
-      "image": "assets/turkey/day-07.jpg",
+      "image": {
+        "src": "assets/turkey/day-07.jpg",
+        "alt": "White travertine terraces and thermal pools at Pamukkale",
+        "credit": "Pvasiliadis · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Pamukkale_Hierapolis_Travertine_pools.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "stay": {
         "name": "Pamukkale Village Hotel",
         "totalRange": "₹5,000–6,500 total",
@@ -374,7 +423,14 @@
       "city": "Antalya",
       "title": "Coach to Antalya & Kaleiçi",
       "summary": "Intercity coach to Antalya (3.5 hrs), Kaleiçi Old Town, Hadrian's Gate & Roman Harbour.",
-      "image": "assets/turkey/day-08.jpg",
+      "image": {
+        "src": "assets/turkey/day-08.jpg",
+        "alt": "Historic walls above Antalya's Kaleiçi harbour",
+        "credit": "Dosseman · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Antalya_Kalei%C3%A7i_walls_in_2011_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "stay": {
         "name": "Kaleiçi Old Town Hotel",
         "totalRange": "₹8,000–11,000 total",
@@ -402,7 +458,14 @@
       "city": "Antalya",
       "title": "Düden Waterfalls & Konyaaltı Beach",
       "summary": "Local bus/tram to Lower & Upper Düden Waterfalls, Konyaaltı Beach & Old Bazaar.",
-      "image": "assets/turkey/day-09.jpg",
+      "image": {
+        "src": "assets/turkey/day-09.jpg",
+        "alt": "Lower Düden Waterfall flowing into the Mediterranean near Antalya",
+        "credit": "Saffron Blaze · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Lower_Duden_Falls.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      },
       "stay": {
         "name": "Kaleiçi Old Town Hotel",
         "totalRange": "₹8,000–11,000 total",
@@ -430,7 +493,14 @@
       "city": "Antalya → IST",
       "title": "Fly Home via Istanbul",
       "summary": "Tram/bus to AYT, domestic flight AYT→IST, connect to DEL & HYD flights.",
-      "image": "assets/turkey/day-10.jpg",
+      "image": {
+        "src": "assets/turkey/day-10.jpg",
+        "alt": "Antalya Airport control tower before the return flight",
+        "credit": "Zalasem1 · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Control_tower_at_the_airport_in_Antalya.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "stay": {
         "name": "Checkout",
         "totalRange": "—",
@@ -450,35 +520,184 @@
   ],
   "journeyCheckpoints": [
     {
-      "id": "cp-ist",
-      "day": 2,
-      "timeLabel": "Day 2 · Morning",
-      "title": "Hagia Sophia & Grand Bazaar",
-      "hookLine": "Byzantine domes and centuries-old covered market lanes.",
-      "mood": "heritage",
-      "transportFromPrev": "walk",
-      "transportToNext": "ferry",
-      "howToGoNext": "Istanbulkart ferry across the Bosphorus",
-      "estCost": "₹5,500 pp",
-      "image": "assets/turkey/day-02.jpg",
+      "id": "tr-istanbul-arrival",
+      "day": 1,
+      "timeLabel": "Day 1 · Afternoon & Sunset",
+      "title": "Istanbul Touchdown & Galata Sunset",
+      "hookLine": "Meet at IST, settle into Sultanahmet/Karaköy, and bite into fresh balık ekmek by the Golden Horn.",
+      "mood": "sunset",
+      "transportFromPrev": "plane",
+      "transportToNext": "walk",
+      "howToGoNext": "Morning walk & Istanbulkart T1 tram into the Old City",
+      "estCost": "₹4,000–6,000 pp",
+      "image": "assets/turkey/day-01.jpg",
       "checklist": [
-        "Buy Istanbulkart at IST airport"
+        "Meet DEL & HYD travelers at Istanbul Airport (IST)",
+        "Activate Turkcell / Vodafone tourist eSIM",
+        "Check into double/twin room in Sultanahmet / Karaköy",
+        "Sunset walk across Galata Bridge & Istiklal Street"
       ]
     },
     {
-      "id": "cp-cap",
-      "day": 5,
-      "timeLabel": "Day 5 · Dawn",
-      "title": "Cappadocia Hot-Air Balloon",
-      "hookLine": "Drift over fairy chimneys at sunrise.",
+      "id": "tr-old-city",
+      "day": 2,
+      "timeLabel": "Day 2 · Full Day",
+      "title": "Hagia Sophia, Blue Mosque & Grand Bazaar",
+      "hookLine": "Step inside centuries of Byzantine & Ottoman grandeur before getting lost in spice-scented alleys.",
+      "mood": "land",
+      "transportFromPrev": "walk",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 3 tram & Bosphorus passenger ferry between Europe and Asia",
+      "estCost": "₹5,000–8,000 pp",
+      "image": "assets/turkey/day-02.jpg",
+      "checklist": [
+        "Visit Hagia Sophia, Blue Mosque & Hippodrome",
+        "Explore Basilica Cistern & Topkapi Palace courtyards",
+        "Shop Grand Bazaar & Spice Bazaar for tea and baklava"
+      ]
+    },
+    {
+      "id": "tr-bosphorus-cruise",
+      "day": 3,
+      "timeLabel": "Day 3 · Afternoon & Evening",
+      "title": "Bosphorus Ferry & Kadıköy Asian Side",
+      "hookLine": "Cruise between two continents on the Bosphorus and toast the evening with Turkish coffee in Moda.",
+      "mood": "coastal",
+      "transportFromPrev": "boat",
+      "transportToNext": "plane",
+      "howToGoNext": "Day 4 morning domestic flight IST → Nevşehir / Kayseri (NAV/ASR)",
+      "estCost": "₹4,000–6,500 pp",
+      "image": "assets/turkey/day-03.jpg",
+      "checklist": [
+        "Pause at Dolmabahçe Palace exterior & Ortaköy waterfront",
+        "Ride the Bosphorus ferry cruise between Europe & Asia",
+        "Walk Kadıköy & Moda for mezze dinner and Turkish coffee"
+      ]
+    },
+    {
+      "id": "tr-cappadocia-valleys",
+      "day": 4,
+      "timeLabel": "Day 4 · Afternoon & Sunset",
+      "title": "Fly to Cappadocia & Fairy Chimneys",
+      "hookLine": "Check into a Göreme cave suite and watch Lover's Hill glow amber over surreal rock valleys.",
       "mood": "mountain",
       "transportFromPrev": "plane",
-      "transportToNext": "bus",
-      "howToGoNext": "Overnight VIP sleeper bus to Pamukkale",
-      "estCost": "₹15,500 pp",
+      "transportToNext": "cab",
+      "howToGoNext": "Pre-dawn pickup for Day 5 hot-air balloon launch",
+      "estCost": "₹7,000–11,000 pp (incl. flight)",
+      "image": "assets/turkey/day-04.jpg",
+      "checklist": [
+        "Fly IST → NAV/ASR and transfer to Göreme cave hotel",
+        "Explore Devrent Valley & Paşabağ fairy chimneys",
+        "Try an Avanos pottery wheel & testi kebabı dinner"
+      ]
+    },
+    {
+      "id": "tr-balloon-sunrise",
+      "day": 5,
+      "timeLabel": "Day 5 · Dawn to Dusk",
+      "title": "Hot-Air Balloon Sunrise & Underground City",
+      "hookLine": "Float above Cappadocia's valleys at sunrise, then descend into ancient subterranean cities.",
+      "mood": "morning",
+      "transportFromPrev": "cab",
+      "transportToNext": "cab",
+      "howToGoNext": "Day 6 sunset ATV ride & overnight VIP sleeper bus to Denizli",
+      "estCost": "₹15,000–23,000 pp (balloon-dependent)",
       "image": "assets/turkey/day-05.jpg",
       "checklist": [
-        "Keep Day 6 morning as balloon weather backup"
+        "Sunrise hot-air balloon flight (or terrace viewing)",
+        "Explore Kaymaklı / Derinkuyu Underground City",
+        "Hike Ihlara Valley, Selime Monastery & Uçhisar panorama"
+      ]
+    },
+    {
+      "id": "tr-rose-valley-bus",
+      "day": 6,
+      "timeLabel": "Day 6 · Sunset & Overnight",
+      "title": "Rose Valley ATV & Overnight Sleeper Bus",
+      "hookLine": "Kick up dust on quad bikes through Rose Valley before boarding your VIP sleeper west.",
+      "mood": "sunset",
+      "transportFromPrev": "cab",
+      "transportToNext": "cab",
+      "howToGoNext": "Overnight VIP sleeper bus (~9–10 hrs) to Denizli / Pamukkale",
+      "estCost": "₹4,000–7,000 pp",
+      "image": "assets/turkey/day-06.jpg",
+      "checklist": [
+        "Enjoy Göreme rooftops (or balloon weather backup)",
+        "Sunset ATV ride through Rose & Red Valleys",
+        "Board overnight VIP sleeper bus to Denizli"
+      ]
+    },
+    {
+      "id": "tr-pamukkale",
+      "day": 7,
+      "timeLabel": "Day 7 · Full Day",
+      "title": "Pamukkale Travertines & Hierapolis",
+      "hookLine": "Walk barefoot across gleaming white thermal pools and Roman amphitheaters.",
+      "mood": "coastal",
+      "transportFromPrev": "cab",
+      "transportToNext": "cab",
+      "howToGoNext": "Day 8 morning 3.5-hr scenic drive through Taurus Mountains to Antalya",
+      "estCost": "₹5,000–8,000 pp",
+      "image": "assets/turkey/day-07.jpg",
+      "checklist": [
+        "Walk barefoot over Pamukkale's white travertines",
+        "Explore Hierapolis Greco-Roman ruins & Theatre",
+        "Optional swim in Cleopatra's Antique Pool"
+      ]
+    },
+    {
+      "id": "tr-antalya-harbour",
+      "day": 8,
+      "timeLabel": "Day 8 · Afternoon & Sunset",
+      "title": "Antalya Kaleiçi & Roman Harbour",
+      "hookLine": "Cross the Taurus Mountains to the Mediterranean, pass Hadrian's Gate, and sail at sunset.",
+      "mood": "coastal",
+      "transportFromPrev": "cab",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 9 local tram/cab to Düden Waterfalls & Konyaaltı Beach",
+      "estCost": "₹6,000–9,000 pp",
+      "image": "assets/turkey/day-08.jpg",
+      "checklist": [
+        "Check into Kaleiçi Old Town double/twin room",
+        "Walk Hadrian's Gate & Roman Harbour",
+        "Take a Mediterranean sunset boat ride & seafood dinner"
+      ]
+    },
+    {
+      "id": "tr-duden-beach",
+      "day": 9,
+      "timeLabel": "Day 9 · Full Day",
+      "title": "Düden Waterfalls & Konyaaltı Coast",
+      "hookLine": "Watch a river plunge straight into the Mediterranean and soak up one last Turkish sunset.",
+      "mood": "coastal",
+      "transportFromPrev": "boat",
+      "transportToNext": "cab",
+      "howToGoNext": "Day 10 cab to Antalya Airport (AYT) for flight via IST",
+      "estCost": "₹4,000–7,000 pp",
+      "image": "assets/turkey/day-09.jpg",
+      "checklist": [
+        "See Lower Düden Waterfall drop into the sea",
+        "Explore Upper Düden caves & Konyaaltı Beach",
+        "Old Bazaar souvenir hunt & farewell dinner"
+      ]
+    },
+    {
+      "id": "tr-return-home",
+      "day": 10,
+      "timeLabel": "Day 10 · Departure",
+      "title": "Antalya → Istanbul → Home to India",
+      "hookLine": "One last hop over the Turkish coast to Istanbul before connecting back to DEL & HYD.",
+      "mood": "morning",
+      "transportFromPrev": "cab",
+      "transportToNext": "plane",
+      "howToGoNext": "AYT → IST domestic flight + international connections to India",
+      "estCost": "Airfares estimated separately",
+      "image": "assets/turkey/day-10.jpg",
+      "checklist": [
+        "Transfer to Antalya Airport (AYT) with ample buffer",
+        "Fly AYT → IST domestic sector",
+        "Board international flights to Delhi/Lucknow & Hyderabad"
       ]
     }
   ],

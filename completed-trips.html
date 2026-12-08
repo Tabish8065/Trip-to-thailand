@@ -13,8 +13,8 @@
 <style>
 :root{--teal:#0f3d3e;--coral:#e86a48;--sand:#fbf7f0;--gold:#dfa044}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:#182a2a;font-family:Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--sand);color:#182a2a;font-family:Inter,system-ui,sans-serif;overflow-x:clip;max-width:100%}
 .bar{position:sticky;top:0;z-index:1000;background:#fbf7f0ed;backdrop-filter:blur(12px);border-bottom:1px solid #0f3d3e1a}
 .bar-inner{height:64px;max-width:1120px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .shell{max-width:1120px;margin:auto;padding:22px 24px}
@@ -32,7 +32,7 @@ body{margin:0;background:var(--sand);color:#182a2a;font-family:Inter,system-ui,s
 .btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 .muted{color:#6a7b76}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}
 .trip{border:1px solid #0f3d3e20;border-radius:18px;padding:18px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .18s,box-shadow .18s}
 .trip:hover{transform:translateY(-2px);box-shadow:0 12px 26px #0f3d3e12}
 .trip h3{margin:10px 0 6px;color:var(--teal);font-size:17px;font-weight:800;line-height:1.4}

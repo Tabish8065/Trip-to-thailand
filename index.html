@@ -24,8 +24,8 @@ tailwind.config = {
 </script>
 <style>
 :root{--teal:#0f3d3e;--coral:#e86a48;--sand:#fbf7f0;--gold:#e0a458}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425;overflow-x:clip;max-width:100%}
 .hero-bg{animation:slow-pan 26s ease-in-out infinite alternate;transition:opacity .45s ease}
 @keyframes slow-pan{to{transform:scale(1.1) translate(-1%,-1%)}}
 .route-dash{stroke-dasharray:8 10;animation:route-flow 2.2s linear infinite}
@@ -119,8 +119,8 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
   </div>
 </header>
 
-<section id="destinations" class="trip-picker">
-  <div class="mx-auto max-w-6xl px-4 py-2.5">
+<section id="destinations" class="trip-picker w-full max-w-full overflow-x-clip">
+  <div class="mx-auto w-full min-w-0 max-w-6xl px-4 py-2.5">
     <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
       <div>
         <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-coral">Choose your adventure</p>
@@ -135,7 +135,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
   </div>
 </section>
 
-<div id="loadError" class="mx-auto mt-6 hidden max-w-4xl rounded-2xl border border-coral/40 bg-white p-6 shadow-sm">
+<div id="loadError" class="mx-4 mt-6 hidden max-w-4xl rounded-2xl border border-coral/40 bg-white p-6 shadow-sm sm:mx-auto">
   <h2 class="text-lg font-extrabold text-coral">Could not load itinerary JSON files</h2>
   <p class="mt-2 text-sm text-teal/80">Browsers block <code>fetch()</code> requests to local <code>.json</code> files when opening <code>index.html</code> directly via <code>file://</code>. Preview via GitHub Pages or start a quick local server in the repo folder:</p>
   <pre class="mt-3 overflow-x-auto rounded-xl bg-sand p-3 text-xs text-teal">python -m http.server 8000
@@ -192,9 +192,9 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
   </div>
 </section>
 
-<main class="mx-auto max-w-6xl space-y-14 px-4 py-10">
+<main class="mx-auto w-full min-w-0 max-w-6xl space-y-14 overflow-x-clip px-4 py-10">
 
-  <section id="map" class="space-y-4">
+  <section id="map" class="min-w-0 w-full space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Interactive Globe &amp; Route Map</p>
@@ -208,7 +208,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
         </div>
       </div>
     </div>
-    <div class="rounded-3xl border border-teal/10 bg-white p-2 shadow-sm">
+    <div class="min-w-0 max-w-full overflow-hidden rounded-3xl border border-teal/10 bg-white p-2 shadow-sm">
       <div id="tripMap"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-teal/10 px-3 py-2 text-[11px] text-teal/65">
         <span id="tileAttribution">Satellite imagery © Esri · Place labels © CartoDB</span>
@@ -223,7 +223,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     <div id="routeFacts" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
   </section>
 
-  <section id="itinerary" class="space-y-5">
+  <section id="itinerary" class="min-w-0 w-full space-y-5">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Selected trip plan</p>
@@ -231,11 +231,11 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       </div>
       <span id="dayCountBadge" class="rounded-full bg-teal/10 px-3 py-1 text-xs font-extrabold text-teal"></span>
     </div>
-    <div id="dayFilters" class="flex gap-2 overflow-x-auto pb-2"></div>
-    <div id="dayList" class="grid gap-5 md:grid-cols-2"></div>
+    <div id="dayFilters" class="flex max-w-full gap-2 overflow-x-auto pb-2"></div>
+    <div id="dayList" class="grid min-w-0 gap-5 md:grid-cols-2"></div>
   </section>
 
-  <section id="budget" class="rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm">
+  <section id="budget" class="min-w-0 w-full rounded-[2rem] border border-teal/10 bg-white p-5 shadow-sm sm:p-6">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div>
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Interactive Budget Calculator</p>
@@ -254,13 +254,13 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       </div>
     </div>
 
-    <div class="mt-7 grid gap-8 lg:grid-cols-12">
-      <div id="budgetRows" class="space-y-3 lg:col-span-7"></div>
+    <div class="mt-7 grid min-w-0 gap-8 lg:grid-cols-12">
+      <div id="budgetRows" class="min-w-0 space-y-3 lg:col-span-7"></div>
 
-      <aside class="space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5">
-        <div class="flex items-center justify-between">
+      <aside class="min-w-0 space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Group (2 Travelers)</span> · <span id="cityName">Delhi</span></small>
-          <span id="flightRouteBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal"></span>
+          <span id="flightRouteBadge" class="max-w-full break-words rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal"></span>
         </div>
 
         <div>
@@ -310,12 +310,12 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     </div>
   </section>
 
-  <section id="compare" class="space-y-4">
+  <section id="compare" class="min-w-0 w-full space-y-4">
     <div>
       <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Side-by-side overview</p>
       <h2 class="mt-1 text-3xl font-extrabold text-teal">Compare all itineraries</h2>
     </div>
-    <div class="overflow-x-auto rounded-3xl border border-teal/10 bg-white shadow-sm">
+    <div class="w-full max-w-full overflow-x-auto rounded-3xl border border-teal/10 bg-white shadow-sm">
       <table class="w-full min-w-[680px] text-left text-sm">
         <thead class="border-b border-teal/10 bg-sand/70 text-xs font-extrabold uppercase tracking-wider text-teal/75">
           <tr>
@@ -332,7 +332,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     </div>
   </section>
 
-  <section id="logistics" class="space-y-5">
+  <section id="logistics" class="min-w-0 w-full space-y-5">
     <div>
       <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Trip logistics &amp; FAQ</p>
       <h2 class="mt-1 text-3xl font-extrabold text-teal">Flights, stays, entry &amp; practical tips</h2>
@@ -343,16 +343,16 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       <button class="info-tab" data-tab="entry" type="button">Visa, SIM &amp; Insurance</button>
       <button class="info-tab" data-tab="faq" type="button">FAQ &amp; Payments</button>
     </div>
-    <div id="panel" class="rounded-3xl border border-teal/10 bg-white p-6 shadow-sm"></div>
+    <div id="panel" class="min-w-0 overflow-hidden rounded-3xl border border-teal/10 bg-white p-5 shadow-sm sm:p-6"></div>
   </section>
 
-  <section id="export" class="grid items-center gap-6 rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm lg:grid-cols-12">
-    <div class="space-y-3 lg:col-span-8">
+  <section id="export" class="grid min-w-0 w-full items-center gap-6 rounded-[2rem] border border-teal/10 bg-white p-5 shadow-sm sm:p-6 lg:grid-cols-12">
+    <div class="min-w-0 space-y-3 lg:col-span-8">
       <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Save, print or share</p>
       <h2 class="text-3xl font-extrabold text-teal">Export clean itinerary PDF</h2>
       <p class="text-sm text-teal/75">Print or save the currently selected itinerary (<b id="exportTripLabel" class="text-teal">—</b>) as a clean, multi-page PDF without map widgets or navigation clutter—or copy a formatted summary to paste into your notes.</p>
     </div>
-    <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+    <div class="flex min-w-0 flex-wrap gap-3 lg:col-span-4 lg:justify-end">
       <button id="printPdfBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-coral px-5 py-3 text-sm font-bold text-white shadow-md shadow-coral/20 transition hover:brightness-110">
         <i data-lucide="file-down" class="h-4 w-4"></i> Save / Print PDF
       </button>
@@ -362,7 +362,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     </div>
   </section>
 
-  <section id="checklist" class="rounded-[2rem] bg-teal p-6 text-white shadow-sm">
+  <section id="checklist" class="min-w-0 w-full rounded-[2rem] bg-teal p-5 text-white shadow-sm sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-gold">Pre-departure tracker</p>
@@ -379,12 +379,12 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     <div id="checks" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
   </section>
 
-  <section id="suggestions" class="no-print rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm">
+  <section id="suggestions" class="no-print min-w-0 w-full rounded-[2rem] border border-teal/10 bg-white p-5 shadow-sm sm:p-6">
     <div class="flex flex-wrap items-start justify-between gap-4">
-      <div>
+      <div class="min-w-0">
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Collaborate &amp; customize</p>
         <h2 class="mt-1 text-3xl font-extrabold text-teal">Trip suggestions</h2>
-        <p class="mt-1 text-xs text-teal/65">Stored in <code id="suggestionFileLabel" class="rounded bg-sand px-1.5 py-0.5 font-bold text-teal">itineraries/*.json</code> · Save locally as a draft or commit directly to GitHub.</p>
+        <p class="mt-1 text-xs text-teal/65">Stored in <code id="suggestionFileLabel" class="break-all rounded bg-sand px-1.5 py-0.5 font-bold text-teal">itineraries/*.json</code> · Save locally as a draft or commit directly to GitHub.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <span id="ghAuthBadge" class="rounded-full border border-teal/15 bg-sand px-3 py-1.5 text-xs font-bold text-teal">GitHub: Not connected</span>
@@ -401,7 +401,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
         <button id="closeGhAuthBtn" type="button" class="rounded-lg border border-teal/20 bg-white px-2.5 py-1 text-xs font-bold text-teal">Close</button>
       </div>
       <form id="ghTokenForm" class="mt-3 flex flex-wrap items-center gap-2.5">
-        <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" class="min-w-[240px] flex-1 rounded-xl border border-teal/20 bg-white px-3.5 py-2 text-xs text-teal outline-none focus:border-teal">
+        <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full min-w-0 rounded-xl border border-teal/20 bg-white px-3.5 py-2 text-xs text-teal outline-none focus:border-teal sm:w-auto sm:min-w-[240px] sm:flex-1">
         <label class="flex items-center gap-1.5 text-xs font-semibold text-teal/80">
           <input id="ghRememberToken" type="checkbox" class="accent-coral">
           Remember on this device
@@ -411,16 +411,16 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       </form>
     </div>
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-12">
-      <div class="space-y-3 lg:col-span-7">
-        <div class="flex items-center justify-between">
+    <div class="mt-6 grid min-w-0 gap-6 lg:grid-cols-12">
+      <div class="min-w-0 space-y-3 lg:col-span-7">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold uppercase tracking-wider text-teal/75">Saved suggestions (<span id="suggestionCount">0</span>)</h3>
           <button id="copyUpdatedJsonBtn" type="button" class="rounded-lg border border-teal/20 bg-sand px-3 py-1.5 text-xs font-bold text-teal hover:border-teal">Copy Updated JSON</button>
         </div>
         <div id="suggestionList" class="space-y-2.5"></div>
       </div>
 
-      <form id="suggestionForm" class="space-y-3 rounded-2xl bg-sand p-5 lg:col-span-5">
+      <form id="suggestionForm" class="min-w-0 space-y-3 rounded-2xl bg-sand p-5 lg:col-span-5">
         <h3 class="text-base font-extrabold text-teal">Add a new suggestion</h3>
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
@@ -878,8 +878,8 @@ function renderDays() {
         </figure>`
       : '';
 
-    return `<article class="${state.dayFilter === 'all' ? 'reveal' : 'reveal visible'} day-card flex flex-col justify-between p-5">
-      <div>
+    return `<article class="${state.dayFilter === 'all' ? 'reveal' : 'reveal visible'} day-card min-w-0 flex flex-col justify-between overflow-hidden p-5">
+      <div class="min-w-0">
         <div class="flex items-start justify-between gap-3">
           <div>
             <small class="text-[11px] font-extrabold uppercase tracking-wider text-coral">DAY ${d.day} · ${esc(d.date)} · ${esc(d.city)}</small>

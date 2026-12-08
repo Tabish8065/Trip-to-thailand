@@ -10,7 +10,7 @@
   "durationDays": 6,
   "travelers": 2,
   "roomNote": "2 travelers · 1 shared room",
-  "backdropImage": "backdrop.png",
+  "backdropImage": "assets/bali/backdrop.jpg",
   "heroRouteLabel": "India (DEL + HYD) → Ubud (3N) → Nusa Penida → Seminyak (2N)",
   "places": [
     {
@@ -209,7 +209,11 @@
         "name": "Balinese dance show",
         "cost": "₹500 pp"
       },
-      "dayCostRange": "₹2,200–3,600 pp"
+      "dayCostRange": "₹2,200–3,600 pp",
+      "image": {
+        "src": "assets/bali/day-01.jpg",
+        "alt": "Lush tropical fields and palms in Ubud, Bali"
+      }
     },
     {
       "day": 2,
@@ -236,7 +240,11 @@
         "name": "Cretya Ubud pool pass",
         "cost": "₹1,200–1,800 pp"
       },
-      "dayCostRange": "₹2,800–4,500 pp"
+      "dayCostRange": "₹2,800–4,500 pp",
+      "image": {
+        "src": "assets/bali/day-02.jpg",
+        "alt": "Emerald tiered Tegalalang rice terraces in Bali"
+      }
     },
     {
       "day": 3,
@@ -263,7 +271,11 @@
         "name": "Mount Batur Sunrise Jeep",
         "cost": "₹2,500 pp"
       },
-      "dayCostRange": "₹2,400–4,000 pp"
+      "dayCostRange": "₹2,400–4,000 pp",
+      "image": {
+        "src": "assets/bali/day-03.jpg",
+        "alt": "Mount Batur caldera and volcanic lake in Kintamani, Bali"
+      }
     },
     {
       "day": 4,
@@ -290,7 +302,11 @@
         "name": "Manta Point snorkeling",
         "cost": "₹1,200 pp"
       },
-      "dayCostRange": "₹3,200–5,400 pp"
+      "dayCostRange": "₹3,200–5,400 pp",
+      "image": {
+        "src": "assets/bali/day-04.jpg",
+        "alt": "Dramatic Kelingking Beach T-Rex cliff on Nusa Penida, Bali"
+      }
     },
     {
       "day": 5,
@@ -317,7 +333,11 @@
         "name": "Finns VIP Daybed",
         "cost": "₹2,000 pp"
       },
-      "dayCostRange": "₹2,800–4,500 pp"
+      "dayCostRange": "₹2,800–4,500 pp",
+      "image": {
+        "src": "assets/bali/day-05.jpg",
+        "alt": "Sunset cliffs and wildlife at Uluwatu Temple, Bali"
+      }
     },
     {
       "day": 6,
@@ -344,56 +364,120 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹1,200–2,000 pp"
+      "dayCostRange": "₹1,200–2,000 pp",
+      "image": {
+        "src": "assets/bali/day-06.jpg",
+        "alt": "Tanah Lot sea temple perched on coastal rock in Bali"
+      }
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "cp-ubud",
+      "id": "ba-ubud-arrival",
+      "day": 1,
+      "timeLabel": "Day 1 · Afternoon",
+      "title": "DPS Touchdown → Ubud",
+      "hookLine": "Breeze through e-VOA immigration, head to Ubud, and walk Campuhan Ridge at sunset.",
+      "mood": "land",
+      "transportFromPrev": "plane",
+      "transportToNext": "cab",
+      "howToGoNext": "Rent 1 shared Scoopy/Vario 125 in Ubud on Day 2",
+      "estCost": "₹2,200–3,600 pp",
+      "image": "assets/bali/day-01.jpg",
+      "checklist": [
+        "Show pre-approved Indonesia e-VOA, Bali Levy QR & All Indonesia Arrival Card",
+        "Grab / shared shuttle from DPS to Ubud stay",
+        "Stroll Campuhan Ridge Walk & Ubud Art Market"
+      ]
+    },
+    {
+      "id": "ba-tegalalang-scooty",
       "day": 2,
       "timeLabel": "Day 2 · Morning",
-      "title": "Tegalalang & Bali Swing",
+      "title": "Tegalalang, Swing & Waterfalls",
       "hookLine": "Scooty through emerald rice terraces before midday tour buses arrive.",
       "mood": "mountain",
       "transportFromPrev": "scooter",
       "transportToNext": "scooter",
-      "howToGoNext": "Ride to Tirta Empul & Tegenungan",
-      "estCost": "₹1,500 pp",
+      "howToGoNext": "Ride north to Kintamani volcano cafés on Day 3",
+      "estCost": "₹2,800–4,500 pp",
       "image": "assets/bali/day-02.jpg",
       "checklist": [
-        "Carry IDP + Indian motorcycle DL"
+        "Carry motorcycle-endorsed IDP + Indian DL for scooty checkpoints",
+        "Visit Tegalalang Rice Terraces & Bali Swing",
+        "Dip at Tirta Empul temple & Tegenungan Waterfall"
       ]
     },
     {
-      "id": "cp-penida",
+      "id": "ba-kintamani-spa",
+      "day": 3,
+      "timeLabel": "Day 3 · Daytime",
+      "title": "Kintamani Volcano & Spa",
+      "hookLine": "Sip single-origin Bali coffee facing Mount Batur, then unwind with a Balinese massage.",
+      "mood": "mountain",
+      "transportFromPrev": "scooter",
+      "transportToNext": "boat",
+      "howToGoNext": "Morning Sanur fast boat across to Nusa Penida on Day 4",
+      "estCost": "₹2,400–4,000 pp",
+      "image": "assets/bali/day-03.jpg",
+      "checklist": [
+        "Optional Mount Batur sunrise jeep (+₹2,500 pp)",
+        "Scooty loop to Kintamani caldera cafés & Monkey Forest",
+        "Evening 60-min Balinese massage in Ubud"
+      ]
+    },
+    {
+      "id": "ba-nusa-penida",
       "day": 4,
       "timeLabel": "Day 4 · Midday",
       "title": "Nusa Penida Kelingking Cliff",
-      "hookLine": "Shared Sanur fast-boat & island van tour (₹2,000–₹3,200 pp).",
+      "hookLine": "Shared Sanur fast-boat & island van tour (₹2,000–₹3,200 pp) to iconic T-Rex cliffs.",
       "mood": "coastal",
       "transportFromPrev": "boat",
       "transportToNext": "cab",
-      "howToGoNext": "Return boat to Sanur & transfer to Seminyak",
-      "estCost": "₹2,500 pp",
+      "howToGoNext": "Return boat to Sanur & transfer to Seminyak / Canggu",
+      "estCost": "₹3,200–5,400 pp",
       "image": "assets/bali/day-04.jpg",
       "checklist": [
-        "Use tour van on Nusa Penida (steep roads)"
+        "Use shared tour van on Nusa Penida (steep coastal roads)",
+        "Visit Kelingking Beach, Angel’s Billabong & Broken Beach",
+        "Check into Seminyak / Canggu coastal stay (2N)"
       ]
     },
     {
-      "id": "cp-uluwatu",
+      "id": "ba-uluwatu-kecak",
       "day": 5,
       "timeLabel": "Day 5 · Sunset",
-      "title": "Uluwatu Kecak Fire Dance",
+      "title": "Uluwatu Kecak & Beach Club",
       "hookLine": "Sunset chanting 70m above the Indian Ocean (IDR 150,000 ≈ ₹840 pp).",
       "mood": "sunset",
       "transportFromPrev": "scooter",
       "transportToNext": "scooter",
-      "howToGoNext": "Ride to Seminyak beach clubs",
-      "estCost": "₹1,100 pp",
+      "howToGoNext": "Morning Tanah Lot / Seminyak boutiques before DPS departure",
+      "estCost": "₹2,800–4,500 pp",
       "image": "assets/bali/day-05.jpg",
       "checklist": [
-        "Buy Kecak ticket by 4:45 PM"
+        "Buy Uluwatu Kecak Fire Dance ticket by 4:45 PM",
+        "Watch out for cheeky cliffside monkeys near glasses/phones",
+        "Evening drinks at Finns or Potato Head Beach Club"
+      ]
+    },
+    {
+      "id": "ba-tanah-lot",
+      "day": 6,
+      "timeLabel": "Day 6 · Departure",
+      "title": "Tanah Lot & Fly Home",
+      "hookLine": "Catch ocean waves crashing around Tanah Lot temple before heading to Denpasar Airport.",
+      "mood": "coastal",
+      "transportFromPrev": "scooter",
+      "transportToNext": "plane",
+      "howToGoNext": "Grab cab to DPS for flights to DEL and HYD",
+      "estCost": "₹1,200–2,000 pp",
+      "image": "assets/bali/day-06.jpg",
+      "checklist": [
+        "Morning Tanah Lot sea temple & Seminyak souvenir stop",
+        "Return shared rental scooty & pack bags",
+        "Grab to DPS 3 hrs before flights home"
       ]
     }
   ],

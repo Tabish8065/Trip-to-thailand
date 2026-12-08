@@ -26,7 +26,7 @@
   ],
   "map": {
     "center": [
-      8.0,
+      8,
       98.6
     ],
     "zoom": 8,
@@ -149,7 +149,11 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹2,000–2,800 pp"
+      "dayCostRange": "₹2,000–2,800 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+        "alt": "Krabi limestone cliffs and Ao Nang beach at sunset"
+      }
     },
     {
       "day": 2,
@@ -176,7 +180,11 @@
         "name": "Tiger Cave Temple by scooty",
         "cost": "₹600 pp"
       },
-      "dayCostRange": "₹2,800–3,800 pp"
+      "dayCostRange": "₹2,800–3,800 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
+        "alt": "Longtail boat on turquoise Andaman waters in Krabi"
+      }
     },
     {
       "day": 3,
@@ -203,7 +211,11 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹2,800–3,800 pp"
+      "dayCostRange": "₹2,800–3,800 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phuket coastline and Patong evening vibe"
+      }
     },
     {
       "day": 4,
@@ -230,7 +242,11 @@
         "name": "Discover Scuba Diving",
         "cost": "₹3,500 pp"
       },
-      "dayCostRange": "₹3,800–5,000 pp"
+      "dayCostRange": "₹3,800–5,000 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
+        "alt": "Phi Phi Islands Maya Bay and Pileh Lagoon"
+      }
     },
     {
       "day": 5,
@@ -257,24 +273,107 @@
         "name": "None",
         "cost": "—"
       },
-      "dayCostRange": "₹3,200–4,200 pp"
+      "dayCostRange": "₹3,200–4,200 pp",
+      "image": {
+        "src": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
+        "alt": "James Bond Island limestone spire in Phang Nga Bay"
+      }
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "cp-krabi",
+      "id": "pk-krabi-arrival",
+      "day": 1,
+      "timeLabel": "Day 1 · Afternoon",
+      "title": "Krabi Airport Touchdown & Ao Nang",
+      "hookLine": "Land among limestone cliffs, grab Thai SIMs, and head straight for the Andaman coast.",
+      "mood": "sunset",
+      "transportFromPrev": "plane",
+      "transportToNext": "cab",
+      "howToGoNext": "35-min airport shuttle / Grab to Ao Nang Beach",
+      "estCost": "₹1,150–1,700 pp (stay + transfer)",
+      "image": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Clear Thailand immigration & show TDAC confirmation",
+        "Pick up AIS / TrueMove tourist SIM at Krabi Airport",
+        "Check into Ao Nang shared Airbnb (2 travelers, 1 room)",
+        "Catch Ao Nang Beach sunset & graze the night market"
+      ]
+    },
+    {
+      "id": "pk-4island-tour",
       "day": 2,
-      "timeLabel": "Day 2 · Morning",
-      "title": "Krabi 4-Island Hopping",
-      "hookLine": "Walk the Tup Island sandbar between turquoise Andaman waters.",
+      "timeLabel": "Day 2 · Full Day",
+      "title": "Railay & 4-Island Longtail Hopping",
+      "hookLine": "Board a classic Thai longtail boat across turquoise sandbars and coral reefs.",
+      "mood": "coastal",
+      "transportFromPrev": "cab",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 3 ferry or minivan transfer from Krabi to Phuket",
+      "estCost": "₹2,500–3,500 pp",
+      "image": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Board longtail / speedboat from Ao Nang Pier",
+        "Relax on Railay Beach beneath sheer limestone cliffs",
+        "Walk the Tup Island sandbar & snap Chicken Island",
+        "Snorkel clear reefs off Poda Island"
+      ]
+    },
+    {
+      "id": "pk-phuket-transfer",
+      "day": 3,
+      "timeLabel": "Day 3 · Afternoon & Night",
+      "title": "Cross to Phuket & Bangla Street",
+      "hookLine": "Cruise across Phang Nga Bay to Phuket, stroll Old Town, then dive into Patong nightlife.",
+      "mood": "night",
+      "transportFromPrev": "boat",
+      "transportToNext": "boat",
+      "howToGoNext": "Day 4 morning hotel pickup to Phuket Marina for Phi Phi speedboat",
+      "estCost": "₹1,800–2,300 pp (transfer + stay)",
+      "image": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Take the scenic Krabi → Phuket ferry or private minivan",
+        "Check into Patong Airbnb for 2 nights",
+        "Walk colorful Sino-Portuguese Phuket Old Town",
+        "Experience Patong Beach & Bangla Street lights"
+      ]
+    },
+    {
+      "id": "pk-phi-phi",
+      "day": 4,
+      "timeLabel": "Day 4 · Full Day",
+      "title": "Phi Phi Islands & Maya Bay Speedboat",
+      "hookLine": "Skim across emerald Andaman waters to Maya Bay and swim inside Pileh Lagoon.",
       "mood": "coastal",
       "transportFromPrev": "boat",
       "transportToNext": "boat",
-      "howToGoNext": "Shared ferry to Phuket on Day 3",
-      "estCost": "₹2,000 pp",
-      "image": "assets/thailand-phuket-krabi/day-02.jpg",
+      "howToGoNext": "Day 5 morning van + boat transfer to Phang Nga Bay",
+      "estCost": "₹3,500–4,500 pp",
+      "image": "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=900&q=80",
       "checklist": [
-        "Carry reef-safe sunscreen"
+        "Keep cash THB ready for national park pier fees",
+        "Visit iconic Maya Bay & Pileh Lagoon",
+        "Snorkel vibrant coral gardens off Phi Phi Don",
+        "Optional: book Discover Scuba Diving session"
+      ]
+    },
+    {
+      "id": "pk-james-bond",
+      "day": 5,
+      "timeLabel": "Day 5 · Morning to Evening Flight",
+      "title": "James Bond Island Kayaking & Fly Home",
+      "hookLine": "Paddle sea kayaks through hidden limestone caves before heading to Phuket Airport.",
+      "mood": "coastal",
+      "transportFromPrev": "boat",
+      "transportToNext": "plane",
+      "howToGoNext": "Evening cab to Phuket Airport (HKT) for flight home",
+      "estCost": "₹3,000–4,000 pp",
+      "image": "https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=80",
+      "checklist": [
+        "Paddle sea kayaks through Hong Island sea caves",
+        "Snap the iconic James Bond Island limestone spire",
+        "Collect bags & take cab to Phuket Airport (HKT)",
+        "Board return flights home to India"
       ]
     }
   ],

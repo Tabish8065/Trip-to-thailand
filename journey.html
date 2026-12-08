@@ -11,8 +11,8 @@
 <style>
 :root{--ink:#17202b;--paper:#fffdf6;--gold:#f59e0b;--mint:#34d399;--jakarta:"Plus Jakarta Sans",Inter,sans-serif;--inter:Inter,system-ui,sans-serif;--caveat:Caveat,cursive}
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable}
-body{margin:0;min-width:320px;color:var(--ink);font-family:var(--inter);background:#0f172a;overflow-x:hidden}
+html{scrollbar-gutter:stable;overflow-x:clip;max-width:100%}
+body{margin:0;min-width:320px;max-width:100%;color:var(--ink);font-family:var(--inter);background:#0f172a;overflow-x:clip}
 button,select{font:inherit}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 #ambient-backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#0f172a;isolation:isolate;transform:translateZ(0);contain:strict}
@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fbb
 .sun-glow{position:absolute;top:12%;left:50%;width:min(68vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.42) 0%,rgba(245,158,11,.18) 42%,transparent 72%);transform:translate(-50%,-20%);opacity:0;transition:opacity 1.4s ease;pointer-events:none}
 #ambient-backdrop[data-phase="origin"] .sun-glow,#ambient-backdrop[data-phase="return"] .sun-glow,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sun-glow{opacity:1}
 #ambient-backdrop[data-phase="origin"] .sky-origin,#ambient-backdrop[data-phase="flight"] .sky-flight,#ambient-backdrop[data-phase="return"] .sky-return{opacity:1}
-#ambient-backdrop[data-phase="destination"][data-mood="coastal"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="mountain"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="land"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="morning"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="afternoon"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sky-sunset,#ambient-backdrop[data-phase="destination"][data-mood="night"] .sky-night{opacity:1}
+#ambient-backdrop[data-phase="destination"][data-mood="coastal"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="mountain"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="land"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="morning"] .sky-land,#ambient-backdrop[data-phase="destination"][data-mood="afternoon"] .sky-coastal,#ambient-backdrop[data-phase="destination"][data-mood="sunset"] .sky-sunset,#ambient-backdrop[data-phase="destination"][data-mood="heritage"] .sky-sunset,#ambient-backdrop[data-phase="destination"][data-mood="night"] .sky-night,#ambient-backdrop[data-phase="destination"][data-mood="nightlife"] .sky-night{opacity:1}
 .ambient-art{position:absolute;inset:0;width:100%;height:100%;opacity:.58;pointer-events:none}
 .ambient-clouds,.ambient-terrain,.ambient-waves{will-change:transform}
 .ambient-clouds{transform:translate3d(var(--cloud-drift,0px),0,0)}
@@ -392,7 +392,7 @@ function normaliseTransport(value, fallbackParts = []) {
   if (/boat|ferry|island|cruise|phi phi|ha long|bosphorus|speedboat|sampan|kayak|harbour|harbor/.test(text)) return 'boat';
   if (/plane|flight|air|airport/.test(text)) return 'plane';
   if (/walk|foot|hike|cycle/.test(text)) return 'walk';
-  if (/cab|taxi|car|bus|coach|van|transfer|road|grab|metro|tram/.test(text)) return 'cab';
+  if (/cab|taxi|car|bus|coach|van|transfer|road|grab|metro|tram|scoot|bike/.test(text)) return 'cab';
   if (/train|rail/.test(text)) return 'train';
   return inferTransport(fallbackParts);
 }
