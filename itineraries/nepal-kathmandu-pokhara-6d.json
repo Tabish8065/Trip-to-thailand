@@ -1,0 +1,364 @@
+{
+  "id": "nepal-kathmandu-pokhara-6d",
+  "tabLabel": "Nepal (KTM & PKR · 6D)",
+  "country": "Nepal",
+  "title": "Kathmandu & Pokhara — 6-Day Himalayan Loop",
+  "heroHeadline": "Nepal —",
+  "heroHighlight": "Kathmandu & Pokhara",
+  "subtitle": "6 days · 2 travelers (LKO + HYD) · 1 shared room · Tourist sofa bus + Pokhara scooty",
+  "dates": "Flexible Dates",
+  "durationDays": 6,
+  "travelers": 2,
+  "roomNote": "1 shared room",
+  "backdropImage": "backdrop.png",
+  "heroRouteLabel": "LKO + HYD -> KTM -> Pokhara -> KTM",
+  "places": [
+    {
+      "name": "Kathmandu",
+      "nights": 2,
+      "tag": "Heritage & Stupas"
+    },
+    {
+      "name": "Pokhara",
+      "nights": 3,
+      "tag": "Lakeside & Annapurna"
+    }
+  ],
+  "map": {
+    "center": [27.95, 84.65],
+    "zoom": 7,
+    "views": [
+      {
+        "id": "all",
+        "label": "All Nepal",
+        "type": "fit"
+      },
+      {
+        "id": "ktm",
+        "label": "Kathmandu",
+        "center": [27.7172, 85.324],
+        "zoom": 12
+      },
+      {
+        "id": "pkr",
+        "label": "Pokhara",
+        "center": [28.2096, 83.9856],
+        "zoom": 12
+      }
+    ],
+    "locations": [
+      {
+        "key": "tia",
+        "name": "Tribhuvan Airport (KTM)",
+        "latlng": [27.6966, 85.3591],
+        "kind": "airport",
+        "note": "LKO & HYD arrivals + departure"
+      },
+      {
+        "key": "ktm",
+        "name": "Thamel, Kathmandu",
+        "latlng": [27.7154, 85.3123],
+        "kind": "stay",
+        "note": "2 nights (Day 1 & Day 5) · 1 shared room"
+      },
+      {
+        "key": "swayambhu",
+        "name": "Swayambhunath & Patan",
+        "latlng": [27.7149, 85.2903],
+        "kind": "sight",
+        "note": "Monkey Temple & Patan Durbar Square"
+      },
+      {
+        "key": "pashupati",
+        "name": "Boudhanath & Pashupatinath",
+        "latlng": [27.7215, 85.362],
+        "kind": "sight",
+        "note": "UNESCO stupa & sacred Bagmati ghats"
+      },
+      {
+        "key": "pkr",
+        "name": "Lakeside, Pokhara",
+        "latlng": [28.2096, 83.9595],
+        "kind": "stay",
+        "note": "3 nights (Days 2-4) · 1 shared room"
+      },
+      {
+        "key": "sarangkot",
+        "name": "Sarangkot Viewpoint",
+        "latlng": [28.244, 83.9486],
+        "kind": "sight",
+        "note": "Annapurna sunrise & scooty ride"
+      },
+      {
+        "key": "pagoda",
+        "name": "World Peace Pagoda & Davis Falls",
+        "latlng": [28.2007, 83.9447],
+        "kind": "sight",
+        "note": "Scooty loop around Phewa Lake"
+      }
+    ],
+    "segments": [
+      {
+        "from": "tia",
+        "to": "ktm",
+        "type": "transfer",
+        "label": "Airport cab to Thamel"
+      },
+      {
+        "from": "ktm",
+        "to": "pkr",
+        "type": "bus",
+        "label": "Tourist Sofa Bus (7-8 hrs)"
+      },
+      {
+        "from": "pkr",
+        "to": "sarangkot",
+        "type": "scooty",
+        "label": "Rental scooty ride"
+      },
+      {
+        "from": "pkr",
+        "to": "pagoda",
+        "type": "scooty",
+        "label": "Rental scooty loop"
+      },
+      {
+        "from": "pkr",
+        "to": "ktm",
+        "type": "bus",
+        "label": "Return Tourist Sofa Bus"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "label": "Travelers",
+      "value": "2 (LKO + HYD)"
+    },
+    {
+      "label": "Stay",
+      "value": "1 shared room (5 nights)"
+    },
+    {
+      "label": "Intercity",
+      "value": "VIP Tourist Sofa Bus"
+    },
+    {
+      "label": "Pokhara Local",
+      "value": "Rental Scooty (3 days)"
+    },
+    {
+      "label": "Land Cost",
+      "value": "₹15,000-₹22,000 pp"
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "Day 1",
+      "city": "Kathmandu",
+      "title": "Arrivals (LKO + HYD) & Thamel",
+      "summary": "Sync arrivals at Tribhuvan Airport, transfer to Thamel, pick up Ncell SIMs & NPR cash, and unwind with momos and Swayambhunath sunset.",
+      "badges": ["Arrival", "Thamel", "1 Shared Room"],
+      "highlights": [
+        "LKO + HYD travelers meet at KTM airport or Thamel hotel",
+        "Swayambhunath Stupa (Monkey Temple) golden-hour walk",
+        "Thamel street dinner, live acoustic cafes & gear browse"
+      ],
+      "stay": "Thamel, Kathmandu (1 shared double room)",
+      "transport": "Airport taxi to Thamel + walk",
+      "focus": "ktm",
+      "mapKeys": ["tia", "ktm", "swayambhu"]
+    },
+    {
+      "day": 2,
+      "date": "Day 2",
+      "city": "Pokhara",
+      "title": "Tourist Sofa Bus to Pokhara & Phewa Lake",
+      "summary": "Board the morning VIP tourist sofa bus along the Trishuli River highway to Pokhara, check in at Lakeside, and rent a scooty for the next 3 days.",
+      "badges": ["Sofa Bus", "Lakeside", "Scooty"],
+      "highlights": [
+        "7:00 AM VIP Tourist Sofa Bus from Sorhakhutte to Pokhara (7-8 hrs)",
+        "Check in at Lakeside (1 shared room) & pick up rental scooty",
+        "Evening Phewa Lake boating to Tal Barahi Temple & Lakeside walk"
+      ],
+      "stay": "Lakeside, Pokhara (1 shared double room)",
+      "transport": "VIP Tourist Sofa Bus + rental scooty pickup",
+      "focus": "pkr",
+      "mapKeys": ["ktm", "pkr"]
+    },
+    {
+      "day": 3,
+      "date": "Day 3",
+      "city": "Pokhara",
+      "title": "Sarangkot Sunrise & Scooty Waterfall Loop",
+      "summary": "Early scooty ride up to Sarangkot for Annapurna & Machapuchare sunrise, followed by Devi's Falls, Gupteshwor Cave, and Pumdikot.",
+      "badges": ["Sunrise", "Annapurna", "Scooty Loop"],
+      "highlights": [
+        "Sarangkot sunrise over Annapurna range & Phewa Valley",
+        "Scooty ride to Devi's Falls, Gupteshwor Mahadev Cave & Shiva Statue (Pumdikot)",
+        "Optional tandem paragliding from Sarangkot"
+      ],
+      "stay": "Lakeside, Pokhara (1 shared double room)",
+      "transport": "Rental scooty",
+      "focus": "pkr",
+      "mapKeys": ["pkr", "sarangkot", "pagoda"]
+    },
+    {
+      "day": 4,
+      "date": "Day 4",
+      "city": "Pokhara",
+      "title": "World Peace Pagoda, Begnas Lake & Cafes",
+      "summary": "Ride up to the World Peace Stupa for panoramic lake views, cruise out to quieter Begnas & Rupa Lakes, and enjoy a relaxed Lakeside final evening.",
+      "badges": ["Peace Pagoda", "Begnas Lake", "Chill"],
+      "highlights": [
+        "Morning scooty climb to World Peace Pagoda (Shanti Stupa)",
+        "Scenic ride to Begnas Lake for quiet lakeside lunch",
+        "Return scooty in evening & Lakeside cafe hopping"
+      ],
+      "stay": "Lakeside, Pokhara (1 shared double room)",
+      "transport": "Rental scooty",
+      "focus": "pkr",
+      "mapKeys": ["pkr", "pagoda"]
+    },
+    {
+      "day": 5,
+      "date": "Day 5",
+      "city": "Kathmandu",
+      "title": "Return Sofa Bus & Boudhanath Evening",
+      "summary": "Take the morning tourist sofa bus back to Kathmandu, check back into Thamel, and spend the evening spinning prayer wheels at Boudhanath Stupa.",
+      "badges": ["Sofa Bus", "UNESCO", "Boudhanath"],
+      "highlights": [
+        "7:30 AM Tourist Sofa Bus from Pokhara to Kathmandu",
+        "Check in at Thamel (1 shared room)",
+        "Sunset kora, butter lamps & rooftop dinner overlooking Boudhanath Stupa"
+      ],
+      "stay": "Thamel, Kathmandu (1 shared double room)",
+      "transport": "VIP Tourist Sofa Bus + local taxi",
+      "focus": "ktm",
+      "mapKeys": ["pkr", "ktm", "pashupati"]
+    },
+    {
+      "day": 6,
+      "date": "Day 6",
+      "city": "Kathmandu",
+      "title": "Pashupatinath, Patan & Departures (LKO + HYD)",
+      "summary": "Morning visit to Pashupatinath Temple and Patan Durbar Square, last-minute souvenir shopping in Thamel, and flights back to Lucknow and Hyderabad.",
+      "badges": ["Heritage", "Departure", "LKO + HYD"],
+      "highlights": [
+        "Morning darshan at Pashupatinath Temple on the Bagmati River",
+        "Patan Durbar Square & local Newari lunch",
+        "Airport transfer to Tribhuvan Airport (KTM) for LKO & HYD flights"
+      ],
+      "stay": "Departure day",
+      "transport": "Local taxi + airport drop",
+      "focus": "ktm",
+      "mapKeys": ["ktm", "pashupati", "swayambhu", "tia"]
+    }
+  ],
+  "budget": {
+    "currency": "INR",
+    "perPersonRange": "₹15,000-₹22,000 pp (land cost)",
+    "totalRange": "₹30,000-₹44,000 (2 travelers)",
+    "notes": "Excludes LKO/HYD-KTM flights. Covers 1 shared double room (5N), VIP tourist sofa bus both ways, 3-day Pokhara scooty rental + fuel, entry tickets (SAARC rates), local cabs, and meals.",
+    "items": [
+      {
+        "category": "Accommodation (5N, 1 shared room)",
+        "perPerson": "₹5,000-₹7,500",
+        "total": "₹10,000-₹15,000",
+        "notes": "2N Thamel Kathmandu + 3N Lakeside Pokhara"
+      },
+      {
+        "category": "Tourist Sofa Bus (KTM <-> PKR)",
+        "perPerson": "₹1,600-₹2,200",
+        "total": "₹3,200-₹4,400",
+        "notes": "Round-trip VIP sofa coach for 2"
+      },
+      {
+        "category": "Pokhara Scooty Rental + Fuel",
+        "perPerson": "₹1,200-₹1,600",
+        "total": "₹2,400-₹3,200",
+        "notes": "3 days scooty + petrol split between 2"
+      },
+      {
+        "category": "Local Cabs, Boating & Entry Tickets",
+        "perPerson": "₹2,200-₹3,200",
+        "total": "₹4,400-₹6,400",
+        "notes": "Airport taxis, Phewa boat, UNESCO sites (SAARC)"
+      },
+      {
+        "category": "Food, Cafes & Misc",
+        "perPerson": "₹5,000-₹7,500",
+        "total": "₹10,000-₹15,000",
+        "notes": "6 days of meals, momos, thakali & lakeside cafes"
+      }
+    ]
+  },
+  "journeyCheckpoints": [
+    {
+      "day": 1,
+      "title": "Touchdown in Kathmandu",
+      "place": "Thamel & Swayambhunath",
+      "latlng": [27.7154, 85.3123],
+      "zoom": 13,
+      "note": "LKO + HYD sync at KTM, check into 1 shared room, sunset at Monkey Temple"
+    },
+    {
+      "day": 2,
+      "title": "Highway to Pokhara",
+      "place": "Lakeside, Pokhara",
+      "latlng": [28.2096, 83.9595],
+      "zoom": 13,
+      "note": "VIP Tourist Sofa Bus along Trishuli River, pick up rental scooty, Phewa Lake"
+    },
+    {
+      "day": 3,
+      "title": "Annapurna Sunrise",
+      "place": "Sarangkot Viewpoint",
+      "latlng": [28.244, 83.9486],
+      "zoom": 13,
+      "note": "Early scooty ride to Sarangkot, Devi's Falls, Gupteshwor Cave & Pumdikot"
+    },
+    {
+      "day": 4,
+      "title": "Stupa & Twin Lakes",
+      "place": "World Peace Pagoda",
+      "latlng": [28.2007, 83.9447],
+      "zoom": 12,
+      "note": "Scooty ride to Shanti Stupa and Begnas Lake"
+    },
+    {
+      "day": 5,
+      "title": "Back to the Capital",
+      "place": "Boudhanath Stupa",
+      "latlng": [27.7215, 85.362],
+      "zoom": 13,
+      "note": "Return sofa bus to Kathmandu & evening kora at Boudhanath"
+    },
+    {
+      "day": 6,
+      "title": "Temples & Fly Home",
+      "place": "Tribhuvan Airport (KTM)",
+      "latlng": [27.6966, 85.3591],
+      "zoom": 13,
+      "note": "Pashupatinath & Patan morning, then flights to LKO & HYD"
+    }
+  ],
+  "optionalAddons": [
+    {
+      "title": "Paragliding in Pokhara (Sarangkot)",
+      "cost": "₹5,500-₹7,000 pp",
+      "notes": "20-30 min tandem flight with GoPro video"
+    },
+    {
+      "title": "Bungee / ZipFlyer Pokhara",
+      "cost": "₹5,000-₹8,500 pp",
+      "notes": "Optional adventure slot on Day 3 or Day 4"
+    },
+    {
+      "title": "Everest Mountain Flight (Buddha Air)",
+      "cost": "₹9,500-₹11,500 pp",
+      "notes": "1-hour morning scenic flight from KTM"
+    }
+  ]
+}
