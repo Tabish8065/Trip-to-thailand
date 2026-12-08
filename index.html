@@ -128,7 +128,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       </div>
       <div class="flex items-center gap-2">
         <b id="selectedTripName" class="text-xs text-teal">Loading itineraries…</b>
-        <span id="tripRoomBadge" class="hidden rounded-full bg-teal/10 px-2.5 py-0.5 text-[11px] font-bold text-teal sm:inline-block">3 travelers · 1 room</span>
+        <span id="tripRoomBadge" class="hidden rounded-full bg-teal/10 px-2.5 py-0.5 text-[11px] font-bold text-teal sm:inline-block">2 travelers · 1 room</span>
       </div>
     </div>
     <div id="tripTabs" class="trip-strip" role="tablist" aria-label="Trip itineraries"></div>
@@ -150,7 +150,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-yellow-200 backdrop-blur-sm">
         <span id="tripDates">—</span>
         <span>•</span>
-        <span id="heroTravelers">3 travelers · 1 shared room</span>
+        <span id="heroTravelers">2 travelers · 1 shared room</span>
       </div>
       <h1 id="heroTitle" class="text-4xl font-extrabold leading-tight sm:text-6xl">
         Adventure, <span class="text-coral">mapped out.</span>
@@ -170,7 +170,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
         </div>
         <div class="min-w-0 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm">
           <small class="text-[11px] text-white/70">Flight plan</small>
-          <b id="heroFlightSplit" class="mt-1 block break-words text-sm sm:text-lg">2 DEL/LKO + 1 HYD</b>
+          <b id="heroFlightSplit" class="mt-1 block break-words text-sm sm:text-lg">1 LKO + 1 HYD</b>
         </div>
         <div class="col-span-2 min-w-0 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm sm:col-span-1">
           <small class="text-[11px] text-white/70">Trip length</small>
@@ -240,16 +240,15 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       <div>
         <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Interactive Budget Calculator</p>
         <h2 class="mt-1 text-3xl font-extrabold text-teal">Cost breakdown · INR</h2>
-        <p class="mt-1 text-xs text-teal/65">Optimized for 3 travelers sharing 1 room. Land totals exclude flights unless toggled below.</p>
+        <p class="mt-1 text-xs text-teal/65">Optimized for 2 travelers sharing 1 room. Land totals exclude flights unless toggled below.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div id="viewModeButtons" class="flex gap-1.5">
           <button class="mode-btn active" data-mode="pp" type="button">Per Person</button>
-          <button class="mode-btn" data-mode="group" type="button">Group (×3)</button>
+          <button class="mode-btn" data-mode="group" type="button">Group (×2)</button>
         </div>
         <div id="cityButtons" class="flex gap-1.5">
-          <button class="city-btn active" data-city="DEL" type="button">Delhi</button>
-          <button class="city-btn" data-city="LKO" type="button">Lucknow</button>
+          <button class="city-btn active" data-city="LKO" type="button">Lucknow</button>
           <button class="city-btn" data-city="HYD" type="button">Hyderabad</button>
         </div>
       </div>
@@ -260,7 +259,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
 
       <aside class="space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5">
         <div class="flex items-center justify-between">
-          <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Per Person</span> · <span id="cityName">Delhi</span></small>
+          <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Per Person</span> · <span id="cityName">Lucknow</span></small>
           <span id="flightRouteBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal"></span>
         </div>
 
@@ -339,7 +338,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       <h2 class="mt-1 text-3xl font-extrabold text-teal">Flights, stays, entry &amp; practical tips</h2>
     </div>
     <div id="tabs" class="flex flex-wrap gap-2">
-      <button class="info-tab active" data-tab="flights" type="button">Flights (3 Travelers)</button>
+      <button class="info-tab active" data-tab="flights" type="button">Flights (2 Travelers)</button>
       <button class="info-tab" data-tab="stays" type="button">Stays (1 Shared Room)</button>
       <button class="info-tab" data-tab="entry" type="button">Visa, SIM &amp; Insurance</button>
       <button class="info-tab" data-tab="faq" type="button">FAQ &amp; Payments</button>
@@ -458,7 +457,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
 </main>
 
 <footer class="border-t border-teal/10 py-8 text-center text-xs text-teal/55">
-  My Trip Planner · Dynamic JSON-powered itineraries · Estimates in INR for 3 travelers sharing one room
+  My Trip Planner · Dynamic JSON-powered itineraries · Estimates in INR for 2 travelers sharing one room
 </footer>
 
 <a id="journeyLauncher" class="journey-launcher" href="journey.html" aria-label="Open animated journey mode">
@@ -495,7 +494,7 @@ const state = {
   trips: [],
   tripsById: {},
   selectedId: null,
-  origin: 'DEL',
+  origin: 'LKO',
   budgetMode: 'pp',
   activeInfoTab: 'flights',
   dayFilter: 'all',
@@ -598,9 +597,9 @@ function pinIcon(kind) {
 function renderHero() {
   const t = getTrip();
   document.getElementById('selectedTripName').textContent = t.title;
-  document.getElementById('tripRoomBadge').textContent = t.roomNote || `${t.travelers || 3} travelers · 1 room`;
+  document.getElementById('tripRoomBadge').textContent = t.roomNote || `${t.travelers || 2} travelers · 1 room`;
   document.getElementById('tripDates').textContent = t.dates;
-  document.getElementById('heroTravelers').textContent = t.roomNote || `${t.travelers || 3} travelers · 1 shared room`;
+  document.getElementById('heroTravelers').textContent = t.roomNote || `${t.travelers || 2} travelers · 1 shared room`;
   document.getElementById('heroTitle').innerHTML = `${esc(t.heroHeadline)} <span class="text-coral">${esc(t.heroHighlight)}</span>`;
   document.getElementById('heroDescription').textContent = t.subtitle;
   document.getElementById('heroLandCost').textContent = t.budget?.perPersonLand?.label || '—';
@@ -621,7 +620,7 @@ function renderHero() {
 
 function renderHeroJourneySvg(t) {
   const svg = document.getElementById('journeySvg');
-  const stops = [{ name: 'INDIA', sub: 'DEL / LKO + HYD', color: '#e0a458' }, ...t.places.map((p, idx) => ({
+  const stops = [{ name: 'INDIA', sub: 'LKO + HYD', color: '#e0a458' }, ...t.places.map((p, idx) => ({
     name: p.name.toUpperCase(),
     sub: p.nights ? `${p.nights}N` : 'Day trip',
     color: idx === t.places.length - 1 ? '#e86a48' : '#38bdf8'
@@ -890,7 +889,7 @@ function renderDays() {
       <div class="mt-4 space-y-2.5">
         <div class="grid gap-2 sm:grid-cols-2">
           <div class="stay-box px-3 py-2">
-            <small class="block text-[10px] font-extrabold uppercase text-teal/70">Stay (3 sharing 1 room)</small>
+            <small class="block text-[10px] font-extrabold uppercase text-teal/70">Stay (2 sharing 1 room)</small>
             <b class="block text-xs text-teal">${esc(d.stay?.name || '—')}</b>
             <span class="text-[11px] text-teal/70">${esc(d.stay?.totalRange || '')} ${d.stay?.perPersonRange && d.stay.perPersonRange !== '—' ? '→ ' + esc(d.stay.perPersonRange) : ''}</span>
           </div>
@@ -915,14 +914,14 @@ function renderDays() {
 function renderBudget() {
   const t = getTrip();
   const b = t.budget;
-  const mult = state.budgetMode === 'group' ? (t.travelers || 3) : 1;
+  const mult = state.budgetMode === 'group' ? (t.travelers || 2) : 1;
   const originInfo = b.flightEstimates?.[state.origin] || { label: state.origin, min: 22000, max: 30000, route: '' };
   const includeFlights = document.getElementById('includeFlightsToggle').checked;
   const pct = Number(document.getElementById('bufferSelect').value || 0);
 
   const addonsSelected = [...document.querySelectorAll('.extra:checked')].reduce((sum, el) => sum + Number(el.value || 0), 0);
 
-  document.getElementById('budgetScopeLabel').textContent = state.budgetMode === 'group' ? `Group (${t.travelers || 3} Travelers)` : 'Per Person';
+  document.getElementById('budgetScopeLabel').textContent = state.budgetMode === 'group' ? `Group (${t.travelers || 2} Travelers)` : 'Per Person';
   document.getElementById('cityName').textContent = originInfo.label;
   document.getElementById('flightRouteBadge').textContent = originInfo.route || '';
 
@@ -957,7 +956,7 @@ function renderBudget() {
     </article>
   `).join('') + `
     <article class="rounded-2xl border border-teal/15 bg-sand/50 p-4 text-xs text-teal/80">
-      <b>Room-sharing savings:</b> Stay costs are split across ${t.travelers || 3} travelers sharing one room, keeping accommodation under ₹1,300 per person per night across all bases.
+      <b>Room-sharing savings:</b> Stay costs are split across ${t.travelers || 2} travelers sharing one room, keeping accommodation under ₹1,300 per person per night across all bases.
     </article>
   `;
 }
@@ -1009,7 +1008,7 @@ function renderPanel() {
   if (state.activeInfoTab === 'flights') {
     panel.innerHTML = `
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-lg font-extrabold text-teal">3-Traveler Flight Plan (Delhi / Lucknow + Hyderabad)</h3>
+        <h3 class="text-lg font-extrabold text-teal">2-Traveler Flight Plan (Lucknow + Hyderabad)</h3>
         <span class="rounded-full bg-sand px-3 py-1 text-xs font-bold text-teal">Land near Day 1 city</span>
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
@@ -1023,7 +1022,7 @@ function renderPanel() {
       </div>`;
   } else if (state.activeInfoTab === 'stays') {
     panel.innerHTML = `
-      <h3 class="mb-3 text-lg font-extrabold text-teal">Airbnb Stays · 3 Travelers Sharing One Room</h3>
+      <h3 class="mb-3 text-lg font-extrabold text-teal">Airbnb Stays · 2 Travelers Sharing One Room</h3>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         ${(l.stays || []).map(s => `
           <article class="rounded-2xl bg-sand p-4">
