@@ -1147,11 +1147,11 @@ function celebrate() {
 
 async function bootstrap() {
   try {
-    const manifestResponse = await fetch('itineraries/manifest.json');
+    const manifestResponse = await fetch('itineraries/manifest.json', { cache: 'no-cache' });
     if (!manifestResponse.ok) throw new Error(`Manifest request failed (${manifestResponse.status})`);
     window.journeyManifest = await manifestResponse.json();
     const responses = await Promise.all(window.journeyManifest.trips.map(async file => {
-      const response = await fetch(`itineraries/${encodeURIComponent(file)}`);
+      const response = await fetch(`itineraries/${encodeURIComponent(file)}`, { cache: 'no-cache' });
       if (!response.ok) throw new Error(`Could not load ${file} (${response.status})`);
       return { file, data: await response.json() };
     }));

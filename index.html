@@ -1342,14 +1342,14 @@ function updateJourneyLauncher() {
 
 async function bootstrap() {
   try {
-    const manifestRes = await fetch('itineraries/manifest.json');
+    const manifestRes = await fetch('itineraries/manifest.json', { cache: 'no-cache' });
     if (!manifestRes.ok) throw new Error('Manifest failed');
     const manifest = await manifestRes.json();
     if (manifest.github) state.github = { ...state.github, ...manifest.github };
 
     const loaded = await Promise.all(
       (manifest.trips || []).map(async file => {
-        const res = await fetch(`itineraries/${file}`);
+        const res = await fetch(`itineraries/${file}`, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`Failed loading ${file}`);
         const data = await res.json();
         data._file = file;
