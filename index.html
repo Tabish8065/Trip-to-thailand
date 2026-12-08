@@ -36,6 +36,10 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425
 .reveal.visible{opacity:1;transform:none}
 .day-card{background:#fff;border:1px solid #0f3d3e1c;border-radius:1.35rem;box-shadow:0 8px 24px #0f3d3e0d;transition:transform .2s ease,box-shadow .2s ease}
 .day-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0f3d3e18}
+.day-photo{margin-top:1rem;overflow:hidden;border-radius:.9rem;background:var(--sand)}
+.day-photo img{display:block;width:100%;height:220px;object-fit:cover}
+.day-photo figcaption{padding:.45rem .7rem;font-size:.68rem;line-height:1.45;color:#49635e}
+.day-photo a{font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:2px}
 .transfer-box{border-left:3px solid var(--coral);background:var(--sand);border-radius:.6rem}
 .stay-box{border-left:3px solid var(--teal);background:#0f3d3e08;border-radius:.6rem}
 .adventure-box{border:1px dashed #e0a458aa;background:#e0a45814;border-radius:.8rem}
@@ -815,6 +819,12 @@ function renderDays() {
           <b class="shrink-0 text-coral">${esc(d.optionalAdventure.cost)}</b>
         </div>`
       : '';
+    const photoHtml = d.image
+      ? `<figure class="day-photo">
+          <img src="${esc(d.image.src)}" alt="${esc(d.image.alt)}" loading="lazy" decoding="async">
+          <figcaption>Photo: <a href="${esc(d.image.source)}" target="_blank" rel="noopener noreferrer">${esc(d.image.credit)}</a> · <a href="${esc(d.image.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.image.license)}</a></figcaption>
+        </figure>`
+      : '';
 
     return `<article class="${state.dayFilter === 'all' ? 'reveal' : 'reveal visible'} day-card flex flex-col justify-between p-5">
       <div>
@@ -829,6 +839,7 @@ function renderDays() {
         </div>
         <p class="mt-2.5 text-sm leading-relaxed text-teal/75">${esc(d.summary)}</p>
 
+        ${photoHtml}
         <ul class="mt-4 grid gap-2 sm:grid-cols-2">${actsHtml}</ul>
         ${advHtml}
       </div>

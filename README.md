@@ -11,6 +11,7 @@ Interactive static travel planner powered by separate per-trip JSON files in `it
 - `itineraries/thailand-phuket-krabi-5d.json` — Thailand (5 Days: Krabi → Phuket).
 - `itineraries/thailand-bkk-pattaya-phuket-6d.json` — Thailand (6 Days: Bangkok → Pattaya → Phuket · No Temples).
 - `itineraries/thailand-bkk-pattaya-5d.json` — Thailand (5 Days: Bangkok → Pattaya).
+- `itineraries/turkey-10d.json` — Turkey (10 Days: Istanbul → Cappadocia → Pamukkale → Antalya, with locally stored and attributed day photos).
 - `backdrop.png`, `assets/backdrop-vietnam.jpg`, `assets/backdrop-bangkok.jpg` — Destination hero backdrops.
 
 ## Adding a New Itinerary

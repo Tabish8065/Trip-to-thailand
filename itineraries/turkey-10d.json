@@ -1,0 +1,544 @@
+{
+  "id": "turkey-10d",
+  "tabLabel": "🇹🇷 Turkey · 10D",
+  "country": "Turkey",
+  "title": "Turkey · 10 Days (Istanbul → Cappadocia → Pamukkale → Antalya)",
+  "heroHeadline": "Turkey,",
+  "heroHighlight": "from minarets to coast.",
+  "subtitle": "A 10-day Turkey journey for three sharing one room: Istanbul's historic lanes, Cappadocia's valleys and balloon skies, Pamukkale's terraces, and Antalya's Mediterranean coast.",
+  "dates": "10 days · dates flexible",
+  "durationDays": 10,
+  "travelers": 3,
+  "roomNote": "3 travelers · 1 shared room",
+  "backdropImage": "assets/turkey-day-01.jpg",
+  "heroRouteLabel": "India → Istanbul → Cappadocia → Pamukkale → Antalya → Istanbul → India",
+  "places": [
+    { "name": "Istanbul", "nights": 3, "tag": "Old City, bazaars & Bosphorus" },
+    { "name": "Cappadocia", "nights": 3, "tag": "Göreme, valleys & balloons (incl. bus night)" },
+    { "name": "Pamukkale", "nights": 1, "tag": "Travertines & Hierapolis" },
+    { "name": "Antalya", "nights": 2, "tag": "Kaleiçi & Mediterranean coast" }
+  ],
+  "map": {
+    "center": [39.0, 40.2],
+    "zoom": 4,
+    "views": [
+      { "id": "all", "label": "Full route", "type": "bounds" },
+      { "id": "destination", "label": "Turkey route", "type": "destinationBounds" },
+      { "id": "istanbul", "label": "Istanbul", "center": [41.0082, 28.9784], "zoom": 10 },
+      { "id": "cappadocia", "label": "Cappadocia", "center": [38.6431, 34.8289], "zoom": 9 },
+      { "id": "antalya", "label": "Antalya", "center": [36.8969, 30.7133], "zoom": 9 }
+    ],
+    "locations": [
+      { "key": "DEL", "name": "Delhi (DEL)", "latlng": [28.5562, 77.1], "kind": "airport", "note": "Origin for 2 travelers (Delhi / Lucknow group)" },
+      { "key": "LKO", "name": "Lucknow (LKO)", "latlng": [26.7606, 80.8893], "kind": "airport", "note": "Alternative origin for the 2-traveler Delhi / Lucknow group" },
+      { "key": "HYD", "name": "Hyderabad (HYD)", "latlng": [17.2403, 78.4294], "kind": "airport", "note": "Origin for 1 traveler" },
+      { "key": "IST", "name": "Istanbul (IST / SAW)", "latlng": [41.0082, 28.9784], "kind": "airport", "note": "International arrival/departure hub and domestic connection" },
+      { "key": "NAV", "name": "Cappadocia · Nevşehir / Göreme (NAV)", "latlng": [38.6431, 34.8289], "kind": "mountain", "note": "Cappadocia base; fly to NAV or nearby ASR" },
+      { "key": "ASR", "name": "Kayseri Airport (ASR)", "latlng": [38.7704, 34.5345], "kind": "airport", "note": "Alternative Cappadocia arrival airport; transfer to Göreme" },
+      { "key": "DNZ", "name": "Pamukkale / Denizli (DNZ)", "latlng": [37.9137, 29.1187], "kind": "activity", "note": "Pamukkale travertines and Hierapolis" },
+      { "key": "AYT", "name": "Antalya (AYT)", "latlng": [36.8969, 30.7133], "kind": "beach", "note": "Kaleiçi base and return-flight airport" }
+    ],
+    "segments": [
+      { "from": "DEL", "to": "IST", "type": "flight", "label": "Delhi → Istanbul (2 travelers with Lucknow group)" },
+      { "from": "LKO", "to": "IST", "type": "flight", "label": "Lucknow → Istanbul (alternative group origin)" },
+      { "from": "HYD", "to": "IST", "type": "flight", "label": "Hyderabad → Istanbul (1 traveler)" },
+      { "from": "IST", "to": "NAV", "type": "flight", "label": "Istanbul → Nevşehir / Göreme (NAV option)" },
+      { "from": "IST", "to": "ASR", "type": "flight", "label": "Istanbul → Kayseri (ASR option)" },
+      { "from": "NAV", "to": "DNZ", "type": "road", "label": "Cappadocia → Denizli / Pamukkale · overnight VIP sleeper bus (or flight via Istanbul)" },
+      { "from": "DNZ", "to": "AYT", "type": "road", "label": "Pamukkale → Antalya · intercity bus / private transfer (~3.5 hrs)" },
+      { "from": "AYT", "to": "IST", "type": "flight", "label": "Antalya → Istanbul domestic return flight" },
+      { "from": "IST", "to": "DEL", "type": "flight", "label": "Istanbul → Delhi (2 travelers with Lucknow group)" },
+      { "from": "IST", "to": "LKO", "type": "flight", "label": "Istanbul → Lucknow (alternative group origin)" },
+      { "from": "IST", "to": "HYD", "type": "flight", "label": "Istanbul → Hyderabad (1 traveler)" }
+    ]
+  },
+  "facts": [
+    { "label": "Duration", "value": "10 Days · 8 hotel nights + 1 sleeper-bus night" },
+    { "label": "International Flights", "value": "DEL/LKO (2 travelers) + HYD (1 traveler) ↔ IST" },
+    { "label": "Domestic Flights", "value": "Istanbul ↔ Cappadocia + Antalya → Istanbul" },
+    { "label": "Estimated Total", "value": "₹1,21,500 – ₹1,61,500 pp (~$1,460 – $1,930)" }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "Travel day 1",
+      "city": "Istanbul",
+      "title": "Arrival & Sultanahmet Evening Walk",
+      "summary": "Meet at Istanbul Airport (IST), with two travelers from Delhi/Lucknow and one from Hyderabad. Take a shared transfer to a Sultanahmet or Karaköy hotel and settle into one triple room before an easy first evening.",
+      "image": {
+        "src": "assets/turkey-day-01.jpg",
+        "alt": "Galata Tower and the Golden Horn at sunset in Istanbul",
+        "credit": "Tolga Bakı · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Galata_Tower_Sunset_Golden_Horn_View_Istanbul_2026.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "stay": {
+        "name": "Sultanahmet / Karaköy hotel · 1 triple room",
+        "totalRange": "₹7,500–9,000 total/night",
+        "perPersonRange": "₹2,500–3,000 pp"
+      },
+      "transport": {
+        "mode": "Shared IST airport transfer",
+        "cost": "Part of airport-transfer estimate"
+      },
+      "activities": [
+        { "name": "Sunset walk on Galata Bridge", "icon": "walk" },
+        { "name": "Karaköy balık ekmek street food", "icon": "food" },
+        { "name": "Istiklal Street & Galata Tower exterior", "icon": "camera" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹4,000–6,000 pp"
+    },
+    {
+      "day": 2,
+      "date": "Travel day 2",
+      "city": "Istanbul",
+      "title": "Historic Istanbul · Old City Classics",
+      "summary": "Explore Hagia Sophia, the Blue Mosque, and the Hippodrome in the morning. Visit the Basilica Cistern and Topkapi Palace courtyards, then finish among the Grand Bazaar and Spice Bazaar stalls with tea and baklava.",
+      "image": {
+        "src": "assets/turkey-day-02.jpg",
+        "alt": "Hagia Sophia in Istanbul",
+        "credit": "Arild Vågen · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "stay": {
+        "name": "Sultanahmet / Karaköy hotel · 1 triple room",
+        "totalRange": "₹7,500–9,000 total/night",
+        "perPersonRange": "₹2,500–3,000 pp"
+      },
+      "transport": {
+        "mode": "Walk + Istanbulkart tram / metro",
+        "cost": "Included in local-transit estimate"
+      },
+      "activities": [
+        { "name": "Hagia Sophia & Blue Mosque", "icon": "temple" },
+        { "name": "Hippodrome of Constantinople", "icon": "walk" },
+        { "name": "Basilica Cistern & Topkapi Palace courtyard", "icon": "ticket" },
+        { "name": "Grand Bazaar & Spice Bazaar", "icon": "market" }
+      ],
+      "optionalAdventure": {
+        "name": "Turkish tea and baklava tasting",
+        "cost": "Optional food add-on"
+      },
+      "dayCostRange": "₹5,000–8,000 pp"
+    },
+    {
+      "day": 3,
+      "date": "Travel day 3",
+      "city": "Istanbul",
+      "title": "Bosphorus Cruise & Asian Side",
+      "summary": "See Dolmabahçe Palace from outside and pause at Ortaköy Mosque before a scenic ferry cruise between Europe and Asia. Spend the evening in Kadıköy and Moda for mezze, Turkish coffee, and sunset views.",
+      "image": {
+        "src": "assets/turkey-day-03.jpg",
+        "alt": "A passenger ferry crossing the Bosphorus in Istanbul",
+        "credit": "Matti Blume · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100293).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "stay": {
+        "name": "Sultanahmet / Karaköy hotel · 1 triple room",
+        "totalRange": "₹7,500–9,000 total/night",
+        "perPersonRange": "₹2,500–3,000 pp"
+      },
+      "transport": {
+        "mode": "Istanbulkart tram + Bosphorus / Kadıköy ferry",
+        "cost": "Included in local-transit estimate"
+      },
+      "activities": [
+        { "name": "Dolmabahçe Palace exterior & Ortaköy waterfront", "icon": "camera" },
+        { "name": "Bosphorus ferry cruise", "icon": "boat" },
+        { "name": "Kadıköy & Moda Asian-side walk", "icon": "walk" },
+        { "name": "Mezze dinner and Turkish coffee", "icon": "food" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹4,000–6,500 pp"
+    },
+    {
+      "day": 4,
+      "date": "Travel day 4",
+      "city": "Cappadocia",
+      "title": "Fly to Cappadocia · North Valleys",
+      "summary": "Fly from Istanbul to Kayseri (ASR) or Nevşehir (NAV), transfer to Göreme, and check into a cave hotel triple suite. Visit Devrent Valley, Paşabağ fairy chimneys, and an Avanos pottery workshop before sunset at Lover's Hill and a pottery-kebab dinner.",
+      "image": {
+        "src": "assets/turkey-day-04.jpg",
+        "alt": "Fairy chimney rock formations near Göreme in Cappadocia",
+        "credit": "Benh LIEU SONG · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_Chimneys_Wikimedia_Commons.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "stay": {
+        "name": "Göreme cave hotel · triple cave suite",
+        "totalRange": "₹9,000–10,500 total/night",
+        "perPersonRange": "₹3,000–3,500 pp"
+      },
+      "transport": {
+        "mode": "Domestic flight IST → NAV / ASR + Göreme transfer",
+        "cost": "Flight included in domestic-airfare estimate"
+      },
+      "activities": [
+        { "name": "Devrent (Imagination) Valley", "icon": "mountain" },
+        { "name": "Paşabağ (Monks Valley) fairy chimneys", "icon": "camera" },
+        { "name": "Avanos pottery workshop", "icon": "adventure" },
+        { "name": "Göreme Lover's Hill sunset & testi kebabı", "icon": "food" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹7,000–11,000 pp (incl. domestic flight)"
+    },
+    {
+      "day": 5,
+      "date": "Travel day 5",
+      "city": "Cappadocia",
+      "title": "Balloon Sunrise & South Cappadocia",
+      "summary": "Take a sunrise hot-air-balloon flight over Göreme, or watch from a terrace if the balloon is grounded. Explore Kaymaklı or Derinkuyu Underground City, hike through Ihlara Valley, visit Selime Monastery, then see the Uçhisar Castle panorama and unwind at a Turkish hammam.",
+      "image": {
+        "src": "assets/turkey-day-05.jpg",
+        "alt": "Hot-air balloons rising over Cappadocia at sunrise",
+        "credit": "MusikAnimal · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_at_sunrise_over_Cappadocia,_Turkey.JPG",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "stay": {
+        "name": "Göreme cave hotel · triple cave suite",
+        "totalRange": "₹9,000–10,500 total/night",
+        "perPersonRange": "₹3,000–3,500 pp"
+      },
+      "transport": {
+        "mode": "Green Tour shuttle / local transfer",
+        "cost": "Included in tour estimate"
+      },
+      "activities": [
+        { "name": "Sunrise hot-air balloon or terrace viewing", "icon": "adventure" },
+        { "name": "Kaymaklı / Derinkuyu Underground City", "icon": "mountain" },
+        { "name": "Ihlara Valley hike & Selime Monastery", "icon": "walk" },
+        { "name": "Uçhisar Castle twilight panorama", "icon": "camera" }
+      ],
+      "optionalAdventure": {
+        "name": "Turkish hammam experience",
+        "cost": "Optional wellness add-on"
+      },
+      "dayCostRange": "₹15,000–23,000 pp (balloon-dependent)"
+    },
+    {
+      "day": 6,
+      "date": "Travel day 6",
+      "city": "Cappadocia → Pamukkale",
+      "title": "Rose Valley ATV & Overnight Sleeper Bus",
+      "summary": "Keep the morning flexible for Göreme rooftops, rug galleries, breakfast, or horse riding; it can also serve as the hot-air-balloon weather backup. Ride an ATV through Rose and Red Valleys at sunset, then board the overnight VIP bus to Denizli/Pamukkale (about 9–10 hours), saving one hotel night.",
+      "image": {
+        "src": "assets/turkey-day-06.jpg",
+        "alt": "Rose Valley landscape in Cappadocia",
+        "credit": "Zeynel Cebeci · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Rose_Valley,_Cappadocia_-_K%C4%B1z%C4%B1l%C3%A7ukur_Vadisi,_Kapadokya_08.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "stay": {
+        "name": "Overnight VIP sleeper bus · Göreme → Denizli",
+        "totalRange": "Included in sleeper-bus fare",
+        "perPersonRange": "1 overnight bus seat"
+      },
+      "transport": {
+        "mode": "Rose / Red Valley ATV + overnight VIP sleeper bus",
+        "cost": "Included in activities and intercity-transport estimates"
+      },
+      "activities": [
+        { "name": "Göreme rooftop breakfast / rug galleries", "icon": "walk" },
+        { "name": "Optional horse riding in Cappadocia", "icon": "adventure" },
+        { "name": "Sunset ATV / quad-bike ride through Rose & Red Valleys", "icon": "mountain" },
+        { "name": "Overnight bus to Denizli / Pamukkale", "icon": "ticket" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹4,000–7,000 pp"
+    },
+    {
+      "day": 7,
+      "date": "Travel day 7",
+      "city": "Pamukkale",
+      "title": "Pamukkale Travertines & Hierapolis",
+      "summary": "Arrive early, drop luggage, and walk barefoot over Pamukkale's white calcium travertines and thermal pools. Spend the afternoon among Hierapolis's Greco-Roman ruins, Roman Theatre, and Cleopatra's Antique Pool before a relaxed village dinner.",
+      "image": {
+        "src": "assets/turkey-day-07.jpg",
+        "alt": "White travertine terraces and thermal pools at Pamukkale",
+        "credit": "Pvasiliadis · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Pamukkale_Hierapolis_Travertine_pools.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "stay": {
+        "name": "Pamukkale village hotel · 1 triple room",
+        "totalRange": "₹6,000–7,500 total/night",
+        "perPersonRange": "₹2,000–2,500 pp"
+      },
+      "transport": {
+        "mode": "Denizli bus station / Pamukkale transfer",
+        "cost": "Included in intercity-transfer estimate"
+      },
+      "activities": [
+        { "name": "Pamukkale travertines & thermal pools", "icon": "beach" },
+        { "name": "Hierapolis ancient city & Roman Theatre", "icon": "temple" },
+        { "name": "Cleopatra's Antique Pool", "icon": "adventure" },
+        { "name": "Pamukkale village dinner", "icon": "food" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹5,000–8,000 pp"
+    },
+    {
+      "day": 8,
+      "date": "Travel day 8",
+      "city": "Antalya",
+      "title": "Drive to Antalya & Kaleiçi Old Town",
+      "summary": "Travel from Pamukkale to Antalya by intercity coach or private transfer (about 3.5 hours through the Taurus Mountains). Check into a triple room, explore Kaleiçi, Hadrian's Gate, and the Roman Harbour, then take a sunset boat ride and enjoy a Mediterranean seafood dinner.",
+      "image": {
+        "src": "assets/turkey-day-08.jpg",
+        "alt": "Historic walls above Antalya's Kaleiçi harbour",
+        "credit": "Dosseman · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Antalya_Kalei%C3%A7i_walls_in_2011_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "stay": {
+        "name": "Antalya · Kaleiçi / Old Town hotel · 1 triple room",
+        "totalRange": "₹9,750–12,750 total/night",
+        "perPersonRange": "₹3,250–4,250 pp"
+      },
+      "transport": {
+        "mode": "Pamukkale → Antalya intercity coach / private transfer",
+        "cost": "Included in intercity-transport estimate"
+      },
+      "activities": [
+        { "name": "Taurus Mountains transfer", "icon": "mountain" },
+        { "name": "Kaleiçi Old Town & Hadrian's Gate", "icon": "walk" },
+        { "name": "Roman Harbour sunset boat ride", "icon": "boat" },
+        { "name": "Mediterranean seafood dinner", "icon": "food" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "₹6,000–9,000 pp"
+    },
+    {
+      "day": 9,
+      "date": "Travel day 9",
+      "city": "Antalya",
+      "title": "Düden Waterfalls & Konyaaltı Beach",
+      "summary": "Visit Lower Düden Waterfalls where the river drops into the Mediterranean, then explore the Upper Düden caves. Spend the afternoon at Konyaaltı Beach or take the Tünektepe / Olympos cable car for coastal views, followed by Old Bazaar souvenirs and a farewell dinner.",
+      "image": {
+        "src": "assets/turkey-day-09.jpg",
+        "alt": "Lower Düden Waterfall flowing into the Mediterranean near Antalya",
+        "credit": "Saffron Blaze · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Lower_Duden_Falls.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "stay": {
+        "name": "Antalya · Kaleiçi / Old Town hotel · 1 triple room",
+        "totalRange": "₹9,750–12,750 total/night",
+        "perPersonRange": "₹3,250–4,250 pp"
+      },
+      "transport": {
+        "mode": "Antalya local bus / tram / taxi",
+        "cost": "Included in local-transit estimate"
+      },
+      "activities": [
+        { "name": "Lower Düden waterfall & coastal viewpoint", "icon": "camera" },
+        { "name": "Upper Düden caves", "icon": "mountain" },
+        { "name": "Konyaaltı Beach or cable-car panorama", "icon": "beach" },
+        { "name": "Antalya Old Bazaar & farewell dinner", "icon": "market" }
+      ],
+      "optionalAdventure": {
+        "name": "Tünektepe / Olympos cable-car ride",
+        "cost": "Optional activity; confirm seasonal operation"
+      },
+      "dayCostRange": "₹4,000–7,000 pp"
+    },
+    {
+      "day": 10,
+      "date": "Travel day 10",
+      "city": "Antalya → Istanbul → India",
+      "title": "Return Flights via Istanbul",
+      "summary": "Transfer from Antalya hotel to Antalya Airport (AYT) for the domestic flight to Istanbul (IST). Connect to international flights back to Delhi/Lucknow for two travelers and Hyderabad for one; allow a suitable connection buffer between tickets.",
+      "image": {
+        "src": "assets/turkey-day-10.jpg",
+        "alt": "Antalya Airport control tower before the return flight",
+        "credit": "Zalasem1 · Wikimedia Commons",
+        "source": "https://commons.wikimedia.org/wiki/File:Control_tower_at_the_airport_in_Antalya.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "stay": {
+        "name": "Checkout · no hotel night",
+        "totalRange": "—",
+        "perPersonRange": "—"
+      },
+      "transport": {
+        "mode": "AYT → IST domestic flight + international connections",
+        "cost": "Domestic fare in airfare estimate; international fare estimated by origin"
+      },
+      "activities": [
+        { "name": "Transfer to Antalya Airport (AYT)", "icon": "walk" },
+        { "name": "Domestic flight to Istanbul (IST)", "icon": "plane" },
+        { "name": "Connect to DEL/LKO and HYD return flights", "icon": "plane" }
+      ],
+      "optionalAdventure": null,
+      "dayCostRange": "Airfares estimated separately"
+    }
+  ],
+  "budget": {
+    "perPersonLand": {
+      "min": 79500,
+      "max": 109500,
+      "label": "₹79,500 – ₹1,09,500"
+    },
+    "breakdown": [
+      {
+        "category": "Domestic Flights",
+        "min": 9000,
+        "max": 13000,
+        "note": "IST → NAV/ASR + AYT → IST (~$110–$155 pp)"
+      },
+      {
+        "category": "Accommodation (8 hotel nights + 1 sleeper-bus night)",
+        "min": 22000,
+        "max": 28000,
+        "note": "Triple-room hotels split 3 ways; overnight VIP bus saves one hotel night (~$265–$335 pp)"
+      },
+      {
+        "category": "Intercity Transport & Airport Transfers",
+        "min": 6500,
+        "max": 8500,
+        "note": "IST shuttle, Cappadocia–Denizli sleeper bus, Denizli–Antalya transfer (~$80–$100 pp)"
+      },
+      {
+        "category": "Activities & Entry Passes",
+        "min": 22000,
+        "max": 30000,
+        "note": "Balloon (~$150–$220), Istanbul entries, Pamukkale and ATV (~$265–$360 pp total)"
+      },
+      {
+        "category": "Food & Local Metro / Tram",
+        "min": 14000,
+        "max": 18000,
+        "note": "Meals, Istanbulkart, and local transport (~$170–$215 pp)"
+      },
+      {
+        "category": "Turkey Visa & Travel Insurance",
+        "min": 6000,
+        "max": 12000,
+        "note": "Visa route and cover vary by traveler (~$70–$145 pp)"
+      }
+    ],
+    "flightEstimates": {
+      "DEL": {
+        "label": "Delhi (DEL)",
+        "travelers": 2,
+        "min": 42000,
+        "max": 52000,
+        "route": "DEL → IST · return via IST"
+      },
+      "LKO": {
+        "label": "Lucknow (LKO)",
+        "travelers": 2,
+        "min": 42000,
+        "max": 52000,
+        "route": "LKO → IST · return via IST"
+      },
+      "HYD": {
+        "label": "Hyderabad (HYD)",
+        "travelers": 1,
+        "min": 42000,
+        "max": 52000,
+        "route": "HYD → IST · return via IST"
+      }
+    },
+    "optionalAddons": []
+  },
+  "comparison": {
+    "durationLabel": "10 Days",
+    "pace": "Active & Scenic",
+    "vibe": "Heritage + Valleys + Mediterranean",
+    "highlight": "Istanbul, Cappadocia balloons, Pamukkale & Antalya",
+    "bestFor": "First Turkey trip with a mix of culture, landscapes, and coast"
+  },
+  "logistics": {
+    "flights": [
+      {
+        "origin": "Delhi / Lucknow (2 travelers)",
+        "route": "DEL or LKO → Istanbul (IST) · return AYT → IST → DEL/LKO",
+        "note": "Compare DEL and LKO fares for the two-person group; book the Antalya–Istanbul domestic sector with enough time before the international connection."
+      },
+      {
+        "origin": "Hyderabad (1 traveler)",
+        "route": "HYD → Istanbul (IST) · return AYT → IST → HYD",
+        "note": "Coordinate arrival windows so all three can share the airport transfer and triple room; confirm connection protection if booking separate tickets."
+      }
+    ],
+    "stays": [
+      {
+        "area": "Istanbul · Sultanahmet / Karaköy (Days 1–3)",
+        "type": "Hotel · one triple room",
+        "range": "₹7,500–9,000 total/night (₹2,500–3,000 pp)"
+      },
+      {
+        "area": "Cappadocia · Göreme (Days 4–5)",
+        "type": "Cave hotel · triple cave suite",
+        "range": "₹9,000–10,500 total/night (₹3,000–3,500 pp); take overnight bus on Day 6"
+      },
+      {
+        "area": "Pamukkale (Day 7)",
+        "type": "Hotel · one triple room",
+        "range": "₹6,000–7,500 total/night (₹2,000–2,500 pp)"
+      },
+      {
+        "area": "Antalya · Kaleiçi / Old Town (Days 8–9)",
+        "type": "Hotel · one triple room",
+        "range": "₹9,750–12,750 total/night (₹3,250–4,250 pp)"
+      }
+    ],
+    "entry": {
+      "visa": "Indian citizens holding a valid US, UK, Schengen, or Ireland visa / residence permit may qualify for a Turkey e-Visa (about $43); otherwise apply for a sticker visa through Gateway International in Delhi or Hyderabad. Verify current eligibility and requirements on the official Turkish e-Visa site before booking.",
+      "sim": "Buy a Turkcell or Vodafone tourist eSIM / physical SIM on arrival. IMEI registration generally matters for stays longer than 120 days; confirm current rules with the provider.",
+      "insurance": "Budget for travel insurance and confirm it covers balloon rides, ATV / quad biking, and any other planned adventure activities."
+    },
+    "faq": [
+      {
+        "q": "What is the estimated total including international flights?",
+        "a": "The provided estimate is ₹1,21,500–₹1,61,500 per person (~$1,460–$1,930), combining ₹79,500–₹1,09,500 land costs with international flights estimated at ₹42,000–₹52,000 per person."
+      },
+      {
+        "q": "How should we handle currency and payments?",
+        "a": "Turkey uses Turkish lira (TRY). Carry some USD/EUR to exchange at reputable city exchange offices, compare rates before exchanging, and use a zero-forex Niyo / Scapia card where accepted."
+      },
+      {
+        "q": "How do we get around Istanbul?",
+        "a": "Use Istanbulkart for trams (including T1), metro, and public ferries. Check current card-sharing and fare rules before relying on one card for all three travelers."
+      },
+      {
+        "q": "What if the Cappadocia balloon is cancelled?",
+        "a": "Book the balloon for Day 5 and keep Day 6 morning flexible as a weather-cancellation backup before the sunset ATV tour and overnight bus."
+      },
+      {
+        "q": "Can the Cappadocia–Pamukkale segment be flown?",
+        "a": "The plan uses an overnight VIP bus to Denizli/Pamukkale. A flight via Istanbul to Denizli is an alternative, but check schedules and door-to-door timing before choosing it."
+      }
+    ]
+  },
+  "checklist": [
+    "Check passport validity (6+ months), Turkey e-Visa / sticker-visa eligibility, and carry the approved visa / printout",
+    "Book travel insurance covering balloon flights, ATV rides, and planned activities",
+    "Book international flights for 2 travelers from Delhi/Lucknow and 1 from Hyderabad via Istanbul",
+    "Book IST → NAV/ASR and AYT → IST domestic flights with a safe international connection buffer",
+    "Reserve triple rooms in Istanbul, Göreme, Pamukkale, and Antalya; book the overnight VIP sleeper bus for Day 6",
+    "Pre-book the Cappadocia balloon for Day 5 and retain Day 6 morning as a weather backup",
+    "Pack modest attire, headscarf, and socks for mosque visits; remove shoes where required",
+    "Pack a layered windproof jacket for early Cappadocia balloon mornings",
+    "Bring comfortable grip walking shoes for cobblestones, trails, and Hierapolis",
+    "Pack swimwear and a quick-dry towel for Cleopatra's Pool and Konyaaltı Beach",
+    "Bring a Type C / F European adapter, 20,000mAh power bank, and offline maps",
+    "Arrange INR → USD/EUR cash and a zero-forex card; install BiTaksi / Uber and set up a local eSIM"
+  ],
+  "suggestions": []
+}
