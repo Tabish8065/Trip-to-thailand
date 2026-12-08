@@ -149,5 +149,14 @@
     "Verify passport validity (6+ months) & entry rules",
     "Buy travel insurance & eSIM",
     "Pre-book key day tour / boat trip"
+  ],
+  "suggestions": [
+    {
+      "id": "example-1",
+      "author": "Planner",
+      "category": "Tip",
+      "text": "Example suggestion — new suggestions committed from the site get appended here.",
+      "addedAt": "2026-12-08"
+    }
   ]
 }

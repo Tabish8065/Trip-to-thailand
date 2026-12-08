@@ -88,6 +88,7 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
       <a href="#budget" class="hover:text-teal">Budget</a>
       <a href="#compare" class="hover:text-teal">Compare</a>
       <a href="#logistics" class="hover:text-teal">Travel Info</a>
+      <a href="#suggestions" class="hover:text-teal">Suggestions</a>
     </nav>
     <div class="motion-wrap">
       <button id="motionBtn" type="button" class="rounded-lg border border-teal/15 bg-white px-3 py-2 text-xs font-bold text-teal hover:border-teal">Motion: On</button>
@@ -359,6 +360,81 @@ section[id]{scroll-margin-top:var(--anchor-offset,180px)}
     <div id="checks" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
   </section>
 
+  <section id="suggestions" class="no-print rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Collaborate &amp; customize</p>
+        <h2 class="mt-1 text-3xl font-extrabold text-teal">Trip suggestions</h2>
+        <p class="mt-1 text-xs text-teal/65">Stored in <code id="suggestionFileLabel" class="rounded bg-sand px-1.5 py-0.5 font-bold text-teal">itineraries/*.json</code> · Save locally as a draft or commit directly to GitHub.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="ghAuthBadge" class="rounded-full border border-teal/15 bg-sand px-3 py-1.5 text-xs font-bold text-teal">GitHub: Not connected</span>
+        <button id="toggleGhAuthBtn" type="button" class="rounded-full border border-teal/25 bg-white px-3.5 py-1.5 text-xs font-bold text-teal hover:border-teal">Connect GitHub Token</button>
+      </div>
+    </div>
+
+    <div id="ghAuthPanel" class="mt-4 hidden rounded-2xl border border-teal/15 bg-sand p-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="max-w-2xl space-y-1">
+          <b class="text-sm text-teal">Owner GitHub API Sync (Option 2)</b>
+          <p class="text-xs leading-relaxed text-teal/75">Paste a GitHub Fine-Grained Personal Access Token scoped only to <b id="ghRepoLabel">Tabish8065/Trip-to-thailand</b> with <b>Contents: Read and write</b>. The token stays only in your browser and is never committed to the repository.</p>
+        </div>
+        <button id="closeGhAuthBtn" type="button" class="rounded-lg border border-teal/20 bg-white px-2.5 py-1 text-xs font-bold text-teal">Close</button>
+      </div>
+      <form id="ghTokenForm" class="mt-3 flex flex-wrap items-center gap-2.5">
+        <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" class="min-w-[240px] flex-1 rounded-xl border border-teal/20 bg-white px-3.5 py-2 text-xs text-teal outline-none focus:border-teal">
+        <label class="flex items-center gap-1.5 text-xs font-semibold text-teal/80">
+          <input id="ghRememberToken" type="checkbox" class="accent-coral">
+          Remember on this device
+        </label>
+        <button type="submit" class="rounded-xl bg-teal px-4 py-2 text-xs font-bold text-white hover:brightness-110">Connect</button>
+        <button id="ghDisconnectBtn" type="button" class="hidden rounded-xl border border-coral/30 bg-white px-3 py-2 text-xs font-bold text-coral hover:bg-coral/5">Disconnect</button>
+      </form>
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-12">
+      <div class="space-y-3 lg:col-span-7">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-teal/75">Saved suggestions (<span id="suggestionCount">0</span>)</h3>
+          <button id="copyUpdatedJsonBtn" type="button" class="rounded-lg border border-teal/20 bg-sand px-3 py-1.5 text-xs font-bold text-teal hover:border-teal">Copy Updated JSON</button>
+        </div>
+        <div id="suggestionList" class="space-y-2.5"></div>
+      </div>
+
+      <form id="suggestionForm" class="space-y-3 rounded-2xl bg-sand p-5 lg:col-span-5">
+        <h3 class="text-base font-extrabold text-teal">Add a new suggestion</h3>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label for="sugAuthor" class="mb-1 block text-[11px] font-bold uppercase text-teal/70">Your name</label>
+            <input id="sugAuthor" type="text" placeholder="e.g. Tabish" maxlength="40" class="w-full rounded-xl border border-teal/20 bg-white px-3 py-2 text-xs font-semibold text-teal outline-none focus:border-teal">
+          </div>
+          <div>
+            <label for="sugCategory" class="mb-1 block text-[11px] font-bold uppercase text-teal/70">Category</label>
+            <select id="sugCategory" class="w-full rounded-xl border border-teal/20 bg-white px-3 py-2 text-xs font-semibold text-teal outline-none focus:border-teal">
+              <option value="Activity">Activity</option>
+              <option value="Food & Cafe">Food &amp; Cafe</option>
+              <option value="Stay">Stay</option>
+              <option value="Transport / Tip">Transport / Tip</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="sugText" class="mb-1 block text-[11px] font-bold uppercase text-teal/70">Suggestion</label>
+          <textarea id="sugText" rows="3" required placeholder="e.g. Add Train Street cafe stop on Day 1 evening in Hanoi" maxlength="400" class="w-full rounded-xl border border-teal/20 bg-white px-3 py-2 text-xs text-teal outline-none focus:border-teal"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="commitSuggestionBtn" type="submit" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-coral px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110">
+            <i data-lucide="git-commit-horizontal" class="h-4 w-4"></i> Add &amp; Commit to JSON
+          </button>
+          <button id="saveDraftBtn" type="button" class="rounded-xl border border-teal/25 bg-white px-3.5 py-2.5 text-xs font-bold text-teal hover:border-teal">
+            Save Draft
+          </button>
+        </div>
+        <div id="suggestionStatus" class="hidden rounded-xl border px-3 py-2 text-xs"></div>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <footer class="border-t border-teal/10 py-8 text-center text-xs text-teal/55">
@@ -380,7 +456,8 @@ const state = {
   mapLayers: [],
   baseLayers: {},
   activeMapStyle: 'satellite',
-  planeAnimations: []
+  planeAnimations: [],
+  github: { owner: 'Tabish8065', repo: 'Trip-to-thailand', branch: 'main' }
 };
 
 const money = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
@@ -956,6 +1033,191 @@ function renderChecklist() {
   updateProgress();
 }
 
+const GH_TOKEN_KEY = 'trip_planner_gh_token';
+
+function getGhToken() {
+  try {
+    return sessionStorage.getItem(GH_TOKEN_KEY) || localStorage.getItem(GH_TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function setGhToken(token, remember) {
+  try {
+    sessionStorage.removeItem(GH_TOKEN_KEY);
+    localStorage.removeItem(GH_TOKEN_KEY);
+    if (!token) return;
+    if (remember) localStorage.setItem(GH_TOKEN_KEY, token);
+    else sessionStorage.setItem(GH_TOKEN_KEY, token);
+  } catch {}
+}
+
+function getDraftSuggestions(tripId) {
+  try {
+    return JSON.parse(localStorage.getItem(`trip_draft_suggestions_${tripId}`) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function setDraftSuggestions(tripId, drafts) {
+  try {
+    localStorage.setItem(`trip_draft_suggestions_${tripId}`, JSON.stringify(drafts));
+  } catch {}
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function showSuggestionStatus(msg, tone = 'info') {
+  const el = document.getElementById('suggestionStatus');
+  el.classList.remove('hidden', 'border-teal/20', 'bg-white', 'text-teal', 'border-coral/40', 'bg-coral/10', 'text-coral', 'border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+  if (tone === 'error') el.classList.add('border-coral/40', 'bg-coral/10', 'text-coral');
+  else if (tone === 'success') el.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+  else el.classList.add('border-teal/20', 'bg-white', 'text-teal');
+  el.innerHTML = msg;
+}
+
+function renderGhAuthState() {
+  const token = getGhToken();
+  const badge = document.getElementById('ghAuthBadge');
+  const toggleBtn = document.getElementById('toggleGhAuthBtn');
+  const disconnectBtn = document.getElementById('ghDisconnectBtn');
+  document.getElementById('ghRepoLabel').textContent = `${state.github.owner}/${state.github.repo}`;
+  if (token) {
+    badge.textContent = `GitHub: Connected (${state.github.owner})`;
+    badge.className = 'rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800';
+    toggleBtn.textContent = 'Token Settings';
+    disconnectBtn.classList.remove('hidden');
+  } else {
+    badge.textContent = 'GitHub: Not connected';
+    badge.className = 'rounded-full border border-teal/15 bg-sand px-3 py-1.5 text-xs font-bold text-teal';
+    toggleBtn.textContent = 'Connect GitHub Token';
+    disconnectBtn.classList.add('hidden');
+  }
+}
+
+function buildCleanTripJson(trip, extraDrafts = []) {
+  const clone = { ...trip };
+  delete clone._file;
+  clone.suggestions = [...(trip.suggestions || []), ...extraDrafts];
+  return JSON.stringify(clone, null, 2) + '\n';
+}
+
+async function mutateRepoSuggestions(mutatorFn, commitMessage) {
+  const token = getGhToken();
+  if (!token) {
+    document.getElementById('ghAuthPanel').classList.remove('hidden');
+    document.getElementById('ghTokenInput').focus();
+    showSuggestionStatus('Connect a GitHub Personal Access Token above to commit directly to the JSON file.', 'info');
+    return null;
+  }
+
+  const t = getTrip();
+  const { owner, repo, branch } = state.github;
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/itineraries/${t._file}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json'
+  };
+
+  showSuggestionStatus(`Syncing with <code>itineraries/${esc(t._file)}</code> on GitHub…`);
+
+  const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: 'no-store' });
+  if (!getRes.ok) {
+    const errBody = await getRes.json().catch(() => ({}));
+    throw new Error(errBody.message || `GitHub GET failed (${getRes.status})`);
+  }
+  const fileData = await getRes.json();
+  const parsed = JSON.parse(base64ToUtf8(fileData.content));
+  parsed.suggestions = Array.isArray(parsed.suggestions) ? parsed.suggestions : [];
+
+  const updatedSuggestions = mutatorFn(parsed.suggestions);
+  parsed.suggestions = updatedSuggestions;
+
+  const putRes = await fetch(apiUrl, {
+    method: 'PUT',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: commitMessage,
+      content: utf8ToBase64(JSON.stringify(parsed, null, 2) + '\n'),
+      sha: fileData.sha,
+      branch
+    })
+  });
+
+  if (!putRes.ok) {
+    const errBody = await putRes.json().catch(() => ({}));
+    throw new Error(errBody.message || `GitHub PUT failed (${putRes.status})`);
+  }
+
+  const putData = await putRes.json();
+  t.suggestions = parsed.suggestions;
+  return putData;
+}
+
+function renderSuggestions() {
+  const t = getTrip();
+  const repoItems = Array.isArray(t.suggestions) ? t.suggestions : [];
+  const drafts = getDraftSuggestions(t.id);
+  const total = repoItems.length + drafts.length;
+  const hasToken = Boolean(getGhToken());
+
+  document.getElementById('suggestionFileLabel').textContent = `itineraries/${t._file || t.id + '.json'}`;
+  document.getElementById('suggestionCount').textContent = total;
+  renderGhAuthState();
+
+  const listEl = document.getElementById('suggestionList');
+  if (!total) {
+    listEl.innerHTML = `<div class="rounded-2xl border border-dashed border-teal/20 bg-sand/50 p-5 text-center text-xs text-teal/70">No suggestions saved in this itinerary JSON yet. Add one on the right!</div>`;
+    return;
+  }
+
+  const repoHtml = repoItems.map(item => `
+    <article class="rounded-2xl border border-teal/10 bg-sand/60 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-teal px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">${esc(item.category || 'Tip')}</span>
+          <b class="text-xs text-teal">${esc(item.author || 'Traveler')}</b>
+          <span class="text-[11px] text-teal/55">${esc(item.addedAt || '')}</span>
+        </div>
+        ${hasToken ? `<button type="button" data-delete-repo-sug="${esc(item.id)}" class="text-[11px] font-bold text-coral hover:underline">Remove</button>` : '<span class="text-[10px] font-bold uppercase text-teal/50">In JSON</span>'}
+      </div>
+      <p class="mt-2 text-sm leading-relaxed text-teal">${esc(item.text)}</p>
+    </article>
+  `).join('');
+
+  const draftHtml = drafts.map(item => `
+    <article class="rounded-2xl border border-dashed border-coral/40 bg-coral/5 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-coral px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white">${esc(item.category || 'Tip')}</span>
+          <b class="text-xs text-teal">${esc(item.author || 'Traveler')}</b>
+          <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-coral">Local draft</span>
+        </div>
+        <div class="flex items-center gap-2">
+          ${hasToken ? `<button type="button" data-push-draft="${esc(item.id)}" class="text-[11px] font-bold text-teal hover:underline">Commit to JSON</button>` : ''}
+          <button type="button" data-delete-draft="${esc(item.id)}" class="text-[11px] font-bold text-coral hover:underline">Discard</button>
+        </div>
+      </div>
+      <p class="mt-2 text-sm leading-relaxed text-teal">${esc(item.text)}</p>
+    </article>
+  `).join('');
+
+  listEl.innerHTML = repoHtml + draftHtml;
+}
+
 function selectTrip(id) {
   if (!state.tripsById[id]) return;
   state.selectedId = id;
@@ -969,6 +1231,7 @@ function selectTrip(id) {
   renderComparisonTable();
   renderPanel();
   renderChecklist();
+  renderSuggestions();
   updateMap();
 }
 
@@ -1014,12 +1277,15 @@ async function bootstrap() {
     const manifestRes = await fetch('itineraries/manifest.json');
     if (!manifestRes.ok) throw new Error('Manifest failed');
     const manifest = await manifestRes.json();
+    if (manifest.github) state.github = { ...state.github, ...manifest.github };
 
     const loaded = await Promise.all(
       (manifest.trips || []).map(async file => {
         const res = await fetch(`itineraries/${file}`);
         if (!res.ok) throw new Error(`Failed loading ${file}`);
-        return res.json();
+        const data = await res.json();
+        data._file = file;
+        return data;
       })
     );
 
@@ -1038,6 +1304,7 @@ async function bootstrap() {
     renderComparisonTable();
     renderPanel();
     renderChecklist();
+    renderSuggestions();
     if (window.L) initMap();
     observe();
     updateOffset();
@@ -1124,6 +1391,141 @@ document.getElementById('motionBtn').onclick = e => {
 document.getElementById('printPdfBtn').onclick = () => window.print();
 document.getElementById('heroPdfBtn').onclick = () => window.print();
 document.getElementById('copySummaryBtn').onclick = copyItineraryText;
+
+document.getElementById('toggleGhAuthBtn').onclick = () => {
+  document.getElementById('ghAuthPanel').classList.toggle('hidden');
+};
+
+document.getElementById('closeGhAuthBtn').onclick = () => {
+  document.getElementById('ghAuthPanel').classList.add('hidden');
+};
+
+document.getElementById('ghTokenForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const val = document.getElementById('ghTokenInput').value.trim();
+  if (!val) return;
+  const remember = document.getElementById('ghRememberToken').checked;
+  setGhToken(val, remember);
+  document.getElementById('ghTokenInput').value = '';
+  document.getElementById('ghAuthPanel').classList.add('hidden');
+  renderSuggestions();
+  showSuggestionStatus('GitHub token connected for this session. Ready to commit suggestions to JSON!', 'success');
+});
+
+document.getElementById('ghDisconnectBtn').onclick = () => {
+  setGhToken('', false);
+  renderSuggestions();
+  showSuggestionStatus('GitHub token cleared from browser.', 'info');
+};
+
+function readSuggestionForm() {
+  const text = document.getElementById('sugText').value.trim();
+  if (!text) return null;
+  const author = document.getElementById('sugAuthor').value.trim() || 'Traveler';
+  const category = document.getElementById('sugCategory').value;
+  return {
+    id: 'sug-' + Date.now().toString(36),
+    author,
+    category,
+    text,
+    addedAt: new Date().toISOString().slice(0, 10)
+  };
+}
+
+document.getElementById('saveDraftBtn').onclick = () => {
+  const entry = readSuggestionForm();
+  if (!entry) return;
+  const t = getTrip();
+  const drafts = getDraftSuggestions(t.id);
+  drafts.push(entry);
+  setDraftSuggestions(t.id, drafts);
+  document.getElementById('sugText').value = '';
+  renderSuggestions();
+  showSuggestionStatus('Saved as a local draft in your browser.', 'success');
+};
+
+document.getElementById('suggestionForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const entry = readSuggestionForm();
+  if (!entry) return;
+  const t = getTrip();
+  const btn = document.getElementById('commitSuggestionBtn');
+  btn.disabled = true;
+  try {
+    const res = await mutateRepoSuggestions(
+      list => [...list, entry],
+      `Add suggestion to ${t.id} via Trip Planner`
+    );
+    if (!res) return;
+    document.getElementById('sugText').value = '';
+    renderSuggestions();
+    const url = res.commit?.html_url;
+    showSuggestionStatus(
+      `Committed to <code>itineraries/${esc(t._file)}</code>! ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="font-bold underline">View commit ↗</a>` : ''}`,
+      'success'
+    );
+  } catch (err) {
+    showSuggestionStatus(`Commit failed: ${esc(err.message)}`, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('suggestionList').addEventListener('click', async e => {
+  const t = getTrip();
+  const discardBtn = e.target.closest('[data-delete-draft]');
+  if (discardBtn) {
+    const id = discardBtn.dataset.deleteDraft;
+    setDraftSuggestions(t.id, getDraftSuggestions(t.id).filter(x => x.id !== id));
+    renderSuggestions();
+    return;
+  }
+
+  const pushBtn = e.target.closest('[data-push-draft]');
+  if (pushBtn) {
+    const id = pushBtn.dataset.pushDraft;
+    const drafts = getDraftSuggestions(t.id);
+    const entry = drafts.find(x => x.id === id);
+    if (!entry) return;
+    try {
+      const res = await mutateRepoSuggestions(
+        list => [...list, entry],
+        `Commit draft suggestion to ${t.id} via Trip Planner`
+      );
+      if (!res) return;
+      setDraftSuggestions(t.id, drafts.filter(x => x.id !== id));
+      renderSuggestions();
+      showSuggestionStatus(`Draft committed to <code>itineraries/${esc(t._file)}</code>!`, 'success');
+    } catch (err) {
+      showSuggestionStatus(`Commit failed: ${esc(err.message)}`, 'error');
+    }
+    return;
+  }
+
+  const delRepoBtn = e.target.closest('[data-delete-repo-sug]');
+  if (delRepoBtn) {
+    const id = delRepoBtn.dataset.deleteRepoSug;
+    try {
+      const res = await mutateRepoSuggestions(
+        list => list.filter(x => x.id !== id),
+        `Remove suggestion from ${t.id} via Trip Planner`
+      );
+      if (!res) return;
+      renderSuggestions();
+      showSuggestionStatus(`Removed suggestion from <code>itineraries/${esc(t._file)}</code>.`, 'success');
+    } catch (err) {
+      showSuggestionStatus(`Delete failed: ${esc(err.message)}`, 'error');
+    }
+  }
+});
+
+document.getElementById('copyUpdatedJsonBtn').onclick = () => {
+  const t = getTrip();
+  const text = buildCleanTripJson(t, getDraftSuggestions(t.id));
+  navigator.clipboard?.writeText(text).then(() => {
+    showSuggestionStatus(`Copied full JSON for <code>itineraries/${esc(t._file)}</code> to clipboard.`, 'success');
+  }).catch(() => {});
+};
 
 bootstrap();
 </script>

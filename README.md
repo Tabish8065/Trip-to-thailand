@@ -9,7 +9,7 @@ Interactive static travel planner powered by separate per-trip JSON files in `it
 - `itineraries/_template.json` — Reusable template for adding new trips.
 - `itineraries/vietnam-5d.json` — Vietnam (5 Days: Hanoi → Ha Long → Ninh Binh → Da Nang → Ba Na Hills).
 - `itineraries/thailand-phuket-krabi-5d.json` — Thailand (5 Days: Krabi → Phuket).
-- `itineraries/thailand-bkk-pattaya-phuket-7d.json` — Thailand (7 Days: Bangkok → Pattaya → Phuket).
+- `itineraries/thailand-bkk-pattaya-phuket-6d.json` — Thailand (6 Days: Bangkok → Pattaya → Phuket · No Temples).
 - `itineraries/thailand-bkk-pattaya-5d.json` — Thailand (5 Days: Bangkok → Pattaya).
 - `backdrop.png`, `assets/backdrop-vietnam.jpg`, `assets/backdrop-bangkok.jpg` — Destination hero backdrops.
 

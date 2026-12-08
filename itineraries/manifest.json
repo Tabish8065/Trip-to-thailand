@@ -1,9 +1,14 @@
 {
   "defaultTripId": "vietnam-5d",
+  "github": {
+    "owner": "Tabish8065",
+    "repo": "Trip-to-thailand",
+    "branch": "main"
+  },
   "trips": [
     "vietnam-5d.json",
     "thailand-phuket-krabi-5d.json",
-    "thailand-bkk-pattaya-phuket-7d.json",
+    "thailand-bkk-pattaya-phuket-6d.json",
     "thailand-bkk-pattaya-5d.json"
   ]
 }
