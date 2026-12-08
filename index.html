@@ -1,66 +1,1131 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f3d3e"><title>My Trip Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{teal:'#0f3d3e',coral:'#e86a48',sand:'#fbf7f0',gold:'#e0a458'}}}};</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<title>My Trip Planner · Vietnam &amp; Thailand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      colors: { teal: '#0f3d3e', coral: '#e86a48', sand: '#fbf7f0', gold: '#e0a458' }
+    }
+  }
+};
+</script>
 <style>
-:root{--teal:#0f3d3e;--coral:#e86a48;--sand:#fbf7f0;--gold:#e0a458}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425}
-.hero-bg{animation:slow-pan 26s ease-in-out infinite alternate}@keyframes slow-pan{to{transform:scale(1.12) translate(-1%,-1%)}}.route-dash{stroke-dasharray:9 11;animation:route-flow 2s linear infinite}@keyframes route-flow{to{stroke-dashoffset:-36}}.float-icon{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
-.reveal{opacity:0;transform:translateY(14px);transition:.5s}.reveal.visible{opacity:1;transform:none}.day-card{background:white;border:1px solid #0f3d3e1c;border-radius:1.3rem;box-shadow:0 8px 24px #0f3d3e0d}.day-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px #0f3d3e18}.transfer-box{border-left:3px solid var(--coral);background:var(--sand);border-radius:.5rem}.optional{display:flex;justify-content:space-between;align-items:center;padding:.82rem;border:1px solid #0f3d3e20;border-radius:.85rem;background:var(--sand);font-size:.84rem;cursor:pointer}
-.trip-picker{position:sticky;top:64px;z-index:900;background:#fbf7f0f7;backdrop-filter:blur(12px);border-bottom:1px solid #0f3d3e20}.trip-strip{display:flex;gap:.55rem;overflow-x:auto;padding:.35rem 0 .7rem}.trip-tab,.day-tab,.info-tab,.city-btn,.map-view-btn,.map-style-btn{border:1px solid #0f3d3e2b;border-radius:999px;padding:.58rem .88rem;font-size:.78rem;font-weight:800;color:var(--teal);background:white;white-space:nowrap}.trip-tab{flex:0 0 auto}.trip-tab.active,.day-tab.active,.info-tab.active,.city-btn.active,.map-view-btn.active,.map-style-btn.active{background:var(--teal);color:white}
-#tripMap{height:clamp(400px,54vw,620px);width:100%;border-radius:1.15rem;background:#dcefeb}.leaflet-container{font-family:Inter,system-ui,sans-serif}.leaflet-tooltip{font-family:Inter,system-ui,sans-serif;font-weight:700;color:var(--teal)}.site-pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid white;border-radius:50%;box-shadow:0 3px 12px #0f3d3e55;font-size:16px}.check-item{display:flex;gap:.7rem;padding:.83rem;border-radius:.9rem;background:#ffffff18;font-size:.84rem}body.motion-paused *{animation-play-state:paused!important}
-section[id]{scroll-margin-top:var(--anchor-offset,180px)}@media(max-width:640px){#tripMap{height:460px}.header-nav{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-.archive-icon{width:38px;height:38px;border-radius:12px;border:1px solid #0f3d3e20;background:white;display:grid;place-items:center;color:var(--teal);transition:.18s}.archive-icon:hover{background:var(--teal);color:white}.archive-icon svg{width:19px;height:19px}.motion-wrap{display:flex;align-items:center;gap:.5rem}
+:root{--teal:#0f3d3e;--coral:#e86a48;--sand:#fbf7f0;--gold:#e0a458}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--sand);color:#162425}
+.hero-bg{animation:slow-pan 26s ease-in-out infinite alternate;transition:opacity .45s ease}
+@keyframes slow-pan{to{transform:scale(1.1) translate(-1%,-1%)}}
+.route-dash{stroke-dasharray:8 10;animation:route-flow 2.2s linear infinite}
+@keyframes route-flow{to{stroke-dashoffset:-36}}
+.float-icon{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.visible{opacity:1;transform:none}
+.day-card{background:#fff;border:1px solid #0f3d3e1c;border-radius:1.35rem;box-shadow:0 8px 24px #0f3d3e0d;transition:transform .2s ease,box-shadow .2s ease}
+.day-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #0f3d3e18}
+.transfer-box{border-left:3px solid var(--coral);background:var(--sand);border-radius:.6rem}
+.stay-box{border-left:3px solid var(--teal);background:#0f3d3e08;border-radius:.6rem}
+.adventure-box{border:1px dashed #e0a458aa;background:#e0a45814;border-radius:.8rem}
+.optional{display:flex;justify-content:space-between;align-items:center;padding:.82rem;border:1px solid #0f3d3e20;border-radius:.85rem;background:var(--sand);font-size:.84rem;cursor:pointer;transition:border-color .15s}
+.optional:hover{border-color:var(--coral)}
+.trip-picker{position:sticky;top:64px;z-index:900;background:#fbf7f0f5;backdrop-filter:blur(12px);border-bottom:1px solid #0f3d3e20}
+.trip-strip{display:flex;gap:.55rem;overflow-x:auto;padding:.35rem 0 .65rem;scrollbar-width:thin}
+.trip-tab,.day-tab,.info-tab,.city-btn,.map-view-btn,.map-style-btn,.mode-btn{border:1px solid #0f3d3e2b;border-radius:999px;padding:.52rem .88rem;font-size:.77rem;font-weight:700;color:var(--teal);background:#fff;white-space:nowrap;transition:all .15s;cursor:pointer}
+.trip-tab{flex:0 0 auto}
+.trip-tab:hover,.day-tab:hover,.info-tab:hover,.city-btn:hover,.map-view-btn:hover,.map-style-btn:hover,.mode-btn:hover{border-color:var(--teal)}
+.trip-tab.active,.day-tab.active,.info-tab.active,.city-btn.active,.map-view-btn.active,.map-style-btn.active,.mode-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+#tripMap{height:clamp(420px,55vw,620px);width:100%;border-radius:1.15rem;background:#0a252a}
+.leaflet-container{font-family:Inter,system-ui,sans-serif}
+.leaflet-tooltip{font-family:Inter,system-ui,sans-serif;font-weight:700;color:var(--teal);border-radius:8px;border:1px solid #0f3d3e22;box-shadow:0 4px 12px #0002}
+.site-pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;box-shadow:0 4px 12px #07191866;font-size:15px}
+.plane-marker{display:flex;align-items:center;justify-content:center;width:28px;height:28px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+.check-item{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem;border-radius:.9rem;background:#ffffff16;font-size:.84rem;cursor:pointer;transition:background .15s}
+.check-item:hover{background:#ffffff24}
+body.motion-paused *{animation-play-state:paused!important}
+section[id]{scroll-margin-top:var(--anchor-offset,180px)}
+.archive-icon{width:38px;height:38px;border-radius:12px;border:1px solid #0f3d3e20;background:#fff;display:grid;place-items:center;color:var(--teal);transition:.18s}
+.archive-icon:hover{background:var(--teal);color:#fff}
+.archive-icon svg{width:19px;height:19px}
+.motion-wrap{display:flex;align-items:center;gap:.5rem}
+@media(max-width:640px){#tripMap{height:430px}.header-nav{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+@media print{
+  header,.trip-picker,#map,#compare,#export,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  #top{background:#0f3d3e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1.5rem 1rem!important}
+  .hero-bg{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .day-card{break-inside:avoid;box-shadow:none!important;border:1px solid #ccc!important}
+  #budget,#logistics,#checklist{break-inside:avoid;box-shadow:none!important}
+}
 </style>
 </head>
 <body class="antialiased">
-<header class="sticky top-0 z-[1000] border-b border-teal/10 bg-sand/90 backdrop-blur-md"><div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-<a href="#top" class="flex items-center gap-2 font-extrabold text-teal"><span class="grid h-9 w-9 place-items-center rounded-xl bg-teal text-white">TR</span><span class="hidden sm:inline">My Trip Planner</span><span class="sm:hidden">My Trips</span></a>
-<nav class="header-nav hidden items-center gap-5 text-sm font-semibold text-teal/75 md:flex"><a href="#map">Map</a><a href="#itinerary">Itinerary</a><a href="#budget">Budget</a><a href="#logistics">Travel</a></nav>
-<div class="motion-wrap"><button id="motionBtn" class="rounded-lg border border-teal/15 bg-white px-3 py-2 text-xs font-bold text-teal">Motion: On</button><a href="completed-trips.html" id="completedTripsButton" class="archive-icon" aria-label="Open completed trips archive" title="Completed trips"><i data-lucide="user-round"></i></a></div>
-</div></header>
-<section id="destinations" class="trip-picker"><div class="mx-auto max-w-6xl px-4 py-3"><div class="mb-1 flex flex-wrap justify-between gap-2"><div><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-coral">My saved trip plans</p><p class="text-xs text-teal/65">Select a trip to open its full itinerary</p></div><b id="selectedTripName" class="text-xs text-teal">Thailand · Phuket + Bangkok</b></div><div id="tripTabs" class="trip-strip"></div></div></section>
-<section id="top" class="relative isolate overflow-hidden bg-[#0b2b2c] text-white"><img src="backdrop.png" alt="Thailand island scenery" class="hero-bg absolute inset-0 -z-20 h-full w-full object-cover opacity-50"><div class="absolute inset-0 -z-10 bg-gradient-to-br from-teal/90 via-[#124a4c]/75 to-[#0b2b2c]/90"></div><div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12"><div class="space-y-5 lg:col-span-7"><div class="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-yellow-200"><span id="tripDates">Sat 20 – Thu 25 March 2027</span><span class="mx-2">•</span><span>3 travellers</span></div><h1 id="heroTitle" class="text-4xl font-extrabold sm:text-6xl">Thailand, <span class="text-coral">in motion.</span></h1><p id="heroDescription" class="max-w-2xl text-lg text-white/85">Phuket first for islands and adventure, then Bangkok before flying home.</p><div class="flex gap-3"><a href="#itinerary" class="rounded-xl bg-coral px-5 py-3 text-sm font-bold">Open itinerary ↓</a><a href="#budget" class="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold">View budget</a></div><div class="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3"><div class="rounded-xl border border-white/15 bg-black/15 p-3"><small>Hyderabad · 1</small><b id="heroHyd" class="mt-1 block text-lg">₹57,200</b></div><div class="rounded-xl border border-white/15 bg-black/15 p-3"><small>Delhi · 2</small><b id="heroDel" class="mt-1 block text-lg">₹59,900</b></div><div class="col-span-2 rounded-xl border border-white/15 bg-black/15 p-3 sm:col-span-1"><small>Contingency</small><b class="mt-1 block text-lg text-yellow-200">10–15%</b></div></div></div>
-<div class="lg:col-span-5"><div class="relative overflow-hidden rounded-3xl border border-white/20 bg-[#092c30]/85 p-4 shadow-2xl"><svg class="pointer-events-none absolute inset-0 h-full w-full opacity-50" viewBox="0 0 440 280" preserveAspectRatio="none"><defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c6671"/><stop offset="1" stop-color="#092a39"/></linearGradient><pattern id="texture" width="84" height="42" patternUnits="userSpaceOnUse"><path d="M0 20 Q20 9 42 20 T84 20" fill="none" stroke="#b4e1dc" stroke-opacity=".16" stroke-width="1.3"/></pattern></defs><rect width="440" height="280" fill="url(#ocean)"/><rect width="440" height="280" fill="url(#texture)"/></svg><div class="relative"><div class="mb-2 flex justify-between text-xs"><b>The journey</b><span id="widgetRoute" class="text-yellow-200">India → Phuket → Bangkok</span></div><svg viewBox="0 0 440 250" class="w-full"><path d="M54 190 Q140 175 195 163" fill="none" stroke="#e0a458" stroke-width="4"/><path d="M195 163 Q272 119 365 78" fill="none" stroke="#38bdf8" stroke-width="4" class="route-dash"/><path d="M365 78 Q403 66 416 42" fill="none" stroke="#e86a48" stroke-width="4" class="route-dash"/><circle cx="54" cy="190" r="13" fill="#e0a458"/><circle cx="195" cy="163" r="13" fill="#38bdf8"/><circle cx="365" cy="78" r="13" fill="#e86a48"/><text x="36" y="222" fill="white" font-size="12" font-weight="800">INDIA</text><text x="163" y="202" fill="white" font-size="13" font-weight="800">PHUKET · 3N</text><text x="339" y="111" fill="white" font-size="13" font-weight="800">BANGKOK · 2N</text><text x="350" y="42" fill="#e0a458" font-size="11" font-weight="800">HOME</text></svg></div></div></div></div></section>
+
+<header class="sticky top-0 z-[1000] border-b border-teal/10 bg-sand/95 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+    <a href="#top" class="flex items-center gap-2.5 font-extrabold text-teal">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-teal text-white shadow-sm">TR</span>
+      <span class="hidden sm:inline">My Trip Planner</span>
+      <span class="sm:hidden">My Trips</span>
+    </a>
+    <nav class="header-nav hidden items-center gap-5 text-sm font-semibold text-teal/75 md:flex">
+      <a href="#map" class="hover:text-teal">Route Map</a>
+      <a href="#itinerary" class="hover:text-teal">Itinerary</a>
+      <a href="#budget" class="hover:text-teal">Budget</a>
+      <a href="#compare" class="hover:text-teal">Compare</a>
+      <a href="#logistics" class="hover:text-teal">Travel Info</a>
+    </nav>
+    <div class="motion-wrap">
+      <button id="motionBtn" type="button" class="rounded-lg border border-teal/15 bg-white px-3 py-2 text-xs font-bold text-teal hover:border-teal">Motion: On</button>
+      <a href="completed-trips.html" id="completedTripsButton" class="archive-icon" aria-label="Open completed trips archive" title="Completed trips archive">
+        <i data-lucide="user-round"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="destinations" class="trip-picker">
+  <div class="mx-auto max-w-6xl px-4 py-2.5">
+    <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-coral">Choose your adventure</p>
+        <p class="text-xs text-teal/65">Each itinerary loads dynamically from its JSON file</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <b id="selectedTripName" class="text-xs text-teal">Loading itineraries…</b>
+        <span id="tripRoomBadge" class="hidden rounded-full bg-teal/10 px-2.5 py-0.5 text-[11px] font-bold text-teal sm:inline-block">3 travelers · 1 room</span>
+      </div>
+    </div>
+    <div id="tripTabs" class="trip-strip" role="tablist" aria-label="Trip itineraries"></div>
+  </div>
+</section>
+
+<div id="loadError" class="mx-auto mt-6 hidden max-w-4xl rounded-2xl border border-coral/40 bg-white p-6 shadow-sm">
+  <h2 class="text-lg font-extrabold text-coral">Could not load itinerary JSON files</h2>
+  <p class="mt-2 text-sm text-teal/80">Browsers block <code>fetch()</code> requests to local <code>.json</code> files when opening <code>index.html</code> directly via <code>file://</code>. Preview via GitHub Pages or start a quick local server in the repo folder:</p>
+  <pre class="mt-3 overflow-x-auto rounded-xl bg-sand p-3 text-xs text-teal">python -m http.server 8000
+# then open http://localhost:8000</pre>
+</div>
+
+<section id="top" class="relative isolate overflow-hidden bg-[#0b2b2c] text-white">
+  <img id="heroBackdrop" src="backdrop.png" alt="Destination scenery" class="hero-bg absolute inset-0 -z-20 h-full w-full object-cover opacity-50">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-teal/90 via-[#124a4c]/75 to-[#0b2b2c]/92"></div>
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12">
+    <div class="space-y-5 lg:col-span-7">
+      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-yellow-200 backdrop-blur-sm">
+        <span id="tripDates">—</span>
+        <span>•</span>
+        <span id="heroTravelers">3 travelers · 1 shared room</span>
+      </div>
+      <h1 id="heroTitle" class="text-4xl font-extrabold leading-tight sm:text-6xl">
+        Adventure, <span class="text-coral">mapped out.</span>
+      </h1>
+      <p id="heroDescription" class="max-w-2xl text-base text-white/85 sm:text-lg">
+        Loading itinerary details…
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#itinerary" class="rounded-xl bg-coral px-5 py-3 text-sm font-bold text-white shadow-lg shadow-coral/25 transition hover:brightness-110">Open itinerary ↓</a>
+        <a href="#budget" class="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">Budget calculator</a>
+        <button id="heroPdfBtn" type="button" class="rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-bold text-yellow-200 transition hover:bg-white/20">Export PDF</button>
+      </div>
+      <div class="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm">
+          <small class="text-[11px] text-white/70">Land cost / person</small>
+          <b id="heroLandCost" class="mt-1 block text-base sm:text-lg">—</b>
+        </div>
+        <div class="rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm">
+          <small class="text-[11px] text-white/70">Flight plan</small>
+          <b id="heroFlightSplit" class="mt-1 block text-base sm:text-lg">2 DEL/LKO + 1 HYD</b>
+        </div>
+        <div class="col-span-2 rounded-xl border border-white/15 bg-black/20 p-3 backdrop-blur-sm sm:col-span-1">
+          <small class="text-[11px] text-white/70">Trip length</small>
+          <b id="heroDuration" class="mt-1 block text-base text-yellow-200 sm:text-lg">—</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div class="relative overflow-hidden rounded-3xl border border-white/20 bg-[#072125]/90 p-5 shadow-2xl backdrop-blur-md">
+        <div class="mb-2 flex items-center justify-between gap-2 text-xs">
+          <b class="flex items-center gap-1.5 text-white"><span class="inline-block h-2 w-2 rounded-full bg-coral"></span> Globe Flight Arc &amp; Route</b>
+          <span id="widgetRoute" class="truncate text-right text-[11px] font-semibold text-yellow-200">—</span>
+        </div>
+        <svg id="journeySvg" viewBox="0 0 440 260" class="w-full" aria-label="Curved flight route visualization"></svg>
+        <div id="widgetStops" class="mt-2 flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main class="mx-auto max-w-6xl space-y-14 px-4 py-10">
-<section id="map" class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Explore your selected trip</p><h2 class="mt-1 text-3xl font-extrabold text-teal">Flights, stays, food &amp; experiences</h2></div><div class="flex flex-wrap gap-2"><div id="mapViews"><button class="map-view-btn active" data-view="all">Full route</button><button class="map-view-btn" data-view="first">First area</button><button class="map-view-btn" data-view="second">Next area</button></div><div id="mapLayers"><button class="map-style-btn active" data-style="street">Street</button><button class="map-style-btn" data-style="satellite">Satellite</button></div></div></div><div class="rounded-3xl border border-teal/10 bg-white p-2"><div id="tripMap"></div><div class="flex justify-between border-t border-teal/10 px-2 py-2 text-[10px] text-teal/55"><span id="tileAttribution">Street map © OpenStreetMap</span><span>Planning routes; verify live transport.</span></div></div><div id="routeFacts" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div></section>
-<section id="itinerary" class="space-y-5"><p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Selected trip plan</p><h2 class="text-3xl font-extrabold text-teal">Day-by-day itinerary</h2><div id="dayFilters" class="flex gap-2 overflow-x-auto pb-2"></div><div id="dayList" class="grid gap-5 md:grid-cols-2"></div></section>
-<section id="budget" class="rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm"><div class="flex justify-between flex-wrap gap-4"><div><p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Trip costs</p><h2 class="text-3xl font-extrabold text-teal">Per-person budget · INR</h2></div><div id="cityButtons" class="flex gap-2"><button class="city-btn active" data-city="HYD">Hyderabad · 1</button><button class="city-btn" data-city="DEL">Delhi · 2</button></div></div><div class="mt-7 grid gap-8 lg:grid-cols-12"><div id="budgetRows" class="space-y-3 lg:col-span-7"></div><aside class="space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5"><small class="font-bold uppercase text-teal/60">Selected origin · <span id="cityName">Hyderabad</span></small><b id="before" class="block text-4xl text-teal">₹57,200</b><div class="flex justify-between rounded-xl bg-white p-4"><b>Contingency</b><select id="bufferSelect" class="rounded-lg border border-teal/20 px-2"><option value="10">10%</option><option value="12">12%</option><option value="15">15%</option></select></div><div class="flex justify-between border-t border-teal/10 pt-3"><span id="bufferLabel">10% reserve</span><b id="buffer">₹5,720</b></div><div class="flex justify-between border-t border-teal/10 pt-3">Trip + buffer <b id="grand">₹62,920</b></div></aside></div><div id="optionalWrap" class="mt-7 border-t border-teal/10 pt-5"><h3 class="mb-3 font-extrabold text-teal">Thailand optional extras · per person</h3><div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><label class="optional"><span><input class="extra accent-coral" type="checkbox" value="3200"> Muay Thai</span><b>₹3,200</b></label><label class="optional"><span><input class="extra accent-coral" type="checkbox" value="3000"> SkyWalk</span><b>₹3,000</b></label><label class="optional"><span><input class="extra accent-coral" type="checkbox" value="2400"> Jet ski / parasail</span><b>₹2,400</b></label><label class="optional"><span><input class="extra accent-coral" type="checkbox" value="1700"> Night out</span><b>₹1,700</b></label></div></div></section>
-<section id="logistics" class="space-y-5"><p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Trip logistics</p><h2 class="text-3xl font-extrabold text-teal">Payment, flights, stays &amp; entry</h2><div id="tabs" class="flex flex-wrap gap-2"><button class="info-tab active" data-tab="payment">Payment</button><button class="info-tab" data-tab="flights">Flights</button><button class="info-tab" data-tab="stays">Stays</button><button class="info-tab" data-tab="entry">Entry</button></div><div id="panel" class="rounded-3xl border border-teal/10 bg-white p-5"></div></section>
-<section id="poster" class="grid items-center gap-8 rounded-[2rem] border border-teal/10 bg-white p-6 lg:grid-cols-2"><div><p class="text-xs font-extrabold uppercase text-coral">Save or share</p><h2 class="text-3xl font-extrabold text-teal">Trip poster</h2><p class="mt-3 text-sm">The supplied poster illustrates Thailand Phuket–Bangkok.</p><div class="mt-5 flex gap-3"><button id="openPoster" class="rounded-xl bg-teal px-4 py-2.5 text-sm font-bold text-white">View poster</button><a href="itinerary.png" download class="rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white">Download PNG</a></div></div><button id="posterThumb" class="overflow-hidden rounded-2xl border border-teal/15"><img src="itinerary.png" alt="Trip poster" class="w-full"></button></section>
-<section id="checklist" class="rounded-[2rem] bg-teal p-6 text-white"><div class="flex justify-between"><h2 class="text-3xl font-extrabold">Booking checklist</h2><b><span id="checkCount">0</span>/9</b></div><div class="mt-5 h-2 overflow-hidden rounded-full bg-white/15"><div id="progress" class="h-full bg-coral" style="width:0"></div></div><div id="checks" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div></section>
-</main><footer class="border-t border-teal/10 py-8 text-center text-xs text-teal/55">My trip plans · INR planning estimates</footer>
-<div id="posterModal" class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/85 p-4"><div class="relative max-h-[92vh] max-w-4xl overflow-auto rounded-2xl bg-sand p-3"><button id="closePoster" class="sticky top-0 float-right rounded-lg bg-teal px-3 py-2 text-sm font-bold text-white">Close ×</button><img src="itinerary.png" alt="Trip poster" class="max-w-full"></div></div>
+
+  <section id="map" class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Interactive Globe &amp; Route Map</p>
+        <h2 class="mt-1 text-3xl font-extrabold text-teal">Curved flights, stays &amp; adventures</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div id="mapViews" class="flex flex-wrap gap-1.5"></div>
+        <div id="mapLayers" class="flex gap-1.5">
+          <button class="map-style-btn active" data-style="satellite" type="button">Satellite</button>
+          <button class="map-style-btn" data-style="street" type="button">Street</button>
+        </div>
+      </div>
+    </div>
+    <div class="rounded-3xl border border-teal/10 bg-white p-2 shadow-sm">
+      <div id="tripMap"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-teal/10 px-3 py-2 text-[11px] text-teal/65">
+        <span id="tileAttribution">Satellite imagery © Esri · Place labels © CartoDB</span>
+        <div class="flex flex-wrap items-center gap-3 font-semibold">
+          <span>✈️ Curved flight arc</span>
+          <span>🛣️ Road / transfer</span>
+          <span>🛏️ Airbnb stay</span>
+          <span>🚤 Island / adventure</span>
+        </div>
+      </div>
+    </div>
+    <div id="routeFacts" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </section>
+
+  <section id="itinerary" class="space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Selected trip plan</p>
+        <h2 class="text-3xl font-extrabold text-teal">Day-by-day itinerary</h2>
+      </div>
+      <span id="dayCountBadge" class="rounded-full bg-teal/10 px-3 py-1 text-xs font-extrabold text-teal"></span>
+    </div>
+    <div id="dayFilters" class="flex gap-2 overflow-x-auto pb-2"></div>
+    <div id="dayList" class="grid gap-5 md:grid-cols-2"></div>
+  </section>
+
+  <section id="budget" class="rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Interactive Budget Calculator</p>
+        <h2 class="mt-1 text-3xl font-extrabold text-teal">Cost breakdown · INR</h2>
+        <p class="mt-1 text-xs text-teal/65">Optimized for 3 travelers sharing 1 room. Land totals exclude flights unless toggled below.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="viewModeButtons" class="flex gap-1.5">
+          <button class="mode-btn active" data-mode="pp" type="button">Per Person</button>
+          <button class="mode-btn" data-mode="group" type="button">Group (×3)</button>
+        </div>
+        <div id="cityButtons" class="flex gap-1.5">
+          <button class="city-btn active" data-city="DEL" type="button">Delhi</button>
+          <button class="city-btn" data-city="LKO" type="button">Lucknow</button>
+          <button class="city-btn" data-city="HYD" type="button">Hyderabad</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-7 grid gap-8 lg:grid-cols-12">
+      <div id="budgetRows" class="space-y-3 lg:col-span-7"></div>
+
+      <aside class="space-y-4 rounded-2xl bg-sand p-5 lg:col-span-5">
+        <div class="flex items-center justify-between">
+          <small class="font-bold uppercase tracking-wider text-teal/60"><span id="budgetScopeLabel">Per Person</span> · <span id="cityName">Delhi</span></small>
+          <span id="flightRouteBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-teal"></span>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-teal/70">Land cost estimate (range)</p>
+          <b id="landRangeDisplay" class="block text-2xl font-extrabold text-teal sm:text-3xl">—</b>
+        </div>
+
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-teal/15 bg-white p-3.5 text-sm">
+          <span>
+            <input id="includeFlightsToggle" type="checkbox" class="mr-2 accent-coral">
+            <b class="text-teal">Include est. flights</b>
+            <span id="flightEstimateText" class="block pl-6 text-xs text-teal/65"></span>
+          </span>
+          <b id="flightEstimateValue" class="text-coral"></b>
+        </label>
+
+        <div class="flex items-center justify-between rounded-xl bg-white p-3.5 text-sm">
+          <b class="text-teal">Contingency reserve</b>
+          <select id="bufferSelect" class="rounded-lg border border-teal/20 bg-sand px-2.5 py-1 text-xs font-bold text-teal">
+            <option value="0">0%</option>
+            <option value="10" selected>10%</option>
+            <option value="12">12%</option>
+            <option value="15">15%</option>
+          </select>
+        </div>
+
+        <div class="space-y-2 border-t border-teal/10 pt-3 text-sm">
+          <div class="flex justify-between text-teal/75">
+            <span>Midpoint + selected add-ons</span>
+            <b id="midpointTotal" class="text-teal">—</b>
+          </div>
+          <div class="flex justify-between text-teal/75">
+            <span id="bufferLabel">10% reserve</span>
+            <b id="bufferAmount" class="text-teal">—</b>
+          </div>
+          <div class="flex justify-between border-t border-teal/10 pt-2 text-base font-extrabold text-teal">
+            <span>Estimated grand total</span>
+            <b id="grandTotal" class="text-coral">—</b>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="optionalWrap" class="mt-7 border-t border-teal/10 pt-5">
+      <h3 class="mb-3 font-extrabold text-teal">Optional adventures &amp; add-ons (per person)</h3>
+      <div id="optionalGrid" class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <section id="compare" class="space-y-4">
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Side-by-side overview</p>
+      <h2 class="mt-1 text-3xl font-extrabold text-teal">Compare all itineraries</h2>
+    </div>
+    <div class="overflow-x-auto rounded-3xl border border-teal/10 bg-white shadow-sm">
+      <table class="w-full min-w-[680px] text-left text-sm">
+        <thead class="border-b border-teal/10 bg-sand/70 text-xs font-extrabold uppercase tracking-wider text-teal/75">
+          <tr>
+            <th class="px-5 py-3.5">Itinerary</th>
+            <th class="px-4 py-3.5">Dates &amp; Days</th>
+            <th class="px-4 py-3.5">Pace &amp; Vibe</th>
+            <th class="px-4 py-3.5">Highlights</th>
+            <th class="px-4 py-3.5">Land Cost (pp)</th>
+            <th class="px-4 py-3.5 text-right">Select</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody" class="divide-y divide-teal/10"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="logistics" class="space-y-5">
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Trip logistics &amp; FAQ</p>
+      <h2 class="mt-1 text-3xl font-extrabold text-teal">Flights, stays, entry &amp; practical tips</h2>
+    </div>
+    <div id="tabs" class="flex flex-wrap gap-2">
+      <button class="info-tab active" data-tab="flights" type="button">Flights (3 Travelers)</button>
+      <button class="info-tab" data-tab="stays" type="button">Stays (1 Shared Room)</button>
+      <button class="info-tab" data-tab="entry" type="button">Visa, SIM &amp; Insurance</button>
+      <button class="info-tab" data-tab="faq" type="button">FAQ &amp; Payments</button>
+    </div>
+    <div id="panel" class="rounded-3xl border border-teal/10 bg-white p-6 shadow-sm"></div>
+  </section>
+
+  <section id="export" class="grid items-center gap-6 rounded-[2rem] border border-teal/10 bg-white p-6 shadow-sm lg:grid-cols-12">
+    <div class="space-y-3 lg:col-span-8">
+      <p class="text-xs font-extrabold uppercase tracking-[.18em] text-coral">Save, print or share</p>
+      <h2 class="text-3xl font-extrabold text-teal">Export clean itinerary PDF</h2>
+      <p class="text-sm text-teal/75">Print or save the currently selected itinerary (<b id="exportTripLabel" class="text-teal">—</b>) as a clean, multi-page PDF without map widgets or navigation clutter—or copy a formatted summary to paste into your notes.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+      <button id="printPdfBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-coral px-5 py-3 text-sm font-bold text-white shadow-md shadow-coral/20 transition hover:brightness-110">
+        <i data-lucide="file-down" class="h-4 w-4"></i> Save / Print PDF
+      </button>
+      <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-teal/20 bg-sand px-4 py-3 text-sm font-bold text-teal transition hover:border-teal">
+        <i data-lucide="copy" class="h-4 w-4"></i> Copy Text
+      </button>
+    </div>
+  </section>
+
+  <section id="checklist" class="rounded-[2rem] bg-teal p-6 text-white shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.18em] text-gold">Pre-departure tracker</p>
+        <h2 class="mt-1 text-3xl font-extrabold">Booking checklist</h2>
+      </div>
+      <div class="text-right">
+        <b class="text-xl"><span id="checkCount">0</span>/<span id="checkTotal">0</span></b>
+        <span class="block text-[11px] text-white/70">Saved automatically in browser</span>
+      </div>
+    </div>
+    <div class="mt-5 h-2 overflow-hidden rounded-full bg-white/15">
+      <div id="progress" class="h-full bg-coral transition-all duration-300" style="width:0"></div>
+    </div>
+    <div id="checks" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+</main>
+
+<footer class="border-t border-teal/10 py-8 text-center text-xs text-teal/55">
+  My Trip Planner · Dynamic JSON-powered itineraries · Estimates in INR for 3 travelers sharing one room
+</footer>
+
 <script>
-const trips={
-th1:{label:'🇹🇭 Phuket + Krabi',name:'Thailand · Phuket + Krabi',places:['Phuket','Krabi'],center:[8.2,98.8],zoom:7,hyd:63500,del:68900,facts:[['Flights','~₹1.13L–₹1.25L group'],['Transfer','Road/ferry route'],['Stay','5 nights'],['Visa','No fee shown']],days:[['Arrive Phuket','Land, private/shared transfer to Patong, beach walk and Malin Plaza.','HKT → Patong: 40 km · 60–90 min','~₹1,800–2,400','Beach: Patong · Food: Malin Plaza'],['Phi Phi / Maya Bay','07:00 pickup; Maya Bay, Pileh Lagoon and island stop on a shared speedboat.','Patong → Rassada Pier → islands','~₹4,800–5,500','Beach / island tour'],['Hanuman World','08:00 zipline; Kata Beach; sunset at Karon Viewpoint.','Patong → Hanuman → Kata → Karon','~₹6,000–7,000','Adventure: zipline'],['Transfer to Krabi','Checkout and road/ferry transfer to Ao Nang.','Phuket → Krabi','~₹2,200–3,500','Beach: Ao Nang'],['Railay & islands','Boat to Railay, beach and island stops.','Ao Nang Pier → Railay','~₹2,500–4,000','Beach: Railay'],['Return','Checkout, airport transfer and fly home.','Krabi / Phuket airport','~₹1,500–2,500','Airport transfer']],segments:[['DEL','HKT','flight','Delhi → Phuket'],['HYD','HKT','flight','Hyderabad → Phuket'],['HKT','PATONG','road','HKT airport → Patong'],['PATONG','KRABI','road','Patong → Krabi']]},
-th2:{label:'🇹🇭 Phuket + Bangkok',name:'Thailand · Phuket + Bangkok',places:['Phuket','Bangkok'],center:[13.3,96],zoom:5,hyd:57200,del:59900,facts:[['Flights','HYD / DEL fares differ'],['Transfer','HKT → Patong ~40 km'],['Stay','3 Patong + 2 Bangkok'],['Visa','No fee shown']],days:[['Arrive Phuket','Land at HKT, transfer to Patong, check in, beach walk and Malin Plaza.','HKT → Patong: 40 km · 60–90 min','~₹1,800–2,400','Beach: Patong · Food: Malin Plaza'],['Phi Phi & Maya Bay','07:00 pickup; Maya Bay, Pileh Lagoon and Monkey Beach speedboat tour.','Patong → Rassada Pier → islands','~₹4,800–5,500','Beach / island tour'],['Hanuman World','08:00 zipline, Kata Beach lunch and Karon sunset.','Patong → Hanuman → Kata → Karon','~₹6,000–7,000','Adventure: zipline'],['Fly to Bangkok','HKT → BKK flight, then BTS/MRT to Nana–Asok check-in.','HKT → BKK · BKK → Nana/Asok','~₹3,000–4,500','Shopping / city transfer'],['MBK & Khao San','MBK and Siam, street food and optional evening in Khao San.','BTS / MRT / taxi','~₹2,000–3,500','Shopping · Food · Nightlife'],['Souvenirs & home','Checkout, souvenirs and airport transfer; allow 3-hour airport buffer.','Nana/Asok → BKK airport','~₹1,500–2,500','Airport transfer']],segments:[['DEL','HKT','flight','Delhi → Phuket'],['HYD','HKT','flight','Hyderabad → Phuket'],['HKT','PATONG','road','HKT airport → Patong'],['HKT','BKK','flight','Phuket → Bangkok'],['BKK','BANGKOK_STAY','road','BKK airport → Nana/Asok']]},
-th3:{label:'🇹🇭 Bangkok + Pattaya',name:'Thailand · Bangkok + Pattaya',places:['Bangkok','Pattaya'],center:[13.2,100.1],zoom:7,hyd:48800,del:53800,facts:[['Flights','~₹92,400 group'],['Transfer','Bangkok → Pattaya ~150 km'],['Stay','2 Bangkok + 3 Pattaya'],['Visa','No fee shown']],days:[['Arrive Bangkok','Airport arrival, central check-in and market evening.','BKK → central Bangkok','~₹1,800–2,500','Market · Street food'],['Bangkok highlights','Temples, riverfront, shopping and city food.','BTS / MRT / taxi','~₹1,800–3,200','Culture · Food'],['Move to Pattaya','Morning/afternoon road or bus transfer.','Bangkok → Pattaya','~₹1,500–2,800','City transfer'],['Beach & islands','Pattaya beach or Koh Larn ferry.','Pattaya Pier → Koh Larn','~₹2,500–4,500','Beach / island'],['Pattaya day','Beach, water sports or walking street.','Local road / baht bus','~₹2,000–4,000','Water sports · Nightlife'],['Return','Pattaya to Bangkok airport and fly home.','Allow 3–4 hour buffer','~₹1,500–2,500','Airport transfer']],segments:[['DEL','BKK','flight','Delhi → Bangkok'],['HYD','BKK','flight','Hyderabad → Bangkok'],['BKK','BANGKOK_STAY','road','Bangkok airport → hotel'],['BANGKOK_STAY','PATTAYA','road','Bangkok → Pattaya']]},
-vn1:{label:'🇻🇳 HCMC + Da Nang / Hoi An',name:'Vietnam · Ho Chi Minh + Da Nang / Hoi An',places:['Ho Chi Minh City','Da Nang','Hoi An'],center:[13,110],zoom:5,hyd:52800,del:57500,facts:[['Flights','~₹1.02L group'],['Domestic leg','HCMC → Da Nang'],['Visa','Verify official e-Visa'],['Stay','HCMC + Da Nang/Hoi An']],days:[['Arrive HCMC','Airport arrival, District 1 check-in and Ben Thanh.','Airport → District 1','~₹2,200–3,000','Market · Food'],['Explore HCMC','Markets, museums and street food.','Local taxi / Grab','~₹1,800–3,000','Culture · Food'],['Fly to Da Nang','Domestic flight; road transfer to Hoi An or Da Nang.','HCMC → Da Nang · 30 km to Hoi An','~₹2,500–4,000','Flight · Road transfer'],['Hoi An old town','Lantern streets, river and basket boats.','Da Nang/Hoi An transfer','~₹2,000–3,500','Heritage · Boat'],['Da Nang coast','Beach, Marble Mountains or city day.','Hoi An → Da Nang','~₹2,000–3,500','Beach / sightseeing'],['Return','Airport transfer and fly home.','Da Nang Airport','~₹1,800–2,800','Airport transfer']],segments:[['DEL','HCMC','flight','Delhi → Ho Chi Minh City'],['HYD','HCMC','flight','Hyderabad → Ho Chi Minh City'],['HCMC','DAD','flight','Ho Chi Minh City → Da Nang'],['DAD','HOIAN','road','Da Nang → Hoi An']]},
-vn2:{label:'🇻🇳 HCMC + Phu Quoc',name:'Vietnam · Ho Chi Minh + Phu Quoc',places:['Ho Chi Minh City','Phu Quoc'],center:[10.9,106.3],zoom:6,hyd:56300,del:61700,facts:[['Flights','~₹1.05L group'],['Domestic leg','HCMC → Phu Quoc'],['Visa','Verify official e-Visa'],['Stay','HCMC + Phu Quoc']],days:[['Arrive HCMC','Central check-in and local food.','Airport → District 1','~₹2,200–3,000','Food'],['City highlights','Markets, museums and cafés.','Grab / taxi','~₹1,800–3,000','Culture · Food'],['Fly to Phu Quoc','Domestic flight and airport transfer.','HCMC → Phu Quoc','~₹2,500–4,000','Flight'],['Island day','Beach and snorkelling.','Hotel → beach','~₹2,500–4,500','Beach · Snorkelling'],['Explore island','Island sights and relaxed evening.','Island taxi','~₹2,000–3,500','Sightseeing'],['Return','Airport transfer and fly home.','Hotel → Phu Quoc Airport','~₹1,800–2,800','Airport transfer']],segments:[['DEL','HCMC','flight','Delhi → Ho Chi Minh City'],['HYD','HCMC','flight','Hyderabad → Ho Chi Minh City'],['HCMC','PQC','flight','Ho Chi Minh City → Phu Quoc']]},
-vn3:{label:'🇻🇳 HCMC + Nha Trang / Dalat',name:'Vietnam · Ho Chi Minh + Nha Trang / Dalat',places:['Ho Chi Minh City','Nha Trang','Dalat'],center:[11.5,107],zoom:6,hyd:55500,del:60500,facts:[['Flights','~₹1.06L group'],['Regional transfer','Nha Trang ↔ Dalat'],['Visa','Verify official e-Visa'],['Pacing','Fast 3-base route']],days:[['Arrive HCMC','Check in and nearby food streets.','Airport → District 1','~₹2,200–3,000','Food'],['City highlights','Markets, museums and neighbourhoods.','Local taxi / Grab','~₹1,800–3,000','Culture · Food'],['Travel to Nha Trang','Choose flight, rail or road; limit packing moves.','HCMC → Nha Trang','~₹2,500–4,000','Regional transfer'],['Coast day','Beach, island boat or snorkelling.','Hotel → pier / beach','~₹2,500–4,500','Beach / boat'],['Dalat option','Mountain road transfer; limited time.','Nha Trang → Dalat ~135 km','~₹2,000–3,500','Mountain transfer'],['Return','Airport transfer and fly home.','Dalat / HCMC airport','~₹1,800–2,800','Airport transfer']],segments:[['DEL','HCMC','flight','Delhi → Ho Chi Minh City'],['HYD','HCMC','flight','Hyderabad → Ho Chi Minh City'],['HCMC','NTR','flight','Ho Chi Minh City → Nha Trang'],['NTR','DALAT','road','Nha Trang → Dalat']]}
+'use strict';
+
+const state = {
+  trips: [],
+  tripsById: {},
+  selectedId: null,
+  origin: 'DEL',
+  budgetMode: 'pp',
+  activeInfoTab: 'flights',
+  dayFilter: 'all',
+  map: null,
+  mapLayers: [],
+  baseLayers: {},
+  activeMapStyle: 'satellite',
+  planeAnimations: []
 };
-let selected='th2',origin='HYD',map=null,mapLayers=[],baseLayers={};const money=n=>'₹'+Number(n).toLocaleString('en-IN');
-const coords={DEL:[28.5562,77.1],HYD:[17.2403,78.4294],BKK:[13.69,100.7501],HKT:[8.1132,98.3169],PATONG:[7.8965,98.2965],KRABI:[8.0863,98.9063],PATTAYA:[12.9236,100.8825],HCMC:[10.8231,106.6297],DAD:[16.0439,108.1994],HOIAN:[15.8801,108.338],PQC:[10.227,103.967],NTR:[12.2388,109.1967],DALAT:[11.9404,108.4583],KATA:[7.82,98.30],MAYA:[7.68,98.76],RAILAY:[8.011,98.837],BANGKOK_STAY:[13.742,100.556],MALIN:[7.886,98.296],MBK:[13.744,100.529],KHAOSAN:[13.758,100.497],HANUMAN:[7.85,98.35],KARON:[7.84,98.294]};
-function tripLocations(){if(selected==='th1')return ['DEL','HYD','HKT','PATONG','MALIN','MAYA','HANUMAN','KATA','KARON','KRABI','RAILAY'];if(selected==='th2')return ['DEL','HYD','HKT','PATONG','MALIN','MAYA','HANUMAN','KATA','KARON','BKK','BANGKOK_STAY','MBK','KHAOSAN'];if(selected==='th3')return ['DEL','HYD','BKK','BANGKOK_STAY','MBK','KHAOSAN','PATTAYA'];if(selected==='vn1')return ['DEL','HYD','HCMC','DAD','HOIAN'];if(selected==='vn2')return ['DEL','HYD','HCMC','PQC'];return ['DEL','HYD','HCMC','NTR','DALAT']}
-function pinIcon(kind){const d={airport:['✈️','#dfa044'],stay:['🛏️','#0f3d3e'],food:['🍜','#e86a48'],beach:['🏖️','#159bc3'],activity:['🎟️','#8152bf']}[kind]||['📍','#64748b'];return L.divIcon({className:'',html:`<span class="site-pin" style="background:${d[1]}">${d[0]}</span>`,iconSize:[34,34],iconAnchor:[17,17]})}
-function pinKind(key){if(/DEL|HYD|BKK|HKT|HCMC|DAD|PQC/.test(key))return 'airport';if(/MAYA|KATA|RAILAY/.test(key))return 'beach';if(/MALIN|MBK|KHAOSAN/.test(key))return 'food';if(/HANUMAN|KARON/.test(key))return 'activity';if(/PATONG|BANGKOK_STAY|PATTAYA|KRABI|HOIAN/.test(key))return 'stay';return 'place'}
-function greatCircle(a,b,n=80){const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI,la=a.map(rad),lb=b.map(rad),v1=[Math.cos(la[0])*Math.cos(la[1]),Math.cos(la[0])*Math.sin(la[1]),Math.sin(la[0])],v2=[Math.cos(lb[0])*Math.cos(lb[1]),Math.cos(lb[0])*Math.sin(lb[1]),Math.sin(lb[0])],dot=Math.max(-1,Math.min(1,v1.reduce((s,x,i)=>s+x*v2[i],0))),w=Math.acos(dot),sin=Math.sin(w);return Array.from({length:n+1},(_,i)=>{const u=i/n,A=sin?Math.sin((1-u)*w)/sin:1-u,B=sin?Math.sin(u*w)/sin:u,x=A*v1[0]+B*v2[0],y=A*v1[1]+B*v2[1],z=A*v1[2]+B*v2[2];return[deg(Math.atan2(z,Math.hypot(x,y))),deg(Math.atan2(y,x))]})}
-function initMap(){map=L.map('tripMap',{zoomControl:true,scrollWheelZoom:true}).setView(trips[selected].center,trips[selected].zoom);baseLayers.street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'});baseLayers.satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});baseLayers.street.addTo(map);updateMap()}
-function updateMap(){if(!map)return;mapLayers.forEach(l=>map.removeLayer(l));mapLayers=[];const pts=[];tripLocations().forEach(key=>{if(!coords[key])return;pts.push(coords[key]);const kind=pinKind(key),label=key.replaceAll('_',' ');mapLayers.push(L.marker(coords[key],{icon:pinIcon(kind)}).addTo(map).bindPopup(`<b>${label}</b><br>${kind}`))});trips[selected].segments.forEach(seg=>{const[from,to,type,label]=seg,a=coords[from],b=coords[to];if(!a||!b)return;if(type==='flight'){mapLayers.push(L.polyline(greatCircle(a,b),{color:'#e86a48',weight:4,opacity:.95,dashArray:'9 9'}).addTo(map).bindTooltip(`${label} · curved flight route`,{sticky:true}))}else{const fallback=L.polyline([a,b],{color:'#0f3d3e',weight:4,opacity:.75}).addTo(map).bindTooltip(`${label} · loading road route`,{sticky:true});mapLayers.push(fallback);const requestTrip=selected,url=`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;fetch(url).then(r=>r.ok?r.json():null).then(data=>{if(!data?.routes?.[0]||selected!==requestTrip)return;map.removeLayer(fallback);const r=data.routes[0],road=L.polyline(r.geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#0f3d3e',weight:5,opacity:.92}).addTo(map).bindTooltip(`${label} · ${(r.distance/1000).toFixed(1)} km · ${(r.duration/60).toFixed(0)} min`,{sticky:true});mapLayers.push(road)}).catch(()=>{})}});if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.16),{animate:true});document.getElementById('routeFacts').innerHTML=trips[selected].facts.map(f=>`<article class="rounded-2xl bg-white p-4 shadow-sm"><small class="font-extrabold uppercase text-coral">${f[0]}</small><b class="mt-1 block text-sm text-teal">${f[1]}</b></article>`).join('')}
-function drawTabs(){document.getElementById('tripTabs').innerHTML=Object.entries(trips).map(([id,t])=>`<button class="trip-tab ${id===selected?'active':''}" data-trip="${id}" role="tab" aria-selected="${id===selected}">${t.label}</button>`).join('')}
-function renderDays(filter='all'){const t=trips[selected],entries=filter==='all'?t.days:t.days.filter((_,i)=>i===Number(filter));document.getElementById('dayFilters').innerHTML=['All 6',...t.days.map((_,i)=>`Day ${i+1}`)].map((label,i)=>`<button class="day-tab ${i===0?'active':''}" data-day="${i===0?'all':i-1}">${label}</button>`).join('');document.getElementById('dayList').innerHTML=entries.map((d,i)=>`<article class="reveal day-card p-5"><div class="flex justify-between gap-3"><div><small class="font-extrabold text-coral">DAY ${filter==='all'?i+1:Number(filter)+1} · ${t.places[Math.min(i,t.places.length-1)]}</small><h3 class="mt-1 text-xl font-extrabold text-teal">${d[0]}</h3></div><span class="float-icon grid h-10 w-10 place-items-center rounded-xl bg-teal/5 text-coral"><i data-lucide="sparkles"></i></span></div><p class="mt-3 text-sm leading-relaxed text-teal/70">${d[1]}</p><div class="transfer-box mt-4 px-3 py-2"><small class="font-extrabold uppercase text-coral">Route / transfer</small><b class="mt-1 block text-sm text-teal">${d[2]}</b></div><div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full bg-teal/5 px-3 py-1 text-xs font-bold text-teal">${d[4]}</span></div><div class="mt-4 border-t border-teal/10 pt-3 flex justify-between"><b class="text-xs text-teal">Rough out-of-pocket</b><b class="text-xs text-coral">${d[3]}</b></div></article>`).join('');document.querySelectorAll('#dayFilters [data-day]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dayFilters [data-day]').forEach(x=>x.classList.toggle('active',x===b));renderDays(b.dataset.day)});observe();if(window.lucide)lucide.createIcons()}
-function getOriginTotal(t,city){return city==='HYD'?t.hyd:t.del}function renderBudget(){const t=trips[selected],extra=[...document.querySelectorAll('.extra:checked')].reduce((s,x)=>s+Number(x.value),0),base=getOriginTotal(t,origin)+extra,pct=Number(document.getElementById('bufferSelect').value),buffer=Math.round(base*pct/100);const thai=selected.startsWith('th');document.getElementById('optionalWrap').style.display=thai?'block':'none';if(!thai)document.querySelectorAll('.extra').forEach(x=>x.checked=false);document.getElementById('cityName').textContent=origin==='HYD'?'Hyderabad · 1':'Delhi · 2';document.getElementById('before').textContent=money(base);document.getElementById('bufferLabel').textContent=pct+'% reserve';document.getElementById('buffer').textContent=money(buffer);document.getElementById('grand').textContent=money(base+buffer);const main=Math.round(base*.72),stay=Math.round(base*.16),other=base-main-stay;document.getElementById('budgetRows').innerHTML=`<article class="rounded-2xl bg-sand p-4"><div class="flex justify-between"><b>Flights & main bookings</b><b>${money(main)}</b></div></article><article class="rounded-2xl bg-sand p-4"><div class="flex justify-between"><b>Stays / room split</b><b>${money(stay)}</b></div></article><article class="rounded-2xl bg-sand p-4"><div class="flex justify-between"><b>Transport, activities & food</b><b>${money(other)}</b></div></article><article class="rounded-2xl bg-sand p-4 text-xs"><b>Budget notes:</b> Add baggage, seat selection, room supplements, transfers, park/pier fees and insurance.</article>`}
-function getInfo(tab){const t=trips[selected],thai=selected.startsWith('th');if(tab==='payment')return `<div class="grid gap-3 sm:grid-cols-2"><article class="rounded-xl bg-sand p-4"><b>Card</b><p class="mt-2 text-sm">Verify forex markup and enable international transactions. Pay in local currency; decline DCC.</p></article><article class="rounded-xl bg-sand p-4"><b>Cash</b><p class="mt-2 text-sm">Keep a cash reserve for tips, piers, parks and small vendors.</p></article></div>`;if(tab==='flights')return `<b>${t.name}</b><p class="mt-2 text-sm">Confirm Hyderabad/Delhi fare, baggage, seat selection and domestic legs for ${t.places.join(' → ')}.</p>`;if(tab==='stays')return `<b>${t.name}</b><p class="mt-2 text-sm">Stay areas: ${t.places.join(' / ')}. Confirm occupancy, taxes and airport access.</p>`;return thai?`<p><b>${t.name}</b>: verify Thailand entry/e-arrival requirements with official sources.</p>`:`<p><b>${t.name}</b>: verify Vietnam visa eligibility and entry requirements for every traveller.</p>`}
-let activeTab='payment';function renderPanel(){document.getElementById('panel').innerHTML=getInfo(activeTab)}
-function selectTrip(id){selected=id;const t=trips[id];document.querySelectorAll('[data-trip]').forEach(b=>{b.classList.toggle('active',b.dataset.trip===id);b.setAttribute('aria-selected',String(b.dataset.trip===id))});document.getElementById('selectedTripName').textContent=t.name;document.getElementById('tripDates').textContent=id.startsWith('th')?'Sat 20 – Thu 25 March 2027':'Dates not set · 6-day trip';document.getElementById('heroTitle').innerHTML=id==='th2'?`Thailand, <span class="text-coral">in motion.</span>`:`${t.name.split('·')[0].trim()} <span class="text-coral">trip plan.</span>`;document.getElementById('heroDescription').textContent=`${t.name}: ${t.places.join(' → ')}. Your itinerary, map, budget and travel notes update.`;document.getElementById('widgetRoute').textContent=t.places.join(' → ');document.getElementById('heroHyd').textContent=money(t.hyd);document.getElementById('heroDel').textContent=money(t.del);renderDays();renderBudget();renderPanel();updateMap()}
-function observe(){const els=document.querySelectorAll('.reveal:not(.visible)');if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('visible'));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.12});els.forEach(x=>o.observe(x))}
-function updateOffset(){const h=document.querySelector('header').offsetHeight,p=document.getElementById('destinations').offsetHeight;document.documentElement.style.setProperty('--anchor-offset',(h+p+16)+'px')}addEventListener('resize',updateOffset);
-drawTabs();renderDays();renderBudget();renderPanel();if(window.L)initMap();observe();updateOffset();if(window.lucide)lucide.createIcons();
-document.getElementById('tripTabs').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(b)selectTrip(b.dataset.trip)});document.getElementById('cityButtons').addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;origin=b.dataset.city;document.querySelectorAll('.city-btn').forEach(x=>x.classList.toggle('active',x===b));renderBudget()});document.getElementById('bufferSelect').addEventListener('change',renderBudget);document.querySelectorAll('.extra').forEach(x=>x.addEventListener('change',renderBudget));document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;activeTab=b.dataset.tab;document.querySelectorAll('#tabs [data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderPanel()});document.getElementById('mapViews').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||!map)return;document.querySelectorAll('#mapViews [data-view]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.view==='all')map.setView(trips[selected].center,trips[selected].zoom,{animate:true});else{const seg=trips[selected].segments,key=b.dataset.view==='first'?seg[0][1]:seg.at(-1)[1],p=coords[key];if(p)map.setView(p,8,{animate:true})}});document.getElementById('mapLayers').addEventListener('click',e=>{const b=e.target.closest('[data-style]');if(!b||!map)return;Object.values(baseLayers).forEach(l=>map.removeLayer(l));baseLayers[b.dataset.style].addTo(map);document.querySelectorAll('#mapLayers [data-style]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('tileAttribution').innerHTML=b.dataset.style==='satellite'?'Satellite imagery © Esri':'Street map © OpenStreetMap'});document.getElementById('motionBtn').onclick=e=>{const p=document.body.classList.toggle('motion-paused');e.currentTarget.textContent=p?'Motion: Off':'Motion: On'};
-const modal=document.getElementById('posterModal');document.getElementById('openPoster').onclick=()=>modal.classList.replace('hidden','flex');document.getElementById('posterThumb').onclick=()=>modal.classList.replace('hidden','flex');document.getElementById('closePoster').onclick=()=>modal.classList.replace('flex','hidden');modal.onclick=e=>{if(e.target===modal)modal.classList.replace('flex','hidden')};
+
+const money = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+
+const activityIcons = {
+  boat: 'ship',
+  beach: 'umbrella',
+  temple: 'landmark',
+  adventure: 'compass',
+  mountain: 'mountain',
+  food: 'utensils',
+  market: 'shopping-bag',
+  camera: 'camera',
+  walk: 'footprints',
+  ticket: 'ticket',
+  plane: 'plane'
+};
+
+const pinStyles = {
+  airport: ['✈️', '#e0a458'],
+  stay: ['🛏️', '#0f3d3e'],
+  food: ['🍜', '#e86a48'],
+  beach: ['🏖️', '#159bc3'],
+  temple: ['🛕', '#b45309'],
+  boat: ['🚤', '#0284c7'],
+  mountain: ['⛰️', '#0d9488'],
+  market: ['🛍️', '#d946ef'],
+  adventure: ['🧭', '#7c3aed'],
+  activity: ['🎟️', '#8152bf']
+};
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function getTrip() {
+  return state.tripsById[state.selectedId] || state.trips[0];
+}
+
+function greatCircle(a, b, steps = 90) {
+  const rad = x => x * Math.PI / 180;
+  const deg = x => x * 180 / Math.PI;
+  const la = a.map(rad), lb = b.map(rad);
+  const v1 = [Math.cos(la[0]) * Math.cos(la[1]), Math.cos(la[0]) * Math.sin(la[1]), Math.sin(la[0])];
+  const v2 = [Math.cos(lb[0]) * Math.cos(lb[1]), Math.cos(lb[0]) * Math.sin(lb[1]), Math.sin(lb[0])];
+  const dot = Math.max(-1, Math.min(1, v1.reduce((s, x, i) => s + x * v2[i], 0)));
+  const w = Math.acos(dot);
+  const sin = Math.sin(w);
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const u = i / steps;
+    const A = sin ? Math.sin((1 - u) * w) / sin : 1 - u;
+    const B = sin ? Math.sin(u * w) / sin : u;
+    const x = A * v1[0] + B * v2[0];
+    const y = A * v1[1] + B * v2[1];
+    const z = A * v1[2] + B * v2[2];
+    return [deg(Math.atan2(z, Math.hypot(x, y))), deg(Math.atan2(y, x))];
+  });
+}
+
+function bearingDeg(p1, p2) {
+  const rad = x => x * Math.PI / 180;
+  const lat1 = rad(p1[0]), lat2 = rad(p2[0]), dLon = rad(p2[1] - p1[1]);
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function planeDivIcon(angleDeg) {
+  return L.divIcon({
+    className: '',
+    html: `<div class="plane-marker" style="transform:rotate(${angleDeg.toFixed(1)}deg)">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="#0b2b2c" stroke-width="1.2">
+        <path d="M12 2L14.2 8.5L21 12.5L21 14.2L14.2 12.2L14.2 18L16.8 20V21.5L12 20.2L7.2 21.5V20L9.8 18V12.2L3 14.2V12.5L9.8 8.5Z" fill="#ffd54f"/>
+      </svg>
+    </div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+}
+
+function pinIcon(kind) {
+  const d = pinStyles[kind] || ['📍', '#64748b'];
+  return L.divIcon({
+    className: '',
+    html: `<span class="site-pin" style="background:${d[1]}">${d[0]}</span>`,
+    iconSize: [34, 34],
+    iconAnchor: [17, 17]
+  });
+}
+
+function renderHero() {
+  const t = getTrip();
+  document.getElementById('selectedTripName').textContent = t.title;
+  document.getElementById('tripRoomBadge').textContent = t.roomNote || `${t.travelers || 3} travelers · 1 room`;
+  document.getElementById('tripDates').textContent = t.dates;
+  document.getElementById('heroTravelers').textContent = t.roomNote || `${t.travelers || 3} travelers · 1 shared room`;
+  document.getElementById('heroTitle').innerHTML = `${esc(t.heroHeadline)} <span class="text-coral">${esc(t.heroHighlight)}</span>`;
+  document.getElementById('heroDescription').textContent = t.subtitle;
+  document.getElementById('heroLandCost').textContent = t.budget?.perPersonLand?.label || '—';
+  document.getElementById('heroDuration').textContent = `${t.days.length} Days / ${Math.max(1, t.days.length - 1)} Nights`;
+  document.getElementById('widgetRoute').textContent = t.heroRouteLabel || t.places.map(p => p.name).join(' → ');
+  document.getElementById('exportTripLabel').textContent = t.title;
+
+  const img = document.getElementById('heroBackdrop');
+  if (t.backdropImage && img.getAttribute('src') !== t.backdropImage) {
+    img.style.opacity = '0.15';
+    img.onload = () => { img.style.opacity = '0.5'; };
+    img.src = t.backdropImage;
+    if (img.complete) img.style.opacity = '0.5';
+  }
+
+  renderHeroJourneySvg(t);
+}
+
+function renderHeroJourneySvg(t) {
+  const svg = document.getElementById('journeySvg');
+  const stops = [{ name: 'INDIA', sub: 'DEL / LKO + HYD', color: '#e0a458' }, ...t.places.map((p, idx) => ({
+    name: p.name.toUpperCase(),
+    sub: p.nights ? `${p.nights}N` : 'Day trip',
+    color: idx === t.places.length - 1 ? '#e86a48' : '#38bdf8'
+  }))];
+
+  const count = stops.length;
+  const xStart = 44, xEnd = 396;
+  const pts = stops.map((s, i) => {
+    const u = count > 1 ? i / (count - 1) : 0.5;
+    const x = xStart + (xEnd - xStart) * u;
+    const arcLift = Math.sin(u * Math.PI) * 58;
+    const y = 192 - arcLift - u * 48;
+    return { ...s, x, y };
+  });
+
+  let arcs = '';
+  let planes = '';
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const mx = (a.x + b.x) / 2;
+    const my = Math.min(a.y, b.y) - 34;
+    const isFlight = i === 0 || (t.map?.segments || []).some(seg => seg.type === 'flight' && seg.label.toLowerCase().includes(b.name.toLowerCase().split(' ')[0]));
+    arcs += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${isFlight ? '#e86a48' : '#38bdf8'}" stroke-width="3.2" class="${isFlight ? 'route-dash' : ''}" stroke-opacity="0.9"/>`;
+    if (isFlight) {
+      const px = 0.25 * a.x + 0.5 * mx + 0.25 * b.x;
+      const py = 0.25 * a.y + 0.5 * my + 0.25 * b.y;
+      const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+      planes += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${ang.toFixed(1)})">
+        <path d="M0 -8 L2.5 -1.5 L8 2 L8 3.5 L2.2 1.8 L2.2 6 L4.5 7.6 L4.5 9 L0 7.8 L-4.5 9 L-4.5 7.6 L-2.2 6 L-2.2 1.8 L-8 3.5 L-8 2 L-2.5 -1.5 Z" fill="#ffe082"/>
+      </g>`;
+    }
+  }
+
+  const nodes = pts.map((p, i) => `
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="15" fill="${p.color}" fill-opacity="0.22"/>
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8.5" fill="${p.color}" stroke="#ffffff" stroke-width="2"/>
+    <text x="${p.x.toFixed(1)}" y="${(p.y + (i % 2 === 0 ? 26 : -18)).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">${esc(p.name.length > 13 ? p.name.slice(0, 12) + '…' : p.name)}</text>
+    <text x="${p.x.toFixed(1)}" y="${(p.y + (i % 2 === 0 ? 39 : -6)).toFixed(1)}" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="700">${esc(p.sub)}</text>
+  `).join('');
+
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="globeGlow" cx="50%" cy="115%" r="90%">
+        <stop offset="0%" stop-color="#147480" stop-opacity="0.65"/>
+        <stop offset="65%" stop-color="#0b3b44" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#072125" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="440" height="260" rx="18" fill="#072125"/>
+    <ellipse cx="220" cy="285" rx="290" ry="180" fill="url(#globeGlow)" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.5"/>
+    <path d="M 30 215 Q 220 140 410 215" fill="none" stroke="#94a3b8" stroke-opacity="0.18" stroke-dasharray="3 5"/>
+    <path d="M 60 175 Q 220 105 380 175" fill="none" stroke="#94a3b8" stroke-opacity="0.14" stroke-dasharray="3 5"/>
+    ${arcs}
+    ${planes}
+    ${nodes}
+  `;
+
+  document.getElementById('widgetStops').innerHTML = t.places.map(p =>
+    `<span class="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90">${esc(p.name)} · <span class="text-yellow-200">${esc(p.tag)}</span></span>`
+  ).join('');
+}
+
+function drawTripTabs() {
+  document.getElementById('tripTabs').innerHTML = state.trips.map(t =>
+    `<button class="trip-tab ${t.id === state.selectedId ? 'active' : ''}" data-trip="${esc(t.id)}" role="tab" aria-selected="${t.id === state.selectedId}" type="button">${esc(t.tabLabel)}</button>`
+  ).join('');
+}
+
+function initMap() {
+  const t = getTrip();
+  state.map = L.map('tripMap', { zoomControl: true, scrollWheelZoom: true }).setView(t.map.center, t.map.zoom);
+
+  const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 18,
+    attribution: 'Tiles &copy; Esri'
+  });
+  const cartoLabels = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+    maxZoom: 18,
+    subdomains: 'abcd',
+    pane: 'overlayPane'
+  });
+  state.baseLayers.satellite = L.layerGroup([esriSat, cartoLabels]);
+  state.baseLayers.street = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  });
+
+  state.baseLayers[state.activeMapStyle].addTo(state.map);
+  updateMap();
+}
+
+function clearPlaneAnimations() {
+  state.planeAnimations.forEach(id => cancelAnimationFrame(id));
+  state.planeAnimations = [];
+}
+
+function updateMap() {
+  const t = getTrip();
+  renderMapViews();
+  document.getElementById('routeFacts').innerHTML = (t.facts || []).map(f =>
+    `<article class="rounded-2xl border border-teal/10 bg-white p-4 shadow-sm"><small class="text-[11px] font-extrabold uppercase tracking-wider text-coral">${esc(f.label)}</small><b class="mt-1 block text-sm text-teal">${esc(f.value)}</b></article>`
+  ).join('');
+
+  if (!state.map) return;
+  clearPlaneAnimations();
+  state.mapLayers.forEach(l => state.map.removeLayer(l));
+  state.mapLayers = [];
+
+  const locByKey = {};
+  const allPts = [];
+  (t.map.locations || []).forEach(loc => {
+    locByKey[loc.key] = loc;
+    allPts.push(loc.latlng);
+    const marker = L.marker(loc.latlng, { icon: pinIcon(loc.kind) })
+      .addTo(state.map)
+      .bindPopup(`<b>${esc(loc.name)}</b><br><span style="color:#475569">${esc(loc.note || loc.kind)}</span>`);
+    state.mapLayers.push(marker);
+  });
+
+  const requestTripId = t.id;
+  (t.map.segments || []).forEach((seg, segIdx) => {
+    const aLoc = locByKey[seg.from], bLoc = locByKey[seg.to];
+    if (!aLoc || !bLoc) return;
+    const a = aLoc.latlng, b = bLoc.latlng;
+
+    if (seg.type === 'flight') {
+      const arc = greatCircle(a, b, 90);
+      const glow = L.polyline(arc, { color: '#ffffff', weight: 6, opacity: 0.25 }).addTo(state.map);
+      const line = L.polyline(arc, { color: '#e86a48', weight: 3.5, opacity: 0.95, dashArray: '8 8' })
+        .addTo(state.map)
+        .bindTooltip(`✈️ ${esc(seg.label)}`, { sticky: true });
+      state.mapLayers.push(glow, line);
+
+      const midIdx = Math.floor(arc.length * 0.52);
+      const angle = bearingDeg(arc[midIdx - 1], arc[midIdx + 1]);
+      const planeMarker = L.marker(arc[midIdx], { icon: planeDivIcon(angle), interactive: false, zIndexOffset: 600 }).addTo(state.map);
+      state.mapLayers.push(planeMarker);
+
+      let progress = (segIdx * 0.27) % 1;
+      let lastTs = performance.now();
+      const animSlot = state.planeAnimations.length;
+      state.planeAnimations.push(0);
+      const tick = now => {
+        if (state.selectedId !== requestTripId) return;
+        const dt = Math.min(0.1, (now - lastTs) / 1000);
+        lastTs = now;
+        if (!document.body.classList.contains('motion-paused')) {
+          progress = (progress + dt * 0.085) % 1;
+          const idx = Math.min(arc.length - 2, Math.max(1, Math.floor(progress * (arc.length - 1))));
+          const nextBearing = bearingDeg(arc[idx - 1], arc[idx + 1]);
+          planeMarker.setLatLng(arc[idx]);
+          const el = planeMarker.getElement()?.querySelector('.plane-marker');
+          if (el) el.style.transform = `rotate(${nextBearing.toFixed(1)}deg)`;
+        }
+        state.planeAnimations[animSlot] = requestAnimationFrame(tick);
+      };
+      state.planeAnimations[animSlot] = requestAnimationFrame(tick);
+    } else {
+      const fallback = L.polyline([a, b], { color: '#38bdf8', weight: 4, opacity: 0.85, dashArray: '5 6' })
+        .addTo(state.map)
+        .bindTooltip(`🛣️ ${esc(seg.label)}`, { sticky: true });
+      state.mapLayers.push(fallback);
+
+      const url = `https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
+      fetch(url)
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data?.routes?.[0] || state.selectedId !== requestTripId) return;
+          state.map.removeLayer(fallback);
+          const r = data.routes[0];
+          const road = L.polyline(r.geometry.coordinates.map(c => [c[1], c[0]]), {
+            color: '#38bdf8',
+            weight: 4.5,
+            opacity: 0.92
+          }).addTo(state.map)
+            .bindTooltip(`🛣️ ${esc(seg.label)} · ${(r.distance / 1000).toFixed(0)} km · ${Math.round(r.duration / 60)} min`, { sticky: true });
+          state.mapLayers.push(road);
+        })
+        .catch(() => {});
+    }
+  });
+
+  if (allPts.length) {
+    state.map.fitBounds(L.latLngBounds(allPts).pad(0.16), { animate: true });
+  }
+}
+
+function renderMapViews() {
+  const t = getTrip();
+  const views = t.map?.views || [{ id: 'all', label: 'Full globe route', type: 'bounds' }];
+  document.getElementById('mapViews').innerHTML = views.map((v, idx) =>
+    `<button class="map-view-btn ${idx === 0 ? 'active' : ''}" data-view="${esc(v.id)}" type="button">${esc(v.label)}</button>`
+  ).join('');
+}
+
+function focusMapView(viewId) {
+  if (!state.map) return;
+  const t = getTrip();
+  const v = (t.map?.views || []).find(x => x.id === viewId);
+  if (!v) return;
+  if (v.type === 'bounds') {
+    const pts = (t.map.locations || []).map(l => l.latlng);
+    if (pts.length) state.map.fitBounds(L.latLngBounds(pts).pad(0.16), { animate: true });
+  } else if (v.type === 'destinationBounds') {
+    const pts = (t.map.locations || []).filter(l => !['DEL', 'LKO', 'HYD'].includes(l.key)).map(l => l.latlng);
+    if (pts.length) state.map.fitBounds(L.latLngBounds(pts).pad(0.2), { animate: true });
+  } else if (v.center) {
+    state.map.setView(v.center, v.zoom || 10, { animate: true });
+  }
+}
+
+function renderDays() {
+  const t = getTrip();
+  const days = t.days || [];
+  document.getElementById('dayCountBadge').textContent = `${days.length} Days · Dynamic Timeline`;
+
+  const filterButtons = [{ id: 'all', label: `All ${days.length} days` }, ...days.map(d => ({ id: String(d.day), label: `Day ${d.day}` }))];
+  document.getElementById('dayFilters').innerHTML = filterButtons.map(b =>
+    `<button class="day-tab ${String(state.dayFilter) === b.id ? 'active' : ''}" data-day="${b.id}" type="button">${esc(b.label)}</button>`
+  ).join('');
+
+  const visibleDays = state.dayFilter === 'all' ? days : days.filter(d => String(d.day) === String(state.dayFilter));
+  document.getElementById('dayList').innerHTML = visibleDays.map(d => {
+    const actsHtml = (d.activities || []).map(act => {
+      const iconName = activityIcons[act.icon] || 'sparkles';
+      return `<li class="flex items-center gap-2 rounded-xl bg-sand/70 px-3 py-2 text-xs font-semibold text-teal">
+        <i data-lucide="${iconName}" class="h-3.5 w-3.5 shrink-0 text-coral"></i>
+        <span>${esc(act.name)}</span>
+      </li>`;
+    }).join('');
+
+    const advHtml = d.optionalAdventure
+      ? `<div class="adventure-box mt-3 flex items-center justify-between gap-2 px-3 py-2 text-xs">
+          <span class="flex items-center gap-1.5 font-bold text-teal"><i data-lucide="zap" class="h-3.5 w-3.5 text-coral"></i> Optional Adventure: ${esc(d.optionalAdventure.name)}</span>
+          <b class="shrink-0 text-coral">${esc(d.optionalAdventure.cost)}</b>
+        </div>`
+      : '';
+
+    return `<article class="reveal day-card flex flex-col justify-between p-5">
+      <div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <small class="text-[11px] font-extrabold uppercase tracking-wider text-coral">DAY ${d.day} · ${esc(d.date)} · ${esc(d.city)}</small>
+            <h3 class="mt-1 text-xl font-extrabold text-teal">${esc(d.title)}</h3>
+          </div>
+          <span class="float-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal/5 text-coral">
+            <i data-lucide="compass" class="h-5 w-5"></i>
+          </span>
+        </div>
+        <p class="mt-2.5 text-sm leading-relaxed text-teal/75">${esc(d.summary)}</p>
+
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">${actsHtml}</ul>
+        ${advHtml}
+      </div>
+
+      <div class="mt-4 space-y-2.5">
+        <div class="grid gap-2 sm:grid-cols-2">
+          <div class="stay-box px-3 py-2">
+            <small class="block text-[10px] font-extrabold uppercase text-teal/70">Stay (3 sharing 1 room)</small>
+            <b class="block text-xs text-teal">${esc(d.stay?.name || '—')}</b>
+            <span class="text-[11px] text-teal/70">${esc(d.stay?.totalRange || '')} ${d.stay?.perPersonRange && d.stay.perPersonRange !== '—' ? '→ ' + esc(d.stay.perPersonRange) : ''}</span>
+          </div>
+          <div class="transfer-box px-3 py-2">
+            <small class="block text-[10px] font-extrabold uppercase text-coral">Transport / Route</small>
+            <b class="block text-xs text-teal">${esc(d.transport?.mode || '—')}</b>
+            <span class="text-[11px] text-teal/70">${esc(d.transport?.cost || '')}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between border-t border-teal/10 pt-2.5 text-xs">
+          <span class="font-semibold text-teal/65">Estimated day budget</span>
+          <b class="text-coral">${esc(d.dayCostRange || 'Included')}</b>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  observe();
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderBudget() {
+  const t = getTrip();
+  const b = t.budget;
+  const mult = state.budgetMode === 'group' ? (t.travelers || 3) : 1;
+  const originInfo = b.flightEstimates?.[state.origin] || { label: state.origin, min: 22000, max: 30000, route: '' };
+  const includeFlights = document.getElementById('includeFlightsToggle').checked;
+  const pct = Number(document.getElementById('bufferSelect').value || 0);
+
+  const addonsSelected = [...document.querySelectorAll('.extra:checked')].reduce((sum, el) => sum + Number(el.value || 0), 0);
+
+  document.getElementById('budgetScopeLabel').textContent = state.budgetMode === 'group' ? `Group (${t.travelers || 3} Travelers)` : 'Per Person';
+  document.getElementById('cityName').textContent = originInfo.label;
+  document.getElementById('flightRouteBadge').textContent = originInfo.route || '';
+
+  const landMin = b.perPersonLand.min * mult + addonsSelected * mult;
+  const landMax = b.perPersonLand.max * mult + addonsSelected * mult;
+  const flightMin = includeFlights ? originInfo.min * mult : 0;
+  const flightMax = includeFlights ? originInfo.max * mult : 0;
+
+  const totalMin = landMin + flightMin;
+  const totalMax = landMax + flightMax;
+  const mid = Math.round((totalMin + totalMax) / 2);
+  const buffer = Math.round(mid * pct / 100);
+
+  document.getElementById('landRangeDisplay').textContent = `${money(landMin)} – ${money(landMax)}`;
+  document.getElementById('flightEstimateText').textContent = originInfo.route || '';
+  document.getElementById('flightEstimateValue').textContent = `${money(originInfo.min * mult)}–${money(originInfo.max * mult)}`;
+  document.getElementById('midpointTotal').textContent = money(mid);
+  document.getElementById('bufferLabel').textContent = `${pct}% contingency reserve`;
+  document.getElementById('bufferAmount').textContent = money(buffer);
+  document.getElementById('grandTotal').textContent = money(mid + buffer);
+
+  document.getElementById('budgetRows').innerHTML = (b.breakdown || []).map(row => `
+    <article class="rounded-2xl bg-sand p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <b class="text-sm text-teal">${esc(row.category)}</b>
+        <b class="text-sm text-coral">${money(row.min * mult)}${row.max !== row.min ? ' – ' + money(row.max * mult) : ''}</b>
+      </div>
+      <p class="mt-1 text-xs text-teal/65">${esc(row.note)}</p>
+    </article>
+  `).join('') + `
+    <article class="rounded-2xl border border-teal/15 bg-sand/50 p-4 text-xs text-teal/80">
+      <b>Room-sharing savings:</b> Stay costs are split across ${t.travelers || 3} travelers sharing one room, keeping accommodation under ₹1,300 per person per night across all bases.
+    </article>
+  `;
+}
+
+function renderOptionalAddons() {
+  const t = getTrip();
+  const addons = t.budget?.optionalAddons || [];
+  const wrap = document.getElementById('optionalWrap');
+  if (!addons.length) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  document.getElementById('optionalGrid').innerHTML = addons.map(a => `
+    <label class="optional">
+      <span class="flex items-center gap-2 font-semibold text-teal">
+        <input class="extra accent-coral" type="checkbox" value="${Number(a.cost)}">
+        ${esc(a.name)}
+      </span>
+      <b class="text-coral">+${money(a.cost)}</b>
+    </label>
+  `).join('');
+  document.querySelectorAll('.extra').forEach(el => el.addEventListener('change', renderBudget));
+}
+
+function renderComparisonTable() {
+  document.getElementById('compareBody').innerHTML = state.trips.map(t => {
+    const active = t.id === state.selectedId;
+    return `<tr class="${active ? 'bg-teal/5' : 'hover:bg-sand/60'} transition">
+      <td class="px-5 py-4 font-extrabold text-teal">${esc(t.tabLabel)}</td>
+      <td class="px-4 py-4 text-teal/80"><b>${esc(t.comparison?.durationLabel || t.days.length + ' Days')}</b><br><span class="text-xs text-teal/60">${esc(t.dates)}</span></td>
+      <td class="px-4 py-4 text-teal/80"><b>${esc(t.comparison?.pace || 'Balanced')}</b><br><span class="text-xs text-teal/60">${esc(t.comparison?.vibe || '')}</span></td>
+      <td class="px-4 py-4 text-xs text-teal/75">${esc(t.comparison?.highlight || t.places.map(p => p.name).join(', '))}</td>
+      <td class="px-4 py-4 font-extrabold text-coral">${esc(t.budget?.perPersonLand?.label || '—')}</td>
+      <td class="px-4 py-4 text-right">
+        <button data-compare-trip="${esc(t.id)}" type="button" class="rounded-full px-3.5 py-1.5 text-xs font-bold ${active ? 'bg-teal text-white' : 'border border-teal/25 bg-white text-teal hover:border-teal'}">
+          ${active ? 'Selected' : 'View plan'}
+        </button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function renderPanel() {
+  const t = getTrip();
+  const l = t.logistics || {};
+  const panel = document.getElementById('panel');
+
+  if (state.activeInfoTab === 'flights') {
+    panel.innerHTML = `
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-lg font-extrabold text-teal">3-Traveler Flight Plan (Delhi / Lucknow + Hyderabad)</h3>
+        <span class="rounded-full bg-sand px-3 py-1 text-xs font-bold text-teal">Land near Day 1 city</span>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        ${(l.flights || []).map(f => `
+          <article class="rounded-2xl bg-sand p-4">
+            <small class="text-[11px] font-extrabold uppercase text-coral">${esc(f.origin)}</small>
+            <b class="mt-1 block text-sm text-teal">${esc(f.route)}</b>
+            <p class="mt-2 text-xs leading-relaxed text-teal/75">${esc(f.note)}</p>
+          </article>
+        `).join('')}
+      </div>`;
+  } else if (state.activeInfoTab === 'stays') {
+    panel.innerHTML = `
+      <h3 class="mb-3 text-lg font-extrabold text-teal">Airbnb Stays · 3 Travelers Sharing One Room</h3>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        ${(l.stays || []).map(s => `
+          <article class="rounded-2xl bg-sand p-4">
+            <small class="text-[11px] font-extrabold uppercase text-coral">${esc(s.area)}</small>
+            <b class="mt-1 block text-sm text-teal">${esc(s.type)}</b>
+            <p class="mt-2 text-xs font-semibold text-teal/80">${esc(s.range)}</p>
+          </article>
+        `).join('')}
+      </div>`;
+  } else if (state.activeInfoTab === 'entry') {
+    const e = l.entry || {};
+    panel.innerHTML = `
+      <div class="grid gap-4 sm:grid-cols-3">
+        <article class="rounded-2xl bg-sand p-4"><small class="text-[11px] font-extrabold uppercase text-coral">Visa &amp; Arrival</small><p class="mt-2 text-xs leading-relaxed text-teal/85">${esc(e.visa)}</p></article>
+        <article class="rounded-2xl bg-sand p-4"><small class="text-[11px] font-extrabold uppercase text-coral">SIM / eSIM</small><p class="mt-2 text-xs leading-relaxed text-teal/85">${esc(e.sim)}</p></article>
+        <article class="rounded-2xl bg-sand p-4"><small class="text-[11px] font-extrabold uppercase text-coral">Travel Insurance</small><p class="mt-2 text-xs leading-relaxed text-teal/85">${esc(e.insurance)}</p></article>
+      </div>`;
+  } else {
+    const faqs = l.faq || [];
+    panel.innerHTML = `
+      <div class="grid gap-4 sm:grid-cols-2">
+        ${faqs.map(item => `
+          <article class="rounded-2xl bg-sand p-4">
+            <b class="text-sm text-teal">${esc(item.q)}</b>
+            <p class="mt-1.5 text-xs leading-relaxed text-teal/75">${esc(item.a)}</p>
+          </article>
+        `).join('')}
+        <article class="rounded-2xl bg-sand p-4">
+          <b class="text-sm text-teal">Card vs. Cash tip</b>
+          <p class="mt-1.5 text-xs leading-relaxed text-teal/75">Use a zero-forex debit/credit card for hotels and Grab, always pay in local currency (decline DCC), and carry small local cash for street food, boats, and park fees.</p>
+        </article>
+      </div>`;
+  }
+}
+
+function renderChecklist() {
+  const t = getTrip();
+  const items = t.checklist || [];
+  const storageKey = `trip_checklist_${t.id}`;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch {}
+
+  document.getElementById('checkTotal').textContent = items.length;
+  document.getElementById('checks').innerHTML = items.map((label, idx) => `
+    <label class="check-item">
+      <input type="checkbox" data-check-idx="${idx}" class="mt-0.5 accent-coral" ${saved[idx] ? 'checked' : ''}>
+      <span>${esc(label)}</span>
+    </label>
+  `).join('');
+
+  const updateProgress = () => {
+    const boxes = [...document.querySelectorAll('#checks [data-check-idx]')];
+    const nextState = {};
+    let done = 0;
+    boxes.forEach(b => {
+      if (b.checked) {
+        done++;
+        nextState[b.dataset.checkIdx] = true;
+      }
+    });
+    document.getElementById('checkCount').textContent = done;
+    document.getElementById('progress').style.width = boxes.length ? Math.round((done / boxes.length) * 100) + '%' : '0%';
+    try { localStorage.setItem(storageKey, JSON.stringify(nextState)); } catch {}
+  };
+
+  document.querySelectorAll('#checks [data-check-idx]').forEach(b => b.addEventListener('change', updateProgress));
+  updateProgress();
+}
+
+function selectTrip(id) {
+  if (!state.tripsById[id]) return;
+  state.selectedId = id;
+  state.dayFilter = 'all';
+  try { history.replaceState(null, '', '#' + id); } catch {}
+  drawTripTabs();
+  renderHero();
+  renderDays();
+  renderOptionalAddons();
+  renderBudget();
+  renderComparisonTable();
+  renderPanel();
+  renderChecklist();
+  updateMap();
+}
+
+function copyItineraryText() {
+  const t = getTrip();
+  const lines = [
+    `${t.title} (${t.dates} · ${t.roomNote})`,
+    `Land budget: ${t.budget?.perPersonLand?.label} per person (excluding flights)`,
+    '',
+    ...t.days.map(d => `DAY ${d.day} (${d.date}) — ${d.title} [${d.city}]\nStay: ${d.stay?.name} (${d.stay?.totalRange} → ${d.stay?.perPersonRange})\nTransport: ${d.transport?.mode} (${d.transport?.cost})\nActivities: ${d.activities.map(a => a.name).join(', ')}${d.optionalAdventure ? `\nOptional Adventure: ${d.optionalAdventure.name}` : ''}\n`),
+  ];
+  navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+    const btn = document.getElementById('copySummaryBtn');
+    const old = btn.innerHTML;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.innerHTML = old; if (window.lucide) lucide.createIcons(); }, 1800);
+  }).catch(() => {});
+}
+
+function observe() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(x => x.classList.add('visible'));
+    return;
+  }
+  const o = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      o.unobserve(e.target);
+    }
+  }), { threshold: 0.1 });
+  els.forEach(x => o.observe(x));
+}
+
+function updateOffset() {
+  const h = document.querySelector('header').offsetHeight;
+  const p = document.getElementById('destinations').offsetHeight;
+  document.documentElement.style.setProperty('--anchor-offset', (h + p + 16) + 'px');
+}
+
+async function bootstrap() {
+  try {
+    const manifestRes = await fetch('itineraries/manifest.json');
+    if (!manifestRes.ok) throw new Error('Manifest failed');
+    const manifest = await manifestRes.json();
+
+    const loaded = await Promise.all(
+      (manifest.trips || []).map(async file => {
+        const res = await fetch(`itineraries/${file}`);
+        if (!res.ok) throw new Error(`Failed loading ${file}`);
+        return res.json();
+      })
+    );
+
+    state.trips = loaded;
+    loaded.forEach(t => { state.tripsById[t.id] = t; });
+
+    const hashId = location.hash.replace('#', '');
+    const initialId = state.tripsById[hashId] ? hashId : (state.tripsById[manifest.defaultTripId] ? manifest.defaultTripId : loaded[0].id);
+
+    state.selectedId = initialId;
+    drawTripTabs();
+    renderHero();
+    renderDays();
+    renderOptionalAddons();
+    renderBudget();
+    renderComparisonTable();
+    renderPanel();
+    renderChecklist();
+    if (window.L) initMap();
+    observe();
+    updateOffset();
+    if (window.lucide) lucide.createIcons();
+  } catch (err) {
+    console.error(err);
+    document.getElementById('loadError').classList.remove('hidden');
+  }
+}
+
+addEventListener('resize', updateOffset);
+
+document.getElementById('tripTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-trip]');
+  if (b) selectTrip(b.dataset.trip);
+});
+
+document.getElementById('compareBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-compare-trip]');
+  if (b) {
+    selectTrip(b.dataset.compareTrip);
+    document.getElementById('top').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('dayFilters').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]');
+  if (!b) return;
+  state.dayFilter = b.dataset.day;
+  renderDays();
+});
+
+document.getElementById('cityButtons').addEventListener('click', e => {
+  const b = e.target.closest('[data-city]');
+  if (!b) return;
+  state.origin = b.dataset.city;
+  document.querySelectorAll('.city-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderBudget();
+});
+
+document.getElementById('viewModeButtons').addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]');
+  if (!b) return;
+  state.budgetMode = b.dataset.mode;
+  document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderBudget();
+});
+
+document.getElementById('bufferSelect').addEventListener('change', renderBudget);
+document.getElementById('includeFlightsToggle').addEventListener('change', renderBudget);
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  state.activeInfoTab = b.dataset.tab;
+  document.querySelectorAll('#tabs [data-tab]').forEach(x => x.classList.toggle('active', x === b));
+  renderPanel();
+});
+
+document.getElementById('mapViews').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (!b) return;
+  document.querySelectorAll('#mapViews [data-view]').forEach(x => x.classList.toggle('active', x === b));
+  focusMapView(b.dataset.view);
+});
+
+document.getElementById('mapLayers').addEventListener('click', e => {
+  const b = e.target.closest('[data-style]');
+  if (!b || !state.map) return;
+  state.activeMapStyle = b.dataset.style;
+  Object.values(state.baseLayers).forEach(l => state.map.removeLayer(l));
+  state.baseLayers[state.activeMapStyle].addTo(state.map);
+  document.querySelectorAll('#mapLayers [data-style]').forEach(x => x.classList.toggle('active', x === b));
+  document.getElementById('tileAttribution').innerHTML = state.activeMapStyle === 'satellite'
+    ? 'Satellite imagery © Esri · Place labels © CartoDB'
+    : 'Street map © OpenStreetMap';
+});
+
+document.getElementById('motionBtn').onclick = e => {
+  const p = document.body.classList.toggle('motion-paused');
+  e.currentTarget.textContent = p ? 'Motion: Off' : 'Motion: On';
+};
+
+document.getElementById('printPdfBtn').onclick = () => window.print();
+document.getElementById('heroPdfBtn').onclick = () => window.print();
+document.getElementById('copySummaryBtn').onclick = copyItineraryText;
+
+bootstrap();
 </script>
 </body>
 </html>

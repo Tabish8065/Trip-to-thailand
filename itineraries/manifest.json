@@ -1,0 +1,9 @@
+{
+  "defaultTripId": "vietnam-5d",
+  "trips": [
+    "vietnam-5d.json",
+    "thailand-phuket-krabi-5d.json",
+    "thailand-bkk-pattaya-phuket-7d.json",
+    "thailand-bkk-pattaya-5d.json"
+  ]
+}

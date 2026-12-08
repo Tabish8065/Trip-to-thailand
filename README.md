@@ -1,22 +1,26 @@
-# Thailand March 2027 — Phuket & Bangkok (6 Days)
+# Trip Planner · Vietnam & Thailand (2026)
 
-Interactive static travel itinerary website for **Sat 20 – Thu 25 March 2027** for **1 traveller from Hyderabad and 2 travellers from Delhi**.
+Interactive static travel planner powered by separate per-trip JSON files in `itineraries/`, designed for **3 travelers sharing one room** (2 from Delhi/Lucknow + 1 from Hyderabad).
 
-## Files
-- `index.html` — Self-contained responsive website with the Phuket-first route, 6-day itinerary, payment guidance, flight/stay/entry tabs, dynamic HYD/DEL budget calculator, optionals, and booking checklist.
-- `itinerary.png` — High-resolution 6-day itinerary poster.
-- `backdrop.png` — Website hero and poster backdrop image.
+## Structure
+- `index.html` — Dynamic template that reads `itineraries/manifest.json` and renders each trip's hero, globe-style curved flight map, day-by-day itinerary (2 to 10+ days), budget calculator, comparison table, logistics/FAQ, PDF print view, and checklist.
+- `completed-trips.html` — Archive page for completed trips.
+- `itineraries/manifest.json` — Ordered list of active itinerary JSON filenames and default trip ID.
+- `itineraries/_template.json` — Reusable template for adding new trips.
+- `itineraries/vietnam-5d.json` — Vietnam (5 Days: Hanoi → Ha Long → Ninh Binh → Da Nang → Ba Na Hills).
+- `itineraries/thailand-phuket-krabi-5d.json` — Thailand (5 Days: Krabi → Phuket).
+- `itineraries/thailand-bkk-pattaya-phuket-7d.json` — Thailand (7 Days: Bangkok → Pattaya → Phuket).
+- `itineraries/thailand-bkk-pattaya-5d.json` — Thailand (5 Days: Bangkok → Pattaya).
+- `backdrop.png`, `assets/backdrop-vietnam.jpg`, `assets/backdrop-bangkok.jpg` — Destination hero backdrops.
 
-## Final plan
-- **Route:** India → Phuket (3 nights) → Bangkok (2 nights) → Home
-- **Dates:** Saturday 20 March – Thursday 25 March 2027
-- **Core budget before buffer:** ₹57,200 per person from Hyderabad; ₹59,900 per person from Delhi
-- **Buffer:** 5%, kept separate
-- **Included adventures:** Phi Phi speedboat and Hanuman World
-- **Optional extras:** Muay Thai, Mahanakhon SkyWalk, jet ski/parasailing, and a night out
+## Adding a New Itinerary
+1. Copy `itineraries/_template.json` to `itineraries/<your-trip>.json`.
+2. Fill in your trip metadata, `places`, `map`, `days` (any number of days), `budget`, `logistics`, and `checklist`.
+3. Add `"<your-trip>.json"` to `itineraries/manifest.json`.
 
-## Host on GitHub Pages
-1. Push changes to the `main` branch.
-2. Open **Settings → Pages**.
-3. Set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. The site will be available at `https://tabish8065.github.io/Trip-to-thailand/`.
+## Local Preview
+Because `index.html` fetches `.json` files via `fetch()`, preview using a local HTTP server (or GitHub Pages):
+```bash
+python -m http.server 8000
+```
+Then open `http://localhost:8000`.
