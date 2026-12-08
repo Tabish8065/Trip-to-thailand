@@ -1,32 +1,22 @@
 {
   "id": "vietnam-5d",
-  "tabLabel": "🇻🇳 Vietnam · 5D",
+  "tabLabel": "🇻🇳 Vietnam · Hanoi + Da Nang · 5D",
   "country": "Vietnam",
-  "title": "Vietnam · Hanoi to Da Nang",
+  "title": "Vietnam · Karst to Coast",
   "heroHeadline": "Vietnam,",
   "heroHighlight": "karst to coast.",
-  "subtitle": "Hanoi Old Quarter, Ha Long Bay cruise, Ninh Binh limestone valleys, and Da Nang’s Golden Bridge in 5 balanced days.",
+  "subtitle": "Ha Long Bay, Ninh Binh karst valleys & Da Nang Golden Bridge for 2 travelers sharing one room with tour shuttles & Da Nang scooty.",
   "dates": "20–24 March",
   "durationDays": 5,
-  "travelers": 3,
-  "roomNote": "3 travelers · 1 shared room",
-  "backdropImage": "assets/backdrop-vietnam.jpg",
-  "heroRouteLabel": "India → Hanoi → Ha Long → Ninh Binh → Da Nang",
+  "travelers": 2,
+  "roomNote": "2 travelers · 1 shared room",
+  "backdropImage": "assets/vietnam/backdrop.jpg",
+  "heroRouteLabel": "India (LKO + HYD) → Hanoi → Ha Long Bay → Ninh Binh → Da Nang",
   "places": [
     {
       "name": "Hanoi",
       "nights": 3,
       "tag": "Old Quarter & day trips"
-    },
-    {
-      "name": "Ha Long Bay",
-      "nights": 0,
-      "tag": "Day cruise & kayaking"
-    },
-    {
-      "name": "Ninh Binh",
-      "nights": 0,
-      "tag": "Tam Coc & Mua Cave"
     },
     {
       "name": "Da Nang",
@@ -37,50 +27,22 @@
   "map": {
     "center": [
       18.5,
-      100.0
+      106.8
     ],
     "zoom": 5,
     "views": [
       {
         "id": "all",
-        "label": "Full globe route",
+        "label": "Full route",
         "type": "bounds"
       },
       {
         "id": "destination",
-        "label": "Vietnam only",
+        "label": "Vietnam",
         "type": "destinationBounds"
-      },
-      {
-        "id": "north",
-        "label": "Hanoi & Bays",
-        "center": [
-          20.75,
-          106.4
-        ],
-        "zoom": 8
-      },
-      {
-        "id": "central",
-        "label": "Da Nang & Ba Na",
-        "center": [
-          16.03,
-          108.15
-        ],
-        "zoom": 11
       }
     ],
     "locations": [
-      {
-        "key": "DEL",
-        "name": "Delhi (DEL)",
-        "latlng": [
-          28.5562,
-          77.1
-        ],
-        "kind": "airport",
-        "note": "2 travelers (Delhi / Lucknow) → Hanoi"
-      },
       {
         "key": "LKO",
         "name": "Lucknow (LKO)",
@@ -89,7 +51,7 @@
           80.8893
         ],
         "kind": "airport",
-        "note": "Lucknow origin → Hanoi (via DEL/CCU)"
+        "note": "Origin: 1 traveler (Lucknow)"
       },
       {
         "key": "HYD",
@@ -99,162 +61,66 @@
           78.4294
         ],
         "kind": "airport",
-        "note": "1 traveler (Hyderabad) → Hanoi (via SGN/BKK)"
+        "note": "Origin: 1 traveler (Hyderabad)"
       },
       {
         "key": "HAN",
-        "name": "Hanoi Airport (HAN)",
+        "name": "Hanoi (HAN)",
         "latlng": [
           21.2212,
           105.8072
         ],
         "kind": "airport",
-        "note": "Day 1 arrival airport for North Vietnam"
-      },
-      {
-        "key": "HOANKIEM",
-        "name": "Hoan Kiem · Hanoi",
-        "latlng": [
-          21.0285,
-          105.8542
-        ],
-        "kind": "stay",
-        "note": "Base Days 1–3 · ₹1,500–2,200/night total"
-      },
-      {
-        "key": "HALONG",
-        "name": "Ha Long Bay",
-        "latlng": [
-          20.9101,
-          107.1839
-        ],
-        "kind": "boat",
-        "note": "Day 2 · Cruise, Kayaking & Sung Sot Cave"
-      },
-      {
-        "key": "NINHBINH",
-        "name": "Ninh Binh · Tam Coc",
-        "latlng": [
-          20.2156,
-          105.9344
-        ],
-        "kind": "mountain",
-        "note": "Day 3 · Tam Coc boats, Mua Cave & Hoa Lu"
+        "note": "Day 1 arrival"
       },
       {
         "key": "DAD",
-        "name": "Da Nang Airport (DAD)",
+        "name": "Da Nang (DAD)",
         "latlng": [
           16.0439,
           108.1994
         ],
         "kind": "airport",
-        "note": "Day 4 domestic flight arrival from Hanoi"
-      },
-      {
-        "key": "MYKHE",
-        "name": "My Khe Beach · Da Nang",
-        "latlng": [
-          16.0544,
-          108.2478
-        ],
-        "kind": "beach",
-        "note": "Base Day 4 · ₹1,500–2,000/night total"
-      },
-      {
-        "key": "MARBLE",
-        "name": "Marble Mountains & Son Tra",
-        "latlng": [
-          16.0029,
-          108.2636
-        ],
-        "kind": "temple",
-        "note": "Day 4 · Caves, pagoda & coastal sunset"
-      },
-      {
-        "key": "BANAHILLS",
-        "name": "Ba Na Hills · Golden Bridge",
-        "latlng": [
-          15.9969,
-          107.9881
-        ],
-        "kind": "activity",
-        "note": "Day 5 · Cable car, French Village & Fantasy Park"
+        "note": "Day 5 departure"
       }
     ],
     "segments": [
       {
-        "from": "DEL",
-        "to": "HAN",
-        "type": "flight",
-        "label": "Delhi → Hanoi (2 travelers w/ LKO)"
-      },
-      {
         "from": "LKO",
         "to": "HAN",
         "type": "flight",
-        "label": "Lucknow → Hanoi"
+        "label": "Lucknow → Hanoi (1 pax)"
       },
       {
         "from": "HYD",
         "to": "HAN",
         "type": "flight",
-        "label": "Hyderabad → Hanoi (1 traveler)"
-      },
-      {
-        "from": "HAN",
-        "to": "HOANKIEM",
-        "type": "road",
-        "label": "Airport → Hoan Kiem Airbnb"
-      },
-      {
-        "from": "HOANKIEM",
-        "to": "HALONG",
-        "type": "road",
-        "label": "Hanoi ↔ Ha Long Bay"
-      },
-      {
-        "from": "HOANKIEM",
-        "to": "NINHBINH",
-        "type": "road",
-        "label": "Hanoi ↔ Ninh Binh"
+        "label": "Hyderabad → Hanoi (1 pax)"
       },
       {
         "from": "HAN",
         "to": "DAD",
         "type": "flight",
-        "label": "Day 4 Flight · Hanoi → Da Nang"
-      },
-      {
-        "from": "DAD",
-        "to": "MYKHE",
-        "type": "road",
-        "label": "Da Nang Airport → My Khe Beach"
-      },
-      {
-        "from": "MYKHE",
-        "to": "BANAHILLS",
-        "type": "road",
-        "label": "My Khe → Ba Na Hills"
+        "label": "Domestic flight Hanoi → Da Nang"
       }
     ]
   },
   "facts": [
     {
       "label": "Duration",
-      "value": "5 Days · 20–24 March"
+      "value": "5 Days / 4 Nights"
     },
     {
-      "label": "Origin Flights",
-      "value": "DEL/LKO (2) + HYD (1) → HAN"
+      "label": "Flights",
+      "value": "LKO (1) + HYD (1)"
     },
     {
-      "label": "Domestic Flight",
-      "value": "Hanoi → Da Nang (₹2.5k–3.5k)"
+      "label": "Stay Style",
+      "value": "Airbnb · 2 sharing 1 room"
     },
     {
       "label": "Land Budget",
-      "value": "₹22,500 – ₹32,500 pp"
+      "value": "₹23,000 – ₹33,000 pp"
     }
   ],
   "days": [
@@ -263,151 +129,105 @@
       "date": "20 March",
       "city": "Hanoi",
       "title": "Hanoi Arrival & Old Quarter",
-      "summary": "Touch down in Hanoi, take a Grab into Hoan Kiem, stroll around the lake, explore the Old Quarter lanes and St. Joseph’s Cathedral.",
+      "summary": "Airport bus 86 or Grab into Hoan Kiem, stroll Hoan Kiem Lake, Old Quarter lanes, St. Joseph's Cathedral.",
       "stay": {
         "name": "Hoan Kiem Airbnb",
         "totalRange": "₹1,500–2,200 total",
-        "perPersonRange": "₹500–750 pp"
+        "perPersonRange": "₹750–1,100 pp"
       },
       "transport": {
-        "mode": "Grab taxi from HAN Airport",
-        "cost": "₹400–600"
+        "mode": "Express Bus 86 / Grab",
+        "cost": "₹200–350 pp"
       },
       "activities": [
         {
-          "name": "Hoan Kiem Lake",
+          "name": "Hoan Kiem Lake & Old Quarter",
           "icon": "walk"
         },
         {
-          "name": "Old Quarter walking lanes",
-          "icon": "market"
-        },
-        {
-          "name": "St. Joseph’s Cathedral",
-          "icon": "temple"
-        },
-        {
-          "name": "Water Puppet Show (optional)",
-          "icon": "ticket"
+          "name": "Egg coffee & street pho",
+          "icon": "food"
         }
       ],
       "optionalAdventure": {
-        "name": "Cyclo ride through Old Quarter",
-        "cost": "Optional add-on"
+        "name": "Water Puppet Show",
+        "cost": "₹450 pp"
       },
-      "dayCostRange": "₹900–1,350 pp (stay + taxi)",
-      "image": {
-        "src": "assets/backdrop-vietnam.jpg",
-        "alt": "Hanoi Old Quarter and Hoan Kiem evening scene"
-      }
+      "dayCostRange": "₹1,200–1,800 pp"
     },
     {
       "day": 2,
       "date": "21 March",
       "city": "Ha Long Bay",
       "title": "Ha Long Bay Cruise",
-      "summary": "Full-day UNESCO limestone bay cruise with kayaking through emerald lagoons, exploring Sung Sot Cave, buffet lunch, and sunset deck views.",
+      "summary": "Full-day UNESCO limestone bay cruise, sea kayaking, Sung Sot Cave, buffet lunch & sunset deck.",
       "stay": {
-        "name": "Hoan Kiem Airbnb (return to Hanoi)",
+        "name": "Hoan Kiem Airbnb",
         "totalRange": "₹1,500–2,200 total",
-        "perPersonRange": "₹500–750 pp"
+        "perPersonRange": "₹750–1,100 pp"
       },
       "transport": {
-        "mode": "Round-trip expressway shuttle",
-        "cost": "Included in cruise"
+        "mode": "Shared tour shuttle",
+        "cost": "Included"
       },
       "activities": [
         {
-          "name": "Ha Long Bay day cruise",
+          "name": "Ha Long Bay cruise & kayaking",
           "icon": "boat"
-        },
-        {
-          "name": "Sea kayaking",
-          "icon": "adventure"
-        },
-        {
-          "name": "Sung Sot (Surprise) Cave",
-          "icon": "mountain"
-        },
-        {
-          "name": "Buffet lunch on board",
-          "icon": "food"
-        },
-        {
-          "name": "Sunset deck",
-          "icon": "camera"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹3,500–4,500 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80",
-        "alt": "Ha Long Bay limestone karsts and emerald water"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹3,800–4,800 pp"
     },
     {
       "day": 3,
       "date": "22 March",
       "city": "Ninh Binh",
       "title": "Ninh Binh Karst Valley",
-      "summary": "Rowboat along Tam Coc’s river cliffs, climb 500 steps to Mua Cave viewpoint, cycle quiet village roads, and visit Hoa Lu ancient capital.",
+      "summary": "Tam Coc sampan boat ride, Mua Cave 500-step viewpoint hike, countryside cycling, Hoa Lu.",
       "stay": {
-        "name": "Hoan Kiem Airbnb (final Hanoi night)",
+        "name": "Hoan Kiem Airbnb",
         "totalRange": "₹1,500–2,200 total",
-        "perPersonRange": "₹500–750 pp"
+        "perPersonRange": "₹750–1,100 pp"
       },
       "transport": {
-        "mode": "Day tour bus / private car",
-        "cost": "Included in package"
+        "mode": "Shared day tour bus",
+        "cost": "Included"
       },
       "activities": [
         {
-          "name": "Tam Coc sampan boat ride",
-          "icon": "boat"
-        },
-        {
-          "name": "Mua Cave viewpoint hike",
+          "name": "Tam Coc & Mua Cave",
           "icon": "mountain"
-        },
-        {
-          "name": "Countryside cycling",
-          "icon": "adventure"
-        },
-        {
-          "name": "Hoa Lu ancient capital",
-          "icon": "temple"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹2,500–3,500 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80",
-        "alt": "Ninh Binh Tam Coc river valley and limestone peaks"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹2,800–3,800 pp"
     },
     {
       "day": 4,
       "date": "23 March",
       "city": "Da Nang",
-      "title": "Fly to Da Nang & Coast",
-      "summary": "Morning flight from Hanoi to Da Nang, check into My Khe Beach, explore Marble Mountain caves, ride around Son Tra Peninsula, and catch beach sunset.",
+      "title": "Fly to Da Nang & Scooty Coast Loop",
+      "summary": "Morning flight HAN→DAD, check into My Khe Beach, rent 1 shared scooty for Marble Mountain, Son Tra Peninsula & My Khe sunset.",
       "stay": {
         "name": "My Khe Beach Airbnb",
         "totalRange": "₹1,500–2,000 total",
-        "perPersonRange": "₹500–700 pp"
+        "perPersonRange": "₹750–1,000 pp"
       },
       "transport": {
-        "mode": "Domestic Flight (HAN → DAD)",
-        "cost": "₹2,500–3,500 pp"
+        "mode": "Flight HAN→DAD + 1 shared scooty",
+        "cost": "₹2,800–3,800 pp"
       },
       "activities": [
         {
-          "name": "Marble Mountain caves & pagodas",
-          "icon": "temple"
-        },
-        {
-          "name": "Son Tra Peninsula",
-          "icon": "camera"
+          "name": "Marble Mountain & Son Tra",
+          "icon": "mountain"
         },
         {
           "name": "My Khe Beach sunset",
@@ -415,311 +235,184 @@
         }
       ],
       "optionalAdventure": {
-        "name": "Hai Van Pass motorbike ride",
-        "cost": "Optional adventure"
+        "name": "Hai Van Pass scooty ride",
+        "cost": "₹400 pp"
       },
-      "dayCostRange": "₹3,000–4,200 pp (flight + stay)",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&q=80",
-        "alt": "Da Nang coast and My Khe Beach"
-      }
+      "dayCostRange": "₹3,800–5,200 pp"
     },
     {
       "day": 5,
       "date": "24 March",
       "city": "Ba Na Hills",
-      "title": "Ba Na Hills & Departure",
-      "summary": "Ride one of the world’s longest cable cars up to the iconic Golden Bridge, wander the French Village and Fantasy Park before heading to the airport.",
+      "title": "Ba Na Hills Golden Bridge & Departure",
+      "summary": "Ride scooty or shared shuttle to Ba Na Hills cable car & Golden Bridge, then Grab to DAD for flights home.",
       "stay": {
-        "name": "Evening departure / Da Nang",
-        "totalRange": "Checkout",
+        "name": "Checkout",
+        "totalRange": "—",
         "perPersonRange": "—"
       },
       "transport": {
-        "mode": "Grab / private cab to Ba Na & DAD",
-        "cost": "Included / ₹400–600"
+        "mode": "Scooty / Grab to DAD",
+        "cost": "₹350 pp"
       },
       "activities": [
         {
-          "name": "Golden Bridge",
+          "name": "Golden Bridge & French Village",
           "icon": "camera"
-        },
-        {
-          "name": "Ba Na Hills cable car",
-          "icon": "mountain"
-        },
-        {
-          "name": "Fantasy Park",
-          "icon": "ticket"
-        },
-        {
-          "name": "French Village",
-          "icon": "walk"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹3,500–4,500 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80",
-        "alt": "Golden Bridge at Ba Na Hills near Da Nang"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹3,500–4,500 pp"
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "vn-airport-arrival",
-      "day": 1,
-      "timeLabel": "Day 1 · Afternoon",
-      "title": "Hanoi Airport Touchdown & Immigration",
-      "hookLine": "Wheels down in Hanoi! Clear immigration, grab Viettel SIMs, and meet your Grab cab.",
-      "mood": "morning",
-      "transportFromPrev": "plane",
-      "transportToNext": "cab",
-      "howToGoNext": "40-min Grab cab from HAN Airport to Hoan Kiem",
-      "estCost": "₹400–600 pp (cab + SIM)",
-      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Present Vietnam e-Visa printout & passport at immigration",
-        "Collect checked luggage & exchange small VND cash",
-        "Pick up Viettel / Vinaphone tourist SIM or activate eSIM",
-        "Book Grab taxi into Hanoi Old Quarter"
-      ]
-    },
-    {
-      "id": "vn-hanoi-old-quarter",
-      "day": 1,
-      "timeLabel": "Day 1 · Evening",
-      "title": "Hoan Kiem Check-in & Old Quarter Walk",
-      "hookLine": "Drop the bags, sip your first Vietnamese egg coffee, and wander lantern-lit lanes.",
-      "mood": "night",
-      "transportFromPrev": "cab",
-      "transportToNext": "cab",
-      "howToGoNext": "Early morning expressway shuttle to Ha Long Bay",
-      "estCost": "₹900–1,350 pp (stay + local)",
-      "image": "assets/backdrop-vietnam.jpg",
-      "checklist": [
-        "Check into Hoan Kiem shared Airbnb (3 travelers, 1 room)",
-        "Stroll around Hoan Kiem Lake & St. Joseph's Cathedral",
-        "Try pho, banh mi & egg coffee in Old Quarter",
-        "Optional: catch the Thang Long Water Puppet Show"
-      ]
-    },
-    {
-      "id": "vn-halong-cruise",
+      "id": "cp-halong",
       "day": 2,
-      "timeLabel": "Day 2 · Full Day",
-      "title": "Ha Long Bay Emerald Cruise",
-      "hookLine": "Sail past towering limestone karsts, kayak hidden lagoons, and climb Sung Sot Cave.",
+      "timeLabel": "Day 2 · Midday",
+      "title": "Ha Long Bay Kayaking",
+      "hookLine": "Paddle through emerald karst arches on a shared day cruise.",
       "mood": "coastal",
-      "transportFromPrev": "cab",
-      "transportToNext": "boat",
-      "howToGoNext": "Evening expressway shuttle back to Hanoi",
-      "estCost": "₹3,500–4,500 pp (cruise + lunch)",
-      "image": "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80",
+      "transportFromPrev": "bus",
+      "transportToNext": "bus",
+      "howToGoNext": "Expressway shuttle back to Hanoi",
+      "estCost": "₹3,800 pp",
+      "image": "assets/vietnam/day-02.jpg",
       "checklist": [
-        "Board day cruise at Tuan Chau / Ha Long Harbor",
-        "Kayak through emerald lagoons & limestone arches",
-        "Explore Sung Sot (Surprise) Cave",
-        "Enjoy buffet lunch & sunset deck views"
+        "Book shuttle-included cruise"
       ]
     },
     {
-      "id": "vn-ninh-binh",
-      "day": 3,
-      "timeLabel": "Day 3 · Full Day",
-      "title": "Ninh Binh Sampan Boats & Mua Cave",
-      "hookLine": "Drift past dramatic river cliffs in Tam Coc and conquer 500 steps for dragon-peak views.",
-      "mood": "mountain",
-      "transportFromPrev": "cab",
-      "transportToNext": "plane",
-      "howToGoNext": "Morning domestic flight HAN → Da Nang (DAD)",
-      "estCost": "₹2,500–3,500 pp",
-      "image": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Take a foot-rowed sampan boat ride through Tam Coc caves",
-        "Hike 500 stone steps to Mua Cave Dragon Peak",
-        "Cycle quiet village rice-paddy lanes",
-        "Visit Hoa Lu ancient capital before returning to Hanoi"
-      ]
-    },
-    {
-      "id": "vn-danang-coast",
-      "day": 4,
-      "timeLabel": "Day 4 · Afternoon & Sunset",
-      "title": "Fly to Da Nang & My Khe Beach Sunset",
-      "hookLine": "Touch down on the central coast, explore Marble Mountain caves, and catch ocean waves.",
-      "mood": "sunset",
-      "transportFromPrev": "plane",
-      "transportToNext": "cab",
-      "howToGoNext": "Morning cab / shuttle up to Ba Na Hills",
-      "estCost": "₹3,000–4,200 pp (flight + stay)",
-      "image": "https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Board morning HAN → DAD domestic flight",
-        "Check into My Khe Beach Airbnb & freshen up",
-        "Explore Marble Mountains caves & pagodas",
-        "Catch sunset along Son Tra Peninsula & My Khe Beach"
-      ]
-    },
-    {
-      "id": "vn-bana-hills",
+      "id": "cp-danang",
       "day": 5,
-      "timeLabel": "Day 5 · Morning to Departure",
-      "title": "Ba Na Hills Golden Bridge & Fly Home",
-      "hookLine": "Soar above misty mountains on the cable car and walk the iconic giant stone hands.",
+      "timeLabel": "Day 5 · Morning",
+      "title": "Ba Na Hills Golden Bridge",
+      "hookLine": "Cable car above the clouds to the giant stone hands.",
       "mood": "mountain",
-      "transportFromPrev": "cab",
+      "transportFromPrev": "scooter",
       "transportToNext": "plane",
-      "howToGoNext": "Evening cab to Da Nang Airport (DAD) for flight home",
-      "estCost": "₹3,500–4,500 pp",
-      "image": "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80",
+      "howToGoNext": "Grab to DAD for evening return flights",
+      "estCost": "₹3,500 pp",
+      "image": "assets/vietnam/day-05.jpg",
       "checklist": [
-        "Ride the record-breaking cable car to Ba Na Hills",
-        "Walk the Golden Bridge held by giant stone hands",
-        "Explore the French Village & Fantasy Park",
-        "Transfer to Da Nang Airport (DAD) for return flights to India"
+        "Start by 7:30 AM to beat tour crowds"
       ]
     }
   ],
   "budget": {
     "perPersonLand": {
-      "min": 22500,
-      "max": 32500,
-      "label": "₹22,500 – ₹32,500"
+      "min": 23000,
+      "max": 33000,
+      "label": "₹23,000 – ₹33,000"
     },
     "breakdown": [
       {
-        "category": "Stay (Airbnb · 3 sharing 1 room)",
-        "min": 2000,
-        "max": 3000,
-        "note": "Hoan Kiem (3N) + My Khe Beach (1N)"
+        "category": "Stay (2 sharing 1 room)",
+        "min": 3000,
+        "max": 4500,
+        "note": "3N Hoan Kiem + 1N My Khe split 2 ways"
       },
       {
-        "category": "Transport & Domestic Flight",
-        "min": 4000,
-        "max": 6000,
-        "note": "HAN → DAD flight + Grab taxis + shuttles"
+        "category": "Shared Transit, Scooty & Domestic",
+        "min": 3500,
+        "max": 5000,
+        "note": "HAN→DAD flight + Bus 86 + GrabBike + Da Nang scooty"
       },
       {
         "category": "Activities & Tours",
         "min": 10000,
         "max": 13000,
-        "note": "Ha Long cruise, Ninh Binh, Ba Na Hills, Marble Mtn"
+        "note": "Ha Long Bay, Ninh Binh & Ba Na Hills"
       },
       {
         "category": "Food & Coffee",
         "min": 2000,
         "max": 3000,
-        "note": "Pho, banh mi, egg coffee & local dinners"
+        "note": "Pho, banh mi & egg coffee"
       },
       {
-        "category": "Visa + SIM + Insurance",
+        "category": "e-Visa, SIM & Insurance",
         "min": 2500,
         "max": 2500,
-        "note": "Vietnam e-Visa (~₹2,100) + Viettel SIM + insurance"
+        "note": "Vietnam e-Visa (~₹2,100) + eSIM"
       }
     ],
     "flightEstimates": {
-      "DEL": {
-        "label": "Delhi (DEL)",
-        "travelers": 2,
-        "min": 22000,
-        "max": 30000,
-        "route": "DEL → HAN (direct / 1-stop)"
-      },
       "LKO": {
         "label": "Lucknow (LKO)",
-        "travelers": 2,
+        "travelers": 1,
         "min": 24000,
         "max": 33000,
-        "route": "LKO → HAN (via DEL / CCU)"
+        "route": "LKO → HAN · DAD → LKO"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 23000,
         "max": 32000,
-        "route": "HYD → HAN (via SGN / BKK)"
+        "route": "HYD → HAN · DAD → HYD"
       }
     },
     "optionalAddons": [
       {
-        "id": "vn-puppet",
-        "name": "Water Puppet Show (Hanoi)",
+        "id": "puppet",
+        "name": "Water Puppet Show",
         "cost": 450
       },
       {
-        "id": "vn-cyclo",
+        "id": "cyclo",
         "name": "Old Quarter Cyclo Ride",
         "cost": 500
-      },
-      {
-        "id": "vn-haivan",
-        "name": "Hai Van Pass Motorbike Ride",
-        "cost": 1400
       }
     ]
   },
   "comparison": {
-    "durationLabel": "5 Days",
+    "durationLabel": "5 Days / 4 Nights",
     "pace": "Active & Scenic",
-    "vibe": "Bays + Mountains + Heritage",
+    "vibe": "Bays, Mountains & Heritage",
     "highlight": "Ha Long Bay, Ninh Binh & Golden Bridge",
-    "bestFor": "Maximum variety per rupee"
+    "bestFor": "Scenic variety on a tight budget"
   },
   "logistics": {
     "flights": [
       {
-        "origin": "Delhi / Lucknow (2 travelers)",
-        "route": "DEL / LKO → Hanoi (HAN) · Return from Da Nang (DAD)",
-        "note": "Open-jaw ticket (into HAN, out of DAD) saves backtracking to Hanoi on Day 5."
+        "origin": "Lucknow (1 traveler)",
+        "route": "LKO → HAN · DAD → LKO",
+        "note": "Open-jaw return saves backtracking."
       },
       {
         "origin": "Hyderabad (1 traveler)",
-        "route": "HYD → Hanoi (HAN, via Ho Chi Minh City or Bangkok) · Return from DAD",
-        "note": "Book connecting leg into Hanoi on Day 1 morning so all 3 meet at Hoan Kiem."
+        "route": "HYD → HAN · DAD → HYD",
+        "note": "1-stop via SGN/BKK."
       }
     ],
     "stays": [
       {
-        "area": "Hanoi · Hoan Kiem (Days 1–3)",
-        "type": "Airbnb / Studio for 3",
-        "range": "₹1,500–2,200 total/night (₹500–750 pp)"
-      },
-      {
-        "area": "Da Nang · My Khe Beach (Day 4)",
-        "type": "Beachside Airbnb for 3",
-        "range": "₹1,500–2,000 total/night (₹500–700 pp)"
+        "area": "Hanoi & Da Nang (4N)",
+        "type": "Airbnb (1 double room for 2)",
+        "range": "₹1,500–2,200 total / night (₹750–1,100 pp)"
       }
     ],
     "entry": {
-      "visa": "Vietnam e-Visa required for Indian passport holders (~$25 / ₹2,100). Apply 2–3 weeks early on official portal.",
-      "sim": "Viettel or Vinaphone airport SIM / eSIM (~₹400–600 for 5 days unlimited data).",
-      "insurance": "Recommended (~₹500–700) especially if riding scooters on Hai Van Pass."
+      "visa": "Apply for Vietnam e-Visa online (~$25 / ₹2,100) 7+ days ahead.",
+      "sim": "Viettel eSIM (~₹400).",
+      "insurance": "Carry IDP + Indian DL if riding scooty in Da Nang."
     },
     "faq": [
       {
-        "q": "Why land in Hanoi and fly out of Da Nang?",
-        "a": "Multi-city (open-jaw) flights avoid wasting Day 5 flying back to Hanoi, letting you finish right at Ba Na Hills / Da Nang."
-      },
-      {
-        "q": "How do we get around cities?",
-        "a": "Use the Grab app for upfront fixed-price cabs and bikes—no haggling required."
-      },
-      {
-        "q": "Currency tip?",
-        "a": "Carry USD or INR for exchange in Old Quarter jewelry shops or withdraw VND from TPBank/VPBank ATMs with a zero-forex card."
+        "q": "Is GrabBike cheap in Hanoi?",
+        "a": "Yes—short rides in Hanoi cost ₹50–₹120 per ride."
       }
     ]
   },
   "checklist": [
-    "Apply for Vietnam e-Visa (all 3 travelers)",
-    "Book open-jaw flights: DEL/LKO & HYD → HAN, return DAD",
-    "Book Hanoi → Da Nang domestic flight (Day 4 morning)",
-    "Reserve Hoan Kiem Airbnb (3N) + My Khe Beach Airbnb (1N)",
-    "Pre-book Ha Long Bay cruise & Ninh Binh day tour",
-    "Install Grab app & link payment method",
-    "Purchase travel insurance + eSIM"
+    "Apply for Vietnam e-Visa",
+    "Book open-jaw LKO/HYD → HAN & DAD → Home flights",
+    "Book HAN→DAD domestic flight",
+    "Carry IDP + Indian DL for Da Nang scooty"
   ],
   "suggestions": []
 }

@@ -1,181 +1,518 @@
 {
   "id": "bali-indonesia-6d",
-  "tabLabel": "Bali (Ubud & Seminyak · 6D)",
+  "tabLabel": "🇮🇩 Bali · Ubud + Coast · 6D",
   "country": "Indonesia",
-  "title": "Bali – 6-Day Ubud, Nusa Penida & Seminyak Escape",
-  "heroHeadline": "Bali —",
-  "heroHighlight": "Ubud, Nusa Penida & Seminyak",
-  "subtitle": "6 days · 2 travelers (LKO + HYD) · 1 shared room · Shared transfers + 1 shared rental scooty",
-  "dates": "Flexible Dates",
+  "title": "Bali · Ubud, Nusa Penida & Seminyak",
+  "heroHeadline": "Bali,",
+  "heroHighlight": "terraces to cliffs.",
+  "subtitle": "Jungle swings, Nusa Penida T-Rex cliffs, Uluwatu fire dance & scooty-friendly beach cafés for 2 travelers sharing one room.",
+  "dates": "Flexible (Best: Apr–Oct / Mar shoulder)",
   "durationDays": 6,
   "travelers": 2,
-  "roomNote": "1 shared room",
-  "backdropImage": "backdrop.png",
-  "heroRouteLabel": "LKO + HYD -> DPS -> Ubud -> Nusa Penida -> Seminyak/Canggu -> DPS",
+  "roomNote": "2 travelers · 1 shared room",
+  "backdropImage": "assets/bali/backdrop.jpg",
+  "heroRouteLabel": "India (LKO + HYD) → Ubud (3N) → Nusa Penida → Seminyak (2N)",
   "places": [
-    { "name": "Ubud", "nights": "3N", "tag": "Rice Terraces & Culture" },
-    { "name": "Nusa Penida", "nights": "Day Trip", "tag": "Kelingking & Island Cliffs" },
-    { "name": "Seminyak / Canggu", "nights": "2N", "tag": "Beaches & Sunset Clubs" }
+    {
+      "name": "Ubud",
+      "nights": 3,
+      "tag": "Rice terraces & waterfalls"
+    },
+    {
+      "name": "Seminyak / Canggu",
+      "nights": 2,
+      "tag": "Cliffs & beach clubs"
+    }
   ],
   "map": {
-    "center": [-8.55, 115.32],
-    "zoom": 10,
+    "center": [
+      -8.55,
+      115.28
+    ],
+    "zoom": 9,
     "views": [
-      { "id": "overview", "label": "Bali Overview", "type": "overview" },
-      { "id": "ubud", "label": "Ubud & Central", "center": [-8.48, 115.27], "zoom": 11 },
-      { "id": "penida", "label": "Nusa Penida", "center": [-8.74, 115.52], "zoom": 12 },
-      { "id": "coast", "label": "Seminyak & Canggu", "center": [-8.68, 115.14], "zoom": 12 }
+      {
+        "id": "all",
+        "label": "Full route",
+        "type": "bounds"
+      },
+      {
+        "id": "destination",
+        "label": "Bali",
+        "type": "destinationBounds"
+      },
+      {
+        "id": "ubud",
+        "label": "Ubud",
+        "center": [
+          -8.5069,
+          115.2625
+        ],
+        "zoom": 12
+      },
+      {
+        "id": "seminyak",
+        "label": "Seminyak",
+        "center": [
+          -8.6913,
+          115.1682
+        ],
+        "zoom": 12
+      }
     ],
     "locations": [
-      { "key": "dps", "name": "Ngurah Rai Airport (DPS)", "latlng": [-8.7482, 115.1675], "kind": "airport", "note": "Arrival & departure gateway" },
-      { "key": "ubud", "name": "Ubud", "latlng": [-8.5069, 115.2625], "kind": "stay", "note": "3N jungle & cultural base" },
-      { "key": "tegallalang", "name": "Tegallalang & Tirta Empul", "latlng": [-8.4312, 115.2793], "kind": "sight", "note": "Rice terraces & holy spring temple" },
-      { "key": "kintamani", "name": "Kintamani & Mt. Batur", "latlng": [-8.2827, 115.3665], "kind": "sight", "note": "Volcano caldera & scenic cafes" },
-      { "key": "sanur", "name": "Sanur Harbour", "latlng": [-8.6756, 115.2633], "kind": "port", "note": "Fast boat pier for Nusa Penida" },
-      { "key": "penida", "name": "Nusa Penida", "latlng": [-8.7511, 115.4735], "kind": "sight", "note": "Kelingking, Broken Beach & Crystal Bay" },
-      { "key": "seminyak", "name": "Seminyak / Canggu", "latlng": [-8.6815, 115.1585], "kind": "stay", "note": "2N coastal & beach club base" },
-      { "key": "uluwatu", "name": "Uluwatu Temple", "latlng": [-8.8291, 115.0849], "kind": "sight", "note": "Cliffside sunset & Kecak fire dance" }
+      {
+        "key": "LKO",
+        "name": "Lucknow (LKO)",
+        "latlng": [
+          26.7606,
+          80.8893
+        ],
+        "kind": "airport",
+        "note": "Origin: 1 traveler (Lucknow)"
+      },
+      {
+        "key": "HYD",
+        "name": "Hyderabad (HYD)",
+        "latlng": [
+          17.2403,
+          78.4294
+        ],
+        "kind": "airport",
+        "note": "Origin: 1 traveler (Hyderabad)"
+      },
+      {
+        "key": "DPS",
+        "name": "Denpasar Ngurah Rai (DPS)",
+        "latlng": [
+          -8.7467,
+          115.1668
+        ],
+        "kind": "airport",
+        "note": "Bali arrival & departure"
+      },
+      {
+        "key": "UBUD",
+        "name": "Ubud Villa / Stay",
+        "latlng": [
+          -8.5069,
+          115.2625
+        ],
+        "kind": "stay",
+        "note": "Ubud base (3N)"
+      },
+      {
+        "key": "PENIDA",
+        "name": "Nusa Penida (Kelingking)",
+        "latlng": [
+          -8.7513,
+          115.4737
+        ],
+        "kind": "beach",
+        "note": "Day 4 fast-boat tour"
+      },
+      {
+        "key": "SEMINYAK",
+        "name": "Seminyak / Canggu Stay",
+        "latlng": [
+          -8.6913,
+          115.1682
+        ],
+        "kind": "stay",
+        "note": "Coast base (2N)"
+      },
+      {
+        "key": "ULUWATU",
+        "name": "Uluwatu Cliff Temple",
+        "latlng": [
+          -8.8291,
+          115.0849
+        ],
+        "kind": "temple",
+        "note": "Day 5 Kecak sunset"
+      }
     ],
     "segments": [
-      { "from": "dps", "to": "ubud", "type": "drive", "label": "~1.5 hr shared transfer" },
-      { "from": "ubud", "to": "tegallalang", "type": "drive", "label": "~25 min shared scooty" },
-      { "from": "ubud", "to": "kintamani", "type": "drive", "label": "~50 min shared scooty" },
-      { "from": "ubud", "to": "sanur", "type": "drive", "label": "~1 hr shared transfer" },
-      { "from": "sanur", "to": "penida", "type": "ferry", "label": "~45 min fast boat" },
-      { "from": "ubud", "to": "seminyak", "type": "drive", "label": "~1.5 hr shared transfer" },
-      { "from": "seminyak", "to": "uluwatu", "type": "drive", "label": "~1 hr shared scooty" },
-      { "from": "seminyak", "to": "dps", "type": "drive", "label": "~35 min shared transfer" }
+      {
+        "from": "LKO",
+        "to": "DPS",
+        "type": "flight",
+        "label": "Lucknow → Bali DPS (1 pax)"
+      },
+      {
+        "from": "HYD",
+        "to": "DPS",
+        "type": "flight",
+        "label": "Hyderabad → Bali DPS (1 pax)"
+      },
+      {
+        "from": "DPS",
+        "to": "UBUD",
+        "type": "road",
+        "label": "Grab / shared shuttle to Ubud"
+      },
+      {
+        "from": "UBUD",
+        "to": "PENIDA",
+        "type": "boat",
+        "label": "Sanur fast boat to Nusa Penida"
+      },
+      {
+        "from": "UBUD",
+        "to": "SEMINYAK",
+        "type": "road",
+        "label": "Transfer to Seminyak / Canggu"
+      }
     ]
   },
   "facts": [
-    { "label": "Duration", "value": "6 Days · 5 Nights" },
-    { "label": "Travelers", "value": "2 (LKO + HYD · 1 shared room)" },
-    { "label": "Route", "value": "Ubud 3N + Nusa Penida Day Trip + Seminyak/Canggu 2N" },
-    { "label": "Transport", "value": "Shared transfers + 1 shared rental scooty" },
-    { "label": "Land Budget", "value": "₹24,500–₹34,500 pp (incl. e-VOA & Bali Tourist Levy)" }
+    {
+      "label": "Duration",
+      "value": "6 Days / 5 Nights"
+    },
+    {
+      "label": "Flights",
+      "value": "LKO (1) + HYD (1)"
+    },
+    {
+      "label": "Stay Style",
+      "value": "Hotel/Villa · 2 sharing 1 room"
+    },
+    {
+      "label": "Land Budget",
+      "value": "₹20,000 – ₹33,000 pp"
+    }
   ],
   "days": [
     {
       "day": 1,
       "date": "Day 1",
-      "title": "Arrive in Bali (DPS) & Transfer to Ubud",
-      "location": "Denpasar -> Ubud",
-      "badge": "Arrival & Ubud 3N",
-      "summary": "Both travelers from LKO and HYD land at Ngurah Rai Airport (DPS), clear e-VOA & Bali Tourist Levy checks, and take a shared transfer to Ubud.",
-      "stay": "Ubud (1 shared room · Night 1 of 3)",
-      "blocks": [
-        { "time": "Morning", "title": "DPS Arrival & Immigration", "detail": "Clear Indonesia e-VOA, verify Bali Tourist Levy QR, pick up local SIM/eSIM, and meet shared airport transfer.", "tag": "Arrival" },
-        { "time": "Afternoon", "title": "Check-in & Shared Scooty Pickup", "detail": "Settle into your Ubud stay and pick up 1 shared rental scooty with two helmets for local sightseeing.", "tag": "Check-in" },
-        { "time": "Evening", "title": "Sacred Monkey Forest & Ubud Market", "detail": "Walk through Monkey Forest Sanctuary, browse Ubud Art Market, and dine at a local Balinese warung.", "tag": "Explore" }
+      "city": "Ubud",
+      "title": "Bali Arrival → Ubud",
+      "summary": "Land at DPS, Grab/shared shuttle to Ubud, Campuhan Ridge sunset walk & Ubud Art Market.",
+      "stay": {
+        "name": "Ubud Boutique Stay / Villa",
+        "totalRange": "₹2,500–5,000 total",
+        "perPersonRange": "₹1,250–2,500 pp"
+      },
+      "transport": {
+        "mode": "Grab / shared shuttle from DPS",
+        "cost": "₹400–600 pp"
+      },
+      "activities": [
+        {
+          "name": "Campuhan Ridge & Ubud Market",
+          "icon": "park"
+        }
       ],
-      "transport": "Shared airport transfer (DPS -> Ubud) + 1 shared scooty",
-      "mapFocus": "ubud"
+      "optionalAdventure": {
+        "name": "Balinese dance show",
+        "cost": "₹500 pp"
+      },
+      "dayCostRange": "₹2,200–3,600 pp"
     },
     {
       "day": 2,
       "date": "Day 2",
-      "title": "Tegallalang, Tirta Empul & Kintamani Loop",
-      "location": "Ubud & Central Bali",
-      "badge": "Scooty Day",
-      "summary": "Explore central Bali's rice terraces, sacred water temple, and volcano viewpoints on your shared rental scooty.",
-      "stay": "Ubud (1 shared room · Night 2 of 3)",
-      "blocks": [
-        { "time": "Morning", "title": "Tegallalang Rice Terraces", "detail": "Ride early to beat the crowds, walk the terraced trails, and try the jungle swing.", "tag": "Nature" },
-        { "time": "Afternoon", "title": "Tirta Empul & Kintamani", "detail": "Visit Tirta Empul holy spring temple, then ride up to Kintamani for lunch overlooking Mount Batur caldera.", "tag": "Culture" },
-        { "time": "Evening", "title": "Campuhan Ridge Walk", "detail": "Sunset stroll along Campuhan Ridge followed by relaxed dinner in central Ubud.", "tag": "Sunset" }
+      "city": "Ubud",
+      "title": "Rice Terraces, Swing & Waterfalls by Scooty",
+      "summary": "Rent 1 shared Scoopy/Vario 125 (IDR 60k–100k/day = ₹165–275 pp/day + fuel) for Tegalalang, Bali Swing, Tirta Empul & Tegenungan Waterfall.",
+      "stay": {
+        "name": "Ubud Boutique Stay / Villa",
+        "totalRange": "₹2,500–5,000 total",
+        "perPersonRange": "₹1,250–2,500 pp"
+      },
+      "transport": {
+        "mode": "1 shared rental scooty + fuel",
+        "cost": "₹220–330 pp"
+      },
+      "activities": [
+        {
+          "name": "Tegalalang, Bali Swing & Tirta Empul",
+          "icon": "camera"
+        }
       ],
-      "transport": "1 shared rental scooty",
-      "mapFocus": "ubud"
+      "optionalAdventure": {
+        "name": "Cretya Ubud pool pass",
+        "cost": "₹1,200–1,800 pp"
+      },
+      "dayCostRange": "₹2,800–4,500 pp"
     },
     {
       "day": 3,
       "date": "Day 3",
-      "title": "Nusa Penida West Coast Day Trip",
-      "location": "Ubud -> Sanur -> Nusa Penida -> Ubud",
-      "badge": "Island Trip",
-      "summary": "Full-day shared excursion to Nusa Penida's iconic coastal cliffs and turquoise coves via fast boat from Sanur.",
-      "stay": "Ubud (1 shared room · Night 3 of 3)",
-      "blocks": [
-        { "time": "Morning", "title": "Sanur Fast Boat to Nusa Penida", "detail": "Early shared transfer to Sanur Harbour for the 45-min fast boat; head straight to Kelingking Cliff viewpoint.", "tag": "Ferry" },
-        { "time": "Afternoon", "title": "Broken Beach, Angel's Billabong & Crystal Bay", "detail": "Visit the natural rock arch, tidal infinity pool, and unwind at Crystal Bay before the return boat.", "tag": "Island" },
-        { "time": "Evening", "title": "Return to Ubud", "detail": "Shared transfer back from Sanur Harbour to Ubud for dinner and rest.", "tag": "Transfer" }
+      "city": "Ubud",
+      "title": "Kintamani Volcano Cafés & Balinese Spa",
+      "summary": "Scooty ride to Kintamani volcano cafés, Monkey Forest, and afternoon Balinese massage.",
+      "stay": {
+        "name": "Ubud Boutique Stay / Villa",
+        "totalRange": "₹2,500–5,000 total",
+        "perPersonRange": "₹1,250–2,500 pp"
+      },
+      "transport": {
+        "mode": "1 shared rental scooty + fuel",
+        "cost": "₹220–330 pp"
+      },
+      "activities": [
+        {
+          "name": "Kintamani cafés & spa",
+          "icon": "mountain"
+        }
       ],
-      "transport": "Shared harbour transfers + return fast boat + shared Penida tour",
-      "mapFocus": "penida"
+      "optionalAdventure": {
+        "name": "Mount Batur Sunrise Jeep",
+        "cost": "₹2,500 pp"
+      },
+      "dayCostRange": "₹2,400–4,000 pp"
     },
     {
       "day": 4,
       "date": "Day 4",
-      "title": "Waterfalls & Transfer to Seminyak / Canggu",
-      "location": "Ubud -> Seminyak / Canggu",
-      "badge": "Coast 2N",
-      "summary": "Stop by Tegenungan Waterfall before taking a shared transfer to the south coast for 2 nights in Seminyak/Canggu.",
-      "stay": "Seminyak / Canggu (1 shared room · Night 1 of 2)",
-      "blocks": [
-        { "time": "Morning", "title": "Tegenungan Waterfall", "detail": "Quick morning visit to Tegenungan Waterfall before checking out of Ubud.", "tag": "Nature" },
-        { "time": "Afternoon", "title": "Shared Transfer to Seminyak / Canggu", "detail": "Check into your coastal shared room and pick up/park your shared scooty for beach hopping.", "tag": "Transfer" },
-        { "time": "Evening", "title": "Seminyak Beach & Sunset Club", "detail": "Catch golden hour at La Plancha or Finns/Potato Head with music and coastal dining.", "tag": "Beach" }
+      "city": "Nusa Penida → Seminyak",
+      "title": "Nusa Penida West Cliff Tour → Seminyak",
+      "summary": "Sanur fast boat + shared van tour (₹2,000–3,200 pp) to Kelingking Beach, Angel's Billabong, Broken Beach & Crystal Bay, then transfer to Seminyak.",
+      "stay": {
+        "name": "Seminyak / Canggu Hotel",
+        "totalRange": "₹1,500–3,500 total",
+        "perPersonRange": "₹750–1,750 pp"
+      },
+      "transport": {
+        "mode": "Shared tour van + Sanur fast boat",
+        "cost": "Included in tour"
+      },
+      "activities": [
+        {
+          "name": "Kelingking, Angel's Billabong & Crystal Bay",
+          "icon": "beach"
+        }
       ],
-      "transport": "Shared intercity transfer (Ubud -> Seminyak/Canggu)",
-      "mapFocus": "coast"
+      "optionalAdventure": {
+        "name": "Manta Point snorkeling",
+        "cost": "₹1,200 pp"
+      },
+      "dayCostRange": "₹3,200–5,400 pp"
     },
     {
       "day": 5,
       "date": "Day 5",
-      "title": "Canggu Cafes, Tanah Lot & Uluwatu Sunset",
-      "location": "Canggu -> Uluwatu -> Seminyak",
-      "badge": "Cliff Sunset",
-      "summary": "Morning cafe hopping in Canggu followed by a scenic scooty ride down to Uluwatu Temple for sunset and the Kecak dance.",
-      "stay": "Seminyak / Canggu (1 shared room · Night 2 of 2)",
-      "blocks": [
-        { "time": "Morning", "title": "Canggu Cafe & Beach Hop", "detail": "Brunch in Berawa/Batu Bolong and visit Tanah Lot sea temple if tides allow.", "tag": "Food" },
-        { "time": "Afternoon", "title": "Ride South to Bukit Peninsula", "detail": "Stop by Padang Padang or Suluban Beach on the shared scooty.", "tag": "Coast" },
-        { "time": "Evening", "title": "Uluwatu Temple & Kecak Fire Dance", "detail": "Watch the cliffside sunset and traditional Kecak performance, then ride back for dinner.", "tag": "Culture" }
+      "city": "Seminyak & Uluwatu",
+      "title": "Uluwatu Cliff Temple & Beach Club",
+      "summary": "Scooty around Canggu/Seminyak cafés, Uluwatu Temple & Kecak Fire Dance (IDR 150k ≈ ₹840 pp), Finns/Potato Head Beach Club.",
+      "stay": {
+        "name": "Seminyak / Canggu Hotel",
+        "totalRange": "₹1,500–3,500 total",
+        "perPersonRange": "₹750–1,750 pp"
+      },
+      "transport": {
+        "mode": "1 shared rental scooty + fuel",
+        "cost": "₹220–330 pp"
+      },
+      "activities": [
+        {
+          "name": "Uluwatu Kecak Dance & Beach Club",
+          "icon": "nightlife"
+        }
       ],
-      "transport": "1 shared rental scooty",
-      "mapFocus": "coast"
+      "optionalAdventure": {
+        "name": "Finns VIP Daybed",
+        "cost": "₹2,000 pp"
+      },
+      "dayCostRange": "₹2,800–4,500 pp"
     },
     {
       "day": 6,
       "date": "Day 6",
-      "title": "Souvenir Shopping & Departure from DPS",
-      "location": "Seminyak / Canggu -> DPS",
-      "badge": "Departure",
-      "summary": "Relaxed coastal morning, last-minute souvenir shopping, and shared airport transfer for return flights to LKO & HYD.",
-      "stay": "Departure",
-      "blocks": [
-        { "time": "Morning", "title": "Beach Walk & Souvenirs", "detail": "Coffee, beach stroll, and pick up Balinese coffee, batik, or crafts at Krisna/Seminyak Square.", "tag": "Shopping" },
-        { "time": "Afternoon", "title": "Shared Transfer to DPS Airport", "detail": "Check out and take the shared transfer to Ngurah Rai Airport for flights back to LKO and HYD.", "tag": "Departure" }
+      "city": "Seminyak → DPS",
+      "title": "Tanah Lot / Shopping & Fly Home",
+      "summary": "Morning Tanah Lot or Seminyak boutiques, then Grab to DPS for LKO & HYD flights.",
+      "stay": {
+        "name": "Checkout",
+        "totalRange": "—",
+        "perPersonRange": "—"
+      },
+      "transport": {
+        "mode": "Grab to DPS",
+        "cost": "₹250–400 pp"
+      },
+      "activities": [
+        {
+          "name": "Tanah Lot / Seminyak shopping",
+          "icon": "market"
+        }
       ],
-      "transport": "Shared airport transfer (Seminyak/Canggu -> DPS)",
-      "mapFocus": "overview"
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹1,200–2,000 pp"
+    }
+  ],
+  "journeyCheckpoints": [
+    {
+      "id": "cp-ubud",
+      "day": 2,
+      "timeLabel": "Day 2 · Morning",
+      "title": "Tegalalang & Bali Swing",
+      "hookLine": "Scooty through emerald rice terraces before midday tour buses arrive.",
+      "mood": "mountain",
+      "transportFromPrev": "scooter",
+      "transportToNext": "scooter",
+      "howToGoNext": "Ride to Tirta Empul & Tegenungan",
+      "estCost": "₹1,500 pp",
+      "image": "assets/bali/day-02.jpg",
+      "checklist": [
+        "Carry IDP + Indian motorcycle DL"
+      ]
+    },
+    {
+      "id": "cp-penida",
+      "day": 4,
+      "timeLabel": "Day 4 · Midday",
+      "title": "Nusa Penida Kelingking Cliff",
+      "hookLine": "Shared Sanur fast-boat & island van tour (₹2,000–₹3,200 pp).",
+      "mood": "coastal",
+      "transportFromPrev": "boat",
+      "transportToNext": "cab",
+      "howToGoNext": "Return boat to Sanur & transfer to Seminyak",
+      "estCost": "₹2,500 pp",
+      "image": "assets/bali/day-04.jpg",
+      "checklist": [
+        "Use tour van on Nusa Penida (steep roads)"
+      ]
+    },
+    {
+      "id": "cp-uluwatu",
+      "day": 5,
+      "timeLabel": "Day 5 · Sunset",
+      "title": "Uluwatu Kecak Fire Dance",
+      "hookLine": "Sunset chanting 70m above the Indian Ocean (IDR 150,000 ≈ ₹840 pp).",
+      "mood": "sunset",
+      "transportFromPrev": "scooter",
+      "transportToNext": "scooter",
+      "howToGoNext": "Ride to Seminyak beach clubs",
+      "estCost": "₹1,100 pp",
+      "image": "assets/bali/day-05.jpg",
+      "checklist": [
+        "Buy Kecak ticket by 4:45 PM"
+      ]
     }
   ],
   "budget": {
-    "subtitle": "Per-person land cost estimate for 2 travelers (LKO + HYD) sharing 1 room, shared transfers & 1 shared scooty (flights excluded)",
-    "totalRange": "₹24,500 – ₹34,500 pp",
-    "rows": [
-      { "item": "5 Nights Shared Stay (Ubud 3N + Seminyak/Canggu 2N)", "cost": "₹8,500 – ₹12,500 pp", "notes": "1 shared room in well-rated 3-star / boutique hotels" },
-      { "item": "Indonesia e-VOA + Bali Tourist Levy", "cost": "₹3,500 – ₹3,700 pp", "notes": "IDR 500,000 e-VOA + IDR 150,000 Love Bali Tourist Levy" },
-      { "item": "Shared Transfers + 1 Shared Scooty Rental", "cost": "₹3,000 – ₹4,200 pp", "notes": "Airport & Ubud-Seminyak shared cabs + split scooty & fuel" },
-      { "item": "Nusa Penida Day Trip, Temples & Kecak Dance", "cost": "₹4,500 – ₹6,500 pp", "notes": "Return fast boat, shared island car, waterfalls & Uluwatu" },
-      { "item": "Meals, Cafes & Sunset Beach Club", "cost": "₹5,000 – ₹7,600 pp", "notes": "Local warungs, Canggu/Ubud cafes & 1 beach club evening" }
+    "perPersonLand": {
+      "min": 20000,
+      "max": 33000,
+      "label": "₹20,000 – ₹33,000"
+    },
+    "breakdown": [
+      {
+        "category": "Stay (2 sharing 1 room)",
+        "min": 5250,
+        "max": 11000,
+        "note": "3N Ubud (₹2.5k–5k/night) + 2N Seminyak (₹1.5k–3.5k/night) split 2 ways"
+      },
+      {
+        "category": "Shared Transfers & Rental Scooty",
+        "min": 1800,
+        "max": 2800,
+        "note": "Grab/shuttle with bags + 1 shared Scoopy/Vario (₹165–275 pp/day + fuel)"
+      },
+      {
+        "category": "Activities & Nusa Penida Boat",
+        "min": 5000,
+        "max": 7500,
+        "note": "Nusa Penida tour (₹2k–3.2k), swings, temples & Kecak (₹840)"
+      },
+      {
+        "category": "Food & Beach Clubs",
+        "min": 4350,
+        "max": 6600,
+        "note": "Warungs, cafés & sunset drinks"
+      },
+      {
+        "category": "e-VOA, Tourist Levy & SIM",
+        "min": 3600,
+        "max": 5100,
+        "note": "e-VOA (IDR 500k–750k) + Bali Levy (IDR 150k) + AIAC (Free)"
+      }
     ],
-    "notes": [
-      "International flights (LKO/HYD to DPS) are excluded from the ₹24,500–₹34,500 pp land cost.",
-      "Both the Indonesia e-VOA (IDR 500k) and Bali Tourist Levy (IDR 150k) are included in the land cost above.",
-      "Carry an International Driving Permit (IDP) with two-wheeler endorsement for the shared rental scooty."
+    "flightEstimates": {
+      "LKO": {
+        "label": "Lucknow (LKO)",
+        "travelers": 1,
+        "min": 44500,
+        "max": 54000,
+        "route": "LKO ↔ DPS"
+      },
+      "HYD": {
+        "label": "Hyderabad (HYD)",
+        "travelers": 1,
+        "min": 35500,
+        "max": 46000,
+        "route": "HYD ↔ DPS"
+      }
+    },
+    "optionalAddons": [
+      {
+        "id": "bali-batur",
+        "name": "Mount Batur Sunrise Jeep / Trek",
+        "cost": 2500
+      },
+      {
+        "id": "bali-finns",
+        "name": "Finns / Atlas Beach Club Daybed",
+        "cost": 2000
+      },
+      {
+        "id": "bali-watersports",
+        "name": "Tanjung Benoa Water Sports Combo",
+        "cost": 2000
+      }
     ]
   },
-  "tips": [
-    { "title": "e-VOA & Bali Tourist Levy", "detail": "Apply for Indonesia e-VOA online before departure (IDR 500,000) and pay the Bali Tourist Levy (IDR 150,000) via the Love Bali portal." },
-    { "title": "Shared Scooty & Safety", "detail": "Carry an International Driving Permit (IDP), wear helmets at all times, and watch for steep roads around Ubud and Uluwatu." },
-    { "title": "Nusa Penida Day Trip", "detail": "Take an early fast boat from Sanur, wear sturdy shoes for Kelingking cliffs, and carry motion-sickness tablets if needed." },
-    { "title": "Cash & Connectivity", "detail": "Get a Telkomsel eSIM/SIM at DPS and keep Indonesian Rupiah (IDR) cash for temple entries, parking, and warungs." }
+  "comparison": {
+    "durationLabel": "6 Days / 5 Nights",
+    "pace": "Balanced",
+    "vibe": "Tropical, Cliffs & Beach Clubs",
+    "highlight": "Ubud rice terraces, Nusa Penida & Uluwatu sunset",
+    "bestFor": "Scooty exploration & island aesthetics"
+  },
+  "logistics": {
+    "flights": [
+      {
+        "origin": "Lucknow (1 traveler)",
+        "route": "LKO ↔ DPS",
+        "note": "1-stop IndiGo/Air India ~₹44,500–₹54,000 return."
+      },
+      {
+        "origin": "Hyderabad (1 traveler)",
+        "route": "HYD ↔ DPS",
+        "note": "1-stop AirAsia/VietJet/IndiGo ~₹35,500–₹46,000 return."
+      }
+    ],
+    "stays": [
+      {
+        "area": "Ubud (3N) & Seminyak (2N)",
+        "type": "Boutique Stay / Villa (1 double/twin for 2)",
+        "range": "₹1,500–5,000 total / night (₹750–2,500 pp)"
+      }
+    ],
+    "entry": {
+      "visa": "Indonesia e-VOA (IDR 500k–750k / ₹2,800–4,200 pp) + Bali Tourist Levy (IDR 150k / ₹840 pp) + Free All Indonesia Arrival Card (72 hrs before).",
+      "sim": "Telkomsel eSIM (~₹500).",
+      "insurance": "Carry IDP (motorcycle-endorsed) + Indian DL for scooty rentals."
+    },
+    "faq": [
+      {
+        "q": "Do we need an IDP in Bali?",
+        "a": "Yes—police checkpoints in Canggu/Uluwatu fine up to IDR 1,000,000 without a motorcycle-endorsed IDP."
+      }
+    ]
+  },
+  "checklist": [
+    "Apply for Indonesia e-VOA & pay Bali Tourist Levy",
+    "Submit free All Indonesia Arrival Card 72 hrs prior",
+    "Carry motorcycle-endorsed IDP + Indian DL",
+    "Book LKO + HYD ↔ DPS flights"
   ],
-  "suggestions": [
-    { "icon": "🌋", "title": "Mount Batur Sunrise Jeep", "detail": "Swap the morning scooty ride to Kintamani for a 4x4 sunrise jeep tour on Day 2." },
-    { "icon": "🌺", "title": "Balinese Spa in Ubud", "detail": "Book a 60–90 min traditional Balinese massage in Ubud after returning from Nusa Penida." },
-    { "icon": "🏄", "title": "Beginner Surf Lesson", "detail": "Try a 2-hour morning surf session at Batu Bolong (Canggu) or Seminyak Beach on Day 5." }
-  ]
+  "suggestions": []
 }

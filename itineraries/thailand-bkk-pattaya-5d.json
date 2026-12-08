@@ -1,22 +1,22 @@
 {
   "id": "thailand-bkk-pattaya-5d",
-  "tabLabel": "🇹🇭 BKK + Pattaya · 5D",
+  "tabLabel": "🇹🇭 Thailand · BKK + Pattaya · 5D",
   "country": "Thailand",
-  "title": "Thailand · Bangkok + Pattaya",
+  "title": "Thailand · BKK & Pattaya",
   "heroHeadline": "Bangkok & Pattaya,",
   "heroHighlight": "fast & budget-smart.",
-  "subtitle": "Grand temples, street food walks, Coral Island water sports, and coastal nightlife — no domestic flights needed.",
+  "subtitle": "Zero domestic flights—city temples, street food, Coral Island & Walking Street for 2 travelers using BTS, Ekkamai bus & Pattaya scooty.",
   "dates": "20–24 March",
   "durationDays": 5,
-  "travelers": 3,
-  "roomNote": "3 travelers · 1 shared room",
-  "backdropImage": "assets/backdrop-bangkok.jpg",
-  "heroRouteLabel": "India → Bangkok → Pattaya → Bangkok Airport",
+  "travelers": 2,
+  "roomNote": "2 travelers · 1 shared room",
+  "backdropImage": "assets/thailand-bkk-pattaya/backdrop.jpg",
+  "heroRouteLabel": "India (LKO + HYD) → Bangkok (2N) → Pattaya (2N) → BKK",
   "places": [
     {
       "name": "Bangkok",
       "nights": 2,
-      "tag": "Temples, street food & markets"
+      "tag": "Temples, markets & food"
     },
     {
       "name": "Pattaya",
@@ -26,51 +26,23 @@
   ],
   "map": {
     "center": [
-      17.0,
-      90.0
+      13.3,
+      100.7
     ],
-    "zoom": 5,
+    "zoom": 8,
     "views": [
       {
         "id": "all",
-        "label": "Full globe route",
+        "label": "Full route",
         "type": "bounds"
       },
       {
         "id": "destination",
-        "label": "BKK & Pattaya",
+        "label": "Central Thailand",
         "type": "destinationBounds"
-      },
-      {
-        "id": "bangkok",
-        "label": "Bangkok city",
-        "center": [
-          13.745,
-          100.53
-        ],
-        "zoom": 12
-      },
-      {
-        "id": "pattaya",
-        "label": "Pattaya & Coral",
-        "center": [
-          12.925,
-          100.84
-        ],
-        "zoom": 12
       }
     ],
     "locations": [
-      {
-        "key": "DEL",
-        "name": "Delhi (DEL)",
-        "latlng": [
-          28.5562,
-          77.1
-        ],
-        "kind": "airport",
-        "note": "2 travelers (Delhi / Lucknow) → Bangkok"
-      },
       {
         "key": "LKO",
         "name": "Lucknow (LKO)",
@@ -79,7 +51,7 @@
           80.8893
         ],
         "kind": "airport",
-        "note": "Lucknow origin → Bangkok (BKK)"
+        "note": "Origin: 1 traveler (Lucknow)"
       },
       {
         "key": "HYD",
@@ -89,150 +61,66 @@
           78.4294
         ],
         "kind": "airport",
-        "note": "1 traveler (Hyderabad) → Bangkok (BKK)"
+        "note": "Origin: 1 traveler (Hyderabad)"
       },
       {
         "key": "BKK",
-        "name": "Bangkok Airport (BKK)",
+        "name": "Bangkok (BKK)",
         "latlng": [
           13.69,
           100.7501
         ],
         "kind": "airport",
-        "note": "Arrival & departure hub"
+        "note": "Arrival & departure"
       },
       {
-        "key": "SUKHUMVIT",
-        "name": "Sukhumvit · Bangkok",
+        "key": "PTY",
+        "name": "Pattaya",
         "latlng": [
-          13.7383,
-          100.5608
-        ],
-        "kind": "stay",
-        "note": "Days 1–2 Stay · ₹3,000–4,000/night total"
-      },
-      {
-        "key": "WATARUN",
-        "name": "Wat Arun & Grand Palace",
-        "latlng": [
-          13.7437,
-          100.4889
-        ],
-        "kind": "temple",
-        "note": "Days 1–2 · Riverside temples & Khao San"
-      },
-      {
-        "key": "ASIATIQUE",
-        "name": "Asiatique The Riverfront",
-        "latlng": [
-          13.7045,
-          100.5033
-        ],
-        "kind": "food",
-        "note": "Day 1 · Evening riverfront & street food"
-      },
-      {
-        "key": "BEACHRD",
-        "name": "Beach Road · Pattaya",
-        "latlng": [
-          12.9357,
-          100.8832
-        ],
-        "kind": "stay",
-        "note": "Days 3–4 Stay · ₹2,500–3,500/night total"
-      },
-      {
-        "key": "CORAL",
-        "name": "Coral Island (Koh Larn)",
-        "latlng": [
-          12.9175,
-          100.7797
+          12.9236,
+          100.8825
         ],
         "kind": "beach",
-        "note": "Day 4 · Parasailing, banana boat & snorkeling"
-      },
-      {
-        "key": "SANCTUARY",
-        "name": "Sanctuary of Truth",
-        "latlng": [
-          12.9726,
-          100.8888
-        ],
-        "kind": "temple",
-        "note": "Day 4 Optional · Hand-carved teak temple"
-      },
-      {
-        "key": "FLOATING",
-        "name": "Pattaya Floating Market",
-        "latlng": [
-          12.8686,
-          100.9039
-        ],
-        "kind": "market",
-        "note": "Day 5 · Shopping before airport return"
+        "note": "2N coastal base"
       }
     ],
     "segments": [
       {
-        "from": "DEL",
-        "to": "BKK",
-        "type": "flight",
-        "label": "Delhi → Bangkok (2 travelers w/ LKO)"
-      },
-      {
         "from": "LKO",
         "to": "BKK",
         "type": "flight",
-        "label": "Lucknow → Bangkok"
+        "label": "Lucknow ↔ Bangkok (1 pax)"
       },
       {
         "from": "HYD",
         "to": "BKK",
         "type": "flight",
-        "label": "Hyderabad → Bangkok (1 traveler)"
+        "label": "Hyderabad ↔ Bangkok (1 pax)"
       },
       {
         "from": "BKK",
-        "to": "SUKHUMVIT",
+        "to": "PTY",
         "type": "road",
-        "label": "BKK Airport → Sukhumvit"
-      },
-      {
-        "from": "SUKHUMVIT",
-        "to": "BEACHRD",
-        "type": "road",
-        "label": "Day 3 · Bangkok → Pattaya (~2 hrs)"
-      },
-      {
-        "from": "BEACHRD",
-        "to": "CORAL",
-        "type": "road",
-        "label": "Pattaya Pier → Coral Island"
-      },
-      {
-        "from": "BEACHRD",
-        "to": "BKK",
-        "type": "road",
-        "label": "Day 5 · Pattaya → Bangkok Airport"
+        "label": "Ekkamai AC Bus (2 hrs)"
       }
     ]
   },
   "facts": [
     {
       "label": "Duration",
-      "value": "5 Days · 20–24 March"
+      "value": "5 Days / 4 Nights"
     },
     {
-      "label": "Origin Flights",
-      "value": "DEL, LKO & HYD → BKK"
+      "label": "Flights",
+      "value": "LKO (1) + HYD (1) ↔ BKK"
     },
     {
-      "label": "Domestic Flights",
-      "value": "None (easy 2-hr road link)"
+      "label": "Stay Style",
+      "value": "Airbnb · 2 sharing 1 room"
     },
     {
       "label": "Land Budget",
-      "value": "₹16,000 – ₹23,000 pp"
+      "value": "₹16,500 – ₹24,500 pp"
     }
   ],
   "days": [
@@ -241,407 +129,263 @@
       "date": "20 March",
       "city": "Bangkok",
       "title": "Bangkok Arrival & Riverfront",
-      "summary": "Land in Bangkok, settle into Sukhumvit, catch Wat Arun lit up across the Chao Phraya, then browse Asiatique and local street food stalls.",
+      "summary": "Airport Rail Link into Sukhumvit, Wat Arun riverside view, Asiatique, street food.",
       "stay": {
         "name": "Sukhumvit Airbnb",
         "totalRange": "₹3,000–4,000 total",
-        "perPersonRange": "₹1,000–1,300 pp"
+        "perPersonRange": "₹1,500–2,000 pp"
       },
       "transport": {
-        "mode": "Airport Rail Link / Grab",
-        "cost": "₹300–500 pp"
+        "mode": "Airport Rail Link",
+        "cost": "₹150 pp"
       },
       "activities": [
         {
-          "name": "Wat Arun riverside view",
+          "name": "Wat Arun & Asiatique",
           "icon": "temple"
-        },
-        {
-          "name": "Asiatique The Riverfront",
-          "icon": "market"
-        },
-        {
-          "name": "Evening street food walk",
-          "icon": "food"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹1,300–1,800 pp (stay + local)",
-      "image": {
-        "src": "assets/backdrop-bangkok.jpg",
-        "alt": "Bangkok Chao Phraya riverfront and city lights"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹2,000–2,800 pp"
     },
     {
       "day": 2,
       "date": "21 March",
       "city": "Bangkok",
-      "title": "Bangkok Highlights",
-      "summary": "Tour the Grand Palace and Wat Pho by morning, soak in Khao San Road’s lively backpacker vibe at night, or add a Chao Phraya dinner cruise.",
+      "title": "Grand Palace, Wat Pho & Khao San",
+      "summary": "BTS + Chao Phraya river ferry to Grand Palace, Wat Pho, and Khao San Road.",
       "stay": {
         "name": "Sukhumvit Airbnb",
         "totalRange": "₹3,000–4,000 total",
-        "perPersonRange": "₹1,000–1,300 pp"
+        "perPersonRange": "₹1,500–2,000 pp"
       },
       "transport": {
-        "mode": "BTS Skytrain / River ferry",
+        "mode": "BTS + River Ferry",
         "cost": "₹250–400 pp"
       },
       "activities": [
         {
-          "name": "The Grand Palace",
-          "icon": "temple"
-        },
-        {
-          "name": "Wat Pho",
+          "name": "Grand Palace & Wat Pho",
           "icon": "temple"
         },
         {
           "name": "Khao San Road",
-          "icon": "ticket"
+          "icon": "nightlife"
         }
       ],
       "optionalAdventure": {
-        "name": "Chao Phraya dinner cruise",
-        "cost": "Optional add-on"
+        "name": "Chao Phraya Dinner Cruise",
+        "cost": "₹1,800 pp"
       },
-      "dayCostRange": "₹2,000–2,800 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80",
-        "alt": "Grand Palace and Wat Pho in Bangkok"
-      }
+      "dayCostRange": "₹2,500–3,500 pp"
     },
     {
       "day": 3,
       "date": "22 March",
       "city": "Pattaya",
-      "title": "Pattaya Transfer & Nightlife",
-      "summary": "Quick 2-hour bus or cab to Pattaya, check into Beach Road, stroll the beachfront, explore Walking Street and local night markets.",
+      "title": "Ekkamai Bus to Pattaya & Scooty",
+      "summary": "2-hour AC bus to Pattaya, rent 1 shared scooty, Pattaya Beach, Walking Street & Night Market.",
       "stay": {
         "name": "Beach Road Airbnb",
         "totalRange": "₹2,500–3,500 total",
-        "perPersonRange": "₹850–1,200 pp"
+        "perPersonRange": "₹1,250–1,750 pp"
       },
       "transport": {
-        "mode": "Ekkamai Bus / Private cab",
-        "cost": "₹300–500 pp"
+        "mode": "Ekkamai AC bus + 1 shared scooty",
+        "cost": "₹600 pp"
       },
       "activities": [
         {
-          "name": "Pattaya Beach",
-          "icon": "beach"
-        },
-        {
-          "name": "Walking Street",
-          "icon": "ticket"
-        },
-        {
-          "name": "Pattaya Night Market",
-          "icon": "market"
+          "name": "Walking Street & Night Market",
+          "icon": "nightlife"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹1,150–1,700 pp (transfer + stay)",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-        "alt": "Pattaya Beach Road and coastal nightlife"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹2,000–2,800 pp"
     },
     {
       "day": 4,
       "date": "23 March",
       "city": "Coral Island",
       "title": "Coral Island Water Sports",
-      "summary": "Spend the day on Coral Island (Koh Larn) with parasailing, banana boat rides, and snorkeling—plus optional Sanctuary of Truth visit.",
+      "summary": "Speedboat from Bali Hai Pier to Koh Larn for parasailing, banana boat & snorkeling.",
       "stay": {
         "name": "Beach Road Airbnb",
         "totalRange": "₹2,500–3,500 total",
-        "perPersonRange": "₹850–1,200 pp"
+        "perPersonRange": "₹1,250–1,750 pp"
       },
       "transport": {
-        "mode": "Speedboat from Bali Hai Pier",
-        "cost": "Included in tour"
+        "mode": "Pier speedboat",
+        "cost": "Included"
       },
       "activities": [
         {
-          "name": "Parasailing",
-          "icon": "adventure"
-        },
-        {
-          "name": "Banana boat ride",
+          "name": "Koh Larn water sports",
           "icon": "boat"
-        },
-        {
-          "name": "Snorkeling",
-          "icon": "beach"
         }
       ],
       "optionalAdventure": {
-        "name": "Sanctuary of Truth",
-        "cost": "₹700–1,000 pp"
+        "name": "Sanctuary of Truth by scooty",
+        "cost": "₹850 pp"
       },
-      "dayCostRange": "₹2,500–3,500 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
-        "alt": "Coral Island Koh Larn clear waters"
-      }
+      "dayCostRange": "₹3,000–4,200 pp"
     },
     {
       "day": 5,
       "date": "24 March",
       "city": "Pattaya → BKK",
-      "title": "Floating Market & Return to Bangkok",
-      "summary": "Morning visit to Pattaya Floating Market and final souvenir shopping before heading straight to Bangkok Suvarnabhumi Airport.",
+      "title": "Floating Market & Direct Bus to BKK",
+      "summary": "Pattaya Floating Market, souvenirs, and direct Bell Travel/Roong Reuang bus to BKK Airport.",
       "stay": {
-        "name": "Evening flight home from BKK",
-        "totalRange": "Checkout",
+        "name": "Checkout",
+        "totalRange": "—",
         "perPersonRange": "—"
       },
       "transport": {
-        "mode": "Direct cab/bus Pattaya → BKK Airport",
-        "cost": "₹400–600 pp"
+        "mode": "Direct bus Pattaya → BKK",
+        "cost": "₹350–450 pp"
       },
       "activities": [
         {
           "name": "Pattaya Floating Market",
-          "icon": "boat"
-        },
-        {
-          "name": "Last-minute shopping",
           "icon": "market"
-        },
-        {
-          "name": "Return to Bangkok airport",
-          "icon": "plane"
         }
       ],
-      "optionalAdventure": null,
-      "dayCostRange": "₹1,000–1,800 pp",
-      "image": {
-        "src": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
-        "alt": "Return flight from Bangkok Suvarnabhumi Airport"
-      }
+      "optionalAdventure": {
+        "name": "None",
+        "cost": "—"
+      },
+      "dayCostRange": "₹1,200–2,000 pp"
     }
   ],
   "journeyCheckpoints": [
     {
-      "id": "bp5-bkk-arrival",
-      "day": 1,
-      "timeLabel": "Day 1 · Afternoon & Evening",
-      "title": "Bangkok Arrival & Chao Phraya Riverfront",
-      "hookLine": "Touch down at Suvarnabhumi, ride the Rail Link to Sukhumvit, and watch Wat Arun glow.",
-      "mood": "sunset",
-      "transportFromPrev": "plane",
-      "transportToNext": "cab",
-      "howToGoNext": "BTS Skytrain & river ferry to Bangkok temples",
-      "estCost": "₹1,300–1,800 pp (stay + local)",
-      "image": "assets/backdrop-bangkok.jpg",
-      "checklist": [
-        "Clear BKK immigration & pick up AIS/TrueMove SIM",
-        "Check into Sukhumvit Airbnb (2 nights, 1 shared room)",
-        "Catch Wat Arun lit up across the Chao Phraya",
-        "Browse Asiatique The Riverfront & street food stalls"
-      ]
-    },
-    {
-      "id": "bp5-bkk-temples",
-      "day": 2,
-      "timeLabel": "Day 2 · Full Day",
-      "title": "Grand Palace, Wat Pho & Khao San Road",
-      "hookLine": "Explore glittering royal spires by morning and Khao San Road's buzz after dark.",
-      "mood": "night",
-      "transportFromPrev": "cab",
-      "transportToNext": "cab",
-      "howToGoNext": "Day 3 morning 2-hr Ekkamai bus or cab to Pattaya",
-      "estCost": "₹2,000–2,800 pp",
-      "image": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Wear modest attire for The Grand Palace & Wat Pho",
-        "Ride the Chao Phraya express river boat",
-        "Soak in Khao San Road's evening street food & music",
-        "Optional: Chao Phraya dinner cruise"
-      ]
-    },
-    {
-      "id": "bp5-pattaya-night",
-      "day": 3,
-      "timeLabel": "Day 3 · Afternoon & Night",
-      "title": "Pattaya Transfer & Walking Street",
-      "hookLine": "A breezy 2-hour road trip brings you to Pattaya Beach and its vibrant night markets.",
-      "mood": "night",
-      "transportFromPrev": "cab",
-      "transportToNext": "boat",
-      "howToGoNext": "Day 4 morning speedboat from Bali Hai Pier to Coral Island",
-      "estCost": "₹1,150–1,700 pp (transfer + stay)",
-      "image": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Take Ekkamai bus or private cab to Pattaya (~2 hrs)",
-        "Check into Beach Road Airbnb (2 nights)",
-        "Stroll Pattaya Beach at sunset",
-        "Explore Walking Street & Pattaya Night Market"
-      ]
-    },
-    {
-      "id": "bp5-coral-island",
+      "id": "cp-kohlarn",
       "day": 4,
-      "timeLabel": "Day 4 · Full Day",
-      "title": "Coral Island Water Sports",
-      "hookLine": "Fly high on a parasail, bounce on a banana boat, and snorkel clear Koh Larn waters.",
+      "timeLabel": "Day 4 · Morning",
+      "title": "Coral Island (Koh Larn)",
+      "hookLine": "30-minute speedboat from Bali Hai Pier to clear water & parasailing.",
       "mood": "coastal",
       "transportFromPrev": "boat",
-      "transportToNext": "boat",
-      "howToGoNext": "Day 5 morning visit to Pattaya Floating Market",
-      "estCost": "₹2,500–3,500 pp",
-      "image": "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=900&q=80",
+      "transportToNext": "bus",
+      "howToGoNext": "Direct airport bus from Pattaya to BKK on Day 5",
+      "estCost": "₹2,500 pp",
+      "image": "assets/thailand-bkk-pattaya/day-04.jpg",
       "checklist": [
-        "Board speedboat from Bali Hai Pier to Koh Larn",
-        "Parasailing & banana boat water sports",
-        "Snorkeling & beach relaxation",
-        "Optional: visit the hand-carved Sanctuary of Truth"
-      ]
-    },
-    {
-      "id": "bp5-floating-return",
-      "day": 5,
-      "timeLabel": "Day 5 · Morning to Departure",
-      "title": "Floating Market & Direct BKK Return",
-      "hookLine": "Pick up last-minute souvenirs on the water before cruising straight to BKK Airport.",
-      "mood": "afternoon",
-      "transportFromPrev": "cab",
-      "transportToNext": "plane",
-      "howToGoNext": "Direct 1.5-hr motorway cab to Bangkok Airport (BKK)",
-      "estCost": "₹1,000–1,800 pp",
-      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
-      "checklist": [
-        "Morning boat & stalls at Pattaya Floating Market",
-        "Last-minute souvenir & snack shopping",
-        "Take direct motorway cab from Pattaya to BKK",
-        "Board return flights home to India"
+        "Carry swimwear & waterproof pouch"
       ]
     }
   ],
   "budget": {
     "perPersonLand": {
-      "min": 16000,
-      "max": 23000,
-      "label": "₹16,000 – ₹23,000"
+      "min": 16500,
+      "max": 24500,
+      "label": "₹16,500 – ₹24,500"
     },
     "breakdown": [
       {
-        "category": "Stay (Airbnb · 3 sharing 1 room)",
-        "min": 4000,
-        "max": 5500,
-        "note": "Sukhumvit (2N) + Pattaya Beach Road (2N)"
+        "category": "Stay (2 sharing 1 room)",
+        "min": 5500,
+        "max": 8000,
+        "note": "2N Sukhumvit + 2N Pattaya split 2 ways"
       },
       {
-        "category": "Transport (BKK ↔ Pattaya + Local)",
-        "min": 3000,
-        "max": 5000,
-        "note": "Buses, Grab cabs, BTS Skytrain & pier transfers"
+        "category": "Shared Buses & Pattaya Scooty",
+        "min": 2000,
+        "max": 3500,
+        "note": "BTS + Ekkamai/BKK buses + 1 shared scooty"
       },
       {
         "category": "Activities & Water Sports",
         "min": 6000,
         "max": 9000,
-        "note": "Grand Palace, Coral Island parasailing/banana boat"
+        "note": "Grand Palace, Coral Island & Floating Market"
       },
       {
         "category": "Food & Night Markets",
         "min": 3000,
         "max": 4000,
-        "note": "Street food walks, markets & cafes"
+        "note": "Street food & night markets"
       }
     ],
     "flightEstimates": {
-      "DEL": {
-        "label": "Delhi (DEL)",
-        "travelers": 2,
-        "min": 19000,
-        "max": 26000,
-        "route": "DEL ↔ BKK round-trip"
-      },
       "LKO": {
         "label": "Lucknow (LKO)",
-        "travelers": 2,
+        "travelers": 1,
         "min": 20000,
         "max": 27000,
-        "route": "LKO ↔ BKK round-trip"
+        "route": "LKO ↔ BKK"
       },
       "HYD": {
         "label": "Hyderabad (HYD)",
         "travelers": 1,
         "min": 18000,
         "max": 25000,
-        "route": "HYD ↔ BKK round-trip"
+        "route": "HYD ↔ BKK"
       }
     },
     "optionalAddons": [
       {
-        "id": "bp-cruise",
+        "id": "cruise",
         "name": "Chao Phraya Dinner Cruise",
         "cost": 1800
       },
       {
-        "id": "bp-sanctuary",
-        "name": "Sanctuary of Truth (Pattaya)",
+        "id": "sanctuary",
+        "name": "Sanctuary of Truth",
         "cost": 850
       }
     ]
   },
   "comparison": {
-    "durationLabel": "5 Days",
+    "durationLabel": "5 Days / 4 Nights",
     "pace": "Relaxed & Easy",
-    "vibe": "City + Nightlife + Water Sports",
-    "highlight": "Lowest budget & zero domestic flights",
-    "bestFor": "Best value short getaway"
+    "vibe": "City, Nightlife & Water Sports",
+    "highlight": "Lowest Thailand budget & zero domestic flights",
+    "bestFor": "First-time budget Thailand trip"
   },
   "logistics": {
     "flights": [
       {
-        "origin": "Delhi / Lucknow (2 travelers)",
-        "route": "DEL ↔ BKK / LKO ↔ BKK round-trip",
-        "note": "Cheapest flight option—simple round-trip into Bangkok."
+        "origin": "Lucknow (1 traveler)",
+        "route": "LKO ↔ BKK",
+        "note": "Simple round-trip."
       },
       {
         "origin": "Hyderabad (1 traveler)",
-        "route": "HYD ↔ BKK round-trip",
-        "note": "Direct overnight/morning flights land right near BKK."
+        "route": "HYD ↔ BKK",
+        "note": "Multiple daily non-stops."
       }
     ],
     "stays": [
       {
-        "area": "Bangkok · Sukhumvit (Days 1–2)",
-        "type": "Airbnb for 3 (1 room)",
-        "range": "₹3,000–4,000 total/night (₹1,000–1,300 pp)"
-      },
-      {
-        "area": "Pattaya · Beach Road (Days 3–4)",
-        "type": "Airbnb for 3 (1 room)",
-        "range": "₹2,500–3,500 total/night (₹850–1,200 pp)"
+        "area": "Sukhumvit & Pattaya (4N)",
+        "type": "Airbnb (1 double room for 2)",
+        "range": "₹2,500–4,000 total / night (₹1,250–2,000 pp)"
       }
     ],
     "entry": {
-      "visa": "Visa-free for Indian travelers (verify Thailand Digital Arrival Card / TDAC before flying).",
-      "sim": "AIS / TrueMove 5-day tourist SIM (~₹400–550).",
-      "insurance": "Ensure policy covers parasailing & water sports."
+      "visa": "Check TDAC & visa rules.",
+      "sim": "AIS / TrueMove eSIM.",
+      "insurance": "Carry IDP + Indian DL for Pattaya scooty."
     },
     "faq": [
       {
-        "q": "How far is Pattaya from Bangkok Airport?",
-        "a": "Suvarnabhumi Airport (BKK) is only ~1.5 hours from Pattaya via the motorway—you can go straight from Pattaya to BKK on Day 5!"
-      },
-      {
-        "q": "Why is this the lowest-cost trip?",
-        "a": "No domestic flights are needed and Bangkok–Pattaya buses/cabs cost only ₹300–500 per person."
+        "q": "Is there a direct bus from Pattaya to BKK Airport?",
+        "a": "Yes—Roong Reuang Coach runs hourly from Jomtien/North Pattaya straight to BKK (~₹350 pp)."
       }
     ]
   },
   "checklist": [
-    "Book round-trip flights DEL/LKO & HYD ↔ BKK",
-    "Complete Thailand Digital Arrival Card (TDAC)",
-    "Reserve Sukhumvit (2N) + Pattaya Beach Road (2N) Airbnbs",
-    "Book Coral Island water sports package",
-    "Pack modest attire for Grand Palace & Wat Pho"
+    "Book LKO ↔ BKK & HYD ↔ BKK round-trips",
+    "Carry IDP + Indian DL for Pattaya scooty",
+    "Reserve 1 double-room Airbnbs"
   ],
   "suggestions": []
 }
